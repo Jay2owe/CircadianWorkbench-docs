@@ -2572,6 +2572,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#recording-and-trace-corrections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recording and trace corrections
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#selection-core-period-and-actogram" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3428,6 +3439,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#recording-and-trace-corrections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recording and trace corrections
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#selection-core-period-and-actogram" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3566,8 +3588,51 @@
 
 
 <h1 id="complete-configuration-reference">Complete configuration reference<a class="headerlink" href="#complete-configuration-reference" title="Permanent link">&para;</a></h1>
-<p>All 189 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
+<p>All 192 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
 <p>A partial <code>config</code> or <code>settings</code> object may contain only the keys you change. Configurable registered actions store the complete resolved settings in <code>provenance.effective_config</code>, alongside the changed-settings summary; actions without configuration use <code>None</code>. Explicit action arguments and ordered preprocessing remain distinct from that settings mapping. Defaults come from the installed package, never saved run history. See <a href="../">settings precedence and compatibility loading</a>.</p>
+<h2 id="recording-and-trace-corrections">Recording and trace corrections<a class="headerlink" href="#recording-and-trace-corrections" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Allowed values</th>
+<th>Units</th>
+<th>Constraints</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manual_trace_channel</code></td>
+<td>str or null</td>
+<td><code>null</code></td>
+<td>—</td>
+<td>dimensionless</td>
+<td></td>
+<td>Trace owning legacy manual markers; prevents corrections from being copied to neighbouring traces.</td>
+</tr>
+<tr>
+<td><code>trace_settings</code></td>
+<td>dict or null</td>
+<td><code>null</code></td>
+<td>—</td>
+<td>dimensionless</td>
+<td></td>
+<td>Trace-specific scientific corrections indexed by measurement channel.</td>
+</tr>
+<tr>
+<td><code>collection_edit_revision</code></td>
+<td>str or null</td>
+<td><code>null</code></td>
+<td>—</td>
+<td>dimensionless</td>
+<td></td>
+<td>Collection edit fingerprint used to invalidate cached plots after a correction.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="selection-core-period-and-actogram">Selection, core period, and actogram<a class="headerlink" href="#selection-core-period-and-actogram" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

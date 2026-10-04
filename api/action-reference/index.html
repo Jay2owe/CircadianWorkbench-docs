@@ -628,6 +628,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#nested_comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nested_comparison
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#group_contrasts" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4347,6 +4358,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#nested_comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nested_comparison
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#group_contrasts" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5404,8 +5426,60 @@
 
 
 <h1 id="complete-action-reference">Complete action reference<a class="headerlink" href="#complete-action-reference" title="Permanent link">&para;</a></h1>
-<p>This page is generated from the live registry and documents all 84 callable actions. The signature and parameter tables are therefore the contract enforced by the runner, not a parallel handwritten list.</p>
+<p>This page is generated from the live registry and documents all 85 callable actions. The signature and parameter tables are therefore the contract enforced by the runner, not a parallel handwritten list.</p>
 <p>All successful actions return data, warnings, provenance, and an equivalent replay script. File-writing actions place files under <code>root</code>; source recordings remain read-only.</p>
+<h2 id="nested_comparison"><code>nested_comparison</code><a class="headerlink" href="#nested_comparison" title="Permanent link">&para;</a></h2>
+<p>Compare explicit biological samples across conditions, retaining cells but accounting for shared animals and optional slices.</p>
+<pre><code class="language-python">cw.call(&quot;nested_comparison&quot;, nested_rows=None, nested_options=None, nested_channels=None, nested_profiles=None)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th style="text-align: center;">Required</th>
+<th>Default</th>
+<th>Units</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nested_rows</code></td>
+<td>array</td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>-</td>
+<td>Metric observations with animal_id, condition, value and optional slice_id, cell_id, measurement_unit and measure. Required for metric comparisons; omitted when nested_profiles is supplied. IDs represent physical samples; repeated rows for one sample/condition are technical recordings.</td>
+</tr>
+<tr>
+<td><code>nested_options</code></td>
+<td>object</td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>-</td>
+<td>Nested inference: method summary or mixed; design independent or paired; unit animal/slice/cell; reducer mean/median; balance_slices; test; comparisons all/reference; correction; reference_group; phase_period. Defaults: equal-weight animal means, independent permutation, Holm correction. Clock phases require a circular mean and permutation. Lower-level units require mixed models.</td>
+</tr>
+<tr>
+<td><code>nested_channels</code></td>
+<td>array</td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>-</td>
+<td>Optional two measurement roles, paired by physical cell/sample ID; compare their log ratio, difference or circular lag across conditions.</td>
+</tr>
+<tr>
+<td><code>nested_profiles</code></td>
+<td>array</td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>-</td>
+<td>Optional assigned animal/cell rows with a folded profile (hours, values, optional tau_hours/onset_hours). Align and normalise cells before averaging animals. Profile options: normalize, time_axis, statistic, design, balance_slices, period_hours.</td>
+</tr>
+</tbody>
+</table>
+<p>Result access: <code>declared</code>.</p>
+<p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="group_contrasts"><code>group_contrasts</code><a class="headerlink" href="#group_contrasts" title="Permanent link">&para;</a></h2>
 <p>Declared group contrasts of pooled per-unit tables: reduce to the replication unit, test, and correct within each declared family.</p>
 <pre><code class="language-python">cw.call(&quot;group_contrasts&quot;, contrast_tables, contrast_specs, contrast_missing_columns={}, contrast_resamples=2000, contrast_seed=20260902)
