@@ -9,4 +9,4 @@ or [install the Python package](https://pypi.org/project/circadian-workbench/0.1
 This repository contains the generated static site and public figure derivatives.
 The application source and private figure masters are maintained separately.
 
-Source release commit: `beb7289e25bba1dd55f041b147e2d6294e593201`.
+Source release commit: `da10f1851b95b23c63f8e8b1f3869b776218dae7`.
