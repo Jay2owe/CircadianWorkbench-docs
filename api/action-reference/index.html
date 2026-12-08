@@ -9598,26 +9598,10 @@
 <li><code>frequency</code>: <code>period_detrend_low_cut_hours</code>, <code>period_detrend_high_cut_hours</code>, <code>period_detrend_filter_order</code></li>
 </ul>
 <h3 id="fft-nlls-fft_nlls">FFT NLLS (<code>fft_nlls</code>)<a class="headerlink" href="#fft-nlls-fft_nlls" title="Permanent link">&para;</a></h3>
-<p>Sum of independent cosines fitted by non-linear least squares from FFT starting values. The only method that reports an error for period, phase and amplitude, and so the only source of RAE.</p>
+<p>Sum of independent cosines fitted from FFT starting values, as BioDare2 fits them; the only method that reports an error for period, phase and amplitude, and so the only source of RAE. Validated reconstruction of BioDare2's FFT-NLLS: at BioDare's component count it reproduces BioDare2's exported period, amplitude and phase on 420/432 test traces. The automatic count matched BioDare's on 356/407 traces. Applies BioDare's own trend line. Default: full convergence when a component exceeds 200 h or 1.75x the record (keeps 416/420 exact matches); the BioDare2-compatible preset (nlls_biodare_long_components='biodare') is exact. GOF is BioDare2's (lower is better).</p>
 <p>Shared inputs: <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>phase_reference</code>, <code>phase_units</code>.</p>
-<p>Method settings: <code>period_min_hours</code>, <code>period_max_hours</code>, <code>period_hours</code>, <code>nlls_max_components</code>, <code>nlls_improvement_alpha</code>, <code>nlls_circadian_min</code>, <code>nlls_circadian_max</code>.</p>
-<p>Detrending: explicit <code>period_detrend</code>, with the applicable settings below.</p>
-<ul>
-<li><code>none</code>: no additional controls</li>
-<li><code>linear</code>: no additional controls</li>
-<li><code>robust_linear</code>: no additional controls</li>
-<li><code>first_difference</code>: no additional controls</li>
-<li><code>polynomial</code>: <code>period_detrend_polynomial_degree</code></li>
-<li><code>running_mean</code>: <code>period_detrend_window_hours</code>, <code>period_detrend_min_valid_fraction</code></li>
-<li><code>moving_median</code>: <code>period_detrend_window_hours</code>, <code>period_detrend_min_valid_fraction</code></li>
-<li><code>kernel</code>: <code>period_detrend_window_hours</code>, <code>period_detrend_bandwidth_hours</code>, <code>period_detrend_min_valid_fraction</code></li>
-<li><code>amp_baseline</code>: <code>period_detrend_window_hours</code>, <code>period_detrend_bandwidth_hours</code>, <code>period_detrend_min_valid_fraction</code></li>
-<li><code>lowess</code>: <code>period_detrend_window_hours</code>, <code>period_detrend_lowess_fraction</code>, <code>period_detrend_lowess_iterations</code></li>
-<li><code>savitzky_golay</code>: <code>period_detrend_window_hours</code>, <code>period_detrend_polynomial_degree</code></li>
-<li><code>asymmetric_least_squares</code>: <code>period_detrend_asls_smoothness</code>, <code>period_detrend_asls_asymmetry</code>, <code>period_detrend_asls_iterations</code></li>
-<li><code>hodrick_prescott</code>: <code>period_detrend_window_hours</code></li>
-<li><code>frequency</code>: <code>period_detrend_low_cut_hours</code>, <code>period_detrend_high_cut_hours</code>, <code>period_detrend_filter_order</code></li>
-</ul>
+<p>Method settings: <code>period_min_hours</code>, <code>period_max_hours</code>, <code>nlls_biodare_long_components</code>, <code>nlls_biodare_drift_rule</code>, <code>nlls_biodare_components</code>, <code>nlls_biodare_detrend</code>, <code>nlls_biodare_goodness_of_fit</code>, <code>nlls_biodare_full_precision</code>, <code>nlls_biodare_phase_columns</code>, <code>nlls_biodare_gof</code>.</p>
+<p>Detrending: linear (forced by method).</p>
 <h3 id="jtk_cycle-jtk">JTK_CYCLE (<code>jtk</code>)<a class="headerlink" href="#jtk_cycle-jtk" title="Permanent link">&para;</a></h3>
 <p>Rank correlation against a library of cosine templates, with an analytic null. Kept for comparability with published work; it is known to be anti-conservative, which is why eJTK exists.</p>
 <p>Shared inputs: <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>phase_reference</code>, <code>phase_units</code>.</p>

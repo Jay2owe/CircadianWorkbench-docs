@@ -3385,7 +3385,7 @@
 <td><code>.awd</code></td>
 <td>Native</td>
 <td>Header date, time, and interval</td>
-<td>Activity counts; negative values become missing</td>
+<td>Activity counts; negative values are kept as recorded</td>
 </tr>
 <tr>
 <td>Timestamped table, including MotionWatch text export</td>
@@ -3422,7 +3422,7 @@
 <p>The first two are worth naming separately, because their layouts are not secret. An <code>.agd</code> file is a SQLite database and a <code>.bin</code> file is a text header over hex-encoded pages; either could be read from the published description alone. A parser written from a description and never run against a file the device actually wrote is a parser nobody has tested, and the failure it produces is not a crash — it is a recording with the wrong epoch length, or an off-wrist stretch read as an hour of stillness. So they wait for a genuine export like everything else on this list.</p>
 <p>This is deliberate. A vendor product name can cover incompatible format generations, so the workbench will not guess a parser from an extension. A new parser requires a deidentified or redistribution-approved specimen, a written format signature, a near-neighbour rejection test, and all importer invariants.</p>
 <h2 id="invariants">Invariants<a class="headerlink" href="#invariants" title="Permanent link">&para;</a></h2>
-<p>Every accepted recording has sorted unique timestamps, a positive inferred interval, non-negative observed activity, and <code>NaN</code> for missing activity. Source labels, units, aggregation, and whether the calendar origin was synthetic remain in the recording metadata.</p>
+<p>Every accepted recording has sorted unique timestamps, a positive inferred interval, negative values exactly as recorded, and <code>NaN</code> for missing activity. Negative elapsed time is refused. Source labels, units, aggregation, and whether the calendar origin was synthetic remain in the recording metadata.</p>
 
 
 

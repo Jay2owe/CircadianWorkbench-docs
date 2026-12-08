@@ -2605,6 +2605,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fft-nlls-advanced-defaults-are-biodares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FFT-NLLS, advanced (defaults are BioDare's)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#jtk_cycle-and-empirical-jtk_cycle" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3472,6 +3483,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fft-nlls-advanced-defaults-are-biodares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FFT-NLLS, advanced (defaults are BioDare's)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#jtk_cycle-and-empirical-jtk_cycle" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3588,7 +3610,7 @@
 
 
 <h1 id="complete-configuration-reference">Complete configuration reference<a class="headerlink" href="#complete-configuration-reference" title="Permanent link">&para;</a></h1>
-<p>All 192 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
+<p>All 211 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
 <p>A partial <code>config</code> or <code>settings</code> object may contain only the keys you change. Configurable registered actions store the complete resolved settings in <code>provenance.effective_config</code>, alongside the changed-settings summary; actions without configuration use <code>None</code>. Explicit action arguments and ordered preprocessing remain distinct from that settings mapping. Defaults come from the installed package, never saved run history. See <a href="../">settings precedence and compatibility loading</a>.</p>
 <h2 id="recording-and-trace-corrections">Recording and trace corrections<a class="headerlink" href="#recording-and-trace-corrections" title="Permanent link">&para;</a></h2>
 <table>
@@ -3964,7 +3986,7 @@
 <td><code>period_method</code></td>
 <td>str</td>
 <td><code>"lomb"</code></td>
-<td><code>lomb</code>, <code>chi_square</code>, <code>f</code>, <code>fft_nlls</code>, <code>mesa</code>, <code>mfourfit</code>, <code>spectrum_resampling</code>, <code>jtk</code>, <code>ejtk</code></td>
+<td><code>lomb</code>, <code>chi_square</code>, <code>f</code>, <code>fft_nlls</code>, <code>mesa</code>, <code>mfourfit</code>, <code>spectrum_resampling</code>, <code>jtk</code>, <code>ejtk</code>; aliases: <code>fft_nlls_biodare</code> → <code>fft_nlls</code></td>
 <td>named choice or label</td>
 <td></td>
 <td>Single period estimator requested by estimate_period; independent of the periodogram used for a rhythmicity verdict.</td>
@@ -3973,7 +3995,7 @@
 <td><code>period_methods</code></td>
 <td>list</td>
 <td><code>["lomb"]</code></td>
-<td><code>lomb</code>, <code>chi_square</code>, <code>f</code>, <code>fft_nlls</code>, <code>mesa</code>, <code>mfourfit</code>, <code>spectrum_resampling</code>, <code>jtk</code>, <code>ejtk</code></td>
+<td><code>lomb</code>, <code>chi_square</code>, <code>f</code>, <code>fft_nlls</code>, <code>mesa</code>, <code>mfourfit</code>, <code>spectrum_resampling</code>, <code>jtk</code>, <code>ejtk</code>; aliases: <code>fft_nlls_biodare</code> → <code>fft_nlls</code></td>
 <td>dimensionless</td>
 <td></td>
 <td>Estimators requested by <code>compare_periods</code>; the default runs Lomb-Scargle only.</td>
@@ -4114,40 +4136,76 @@
 <td>Reweighting passes used by asymmetric least-squares detrending.</td>
 </tr>
 <tr>
-<td><code>nlls_max_components</code></td>
+<td><code>nlls_biodare_components</code></td>
 <td>int</td>
-<td><code>5</code></td>
+<td><code>0</code></td>
 <td>—</td>
 <td>count</td>
-<td>≥ 1; ≤ 25</td>
-<td>Maximum cosine components considered by the fast Fourier transform nonlinear least-squares estimator.</td>
+<td>≥ 0; ≤ 25</td>
+<td>Number of cosine components for the BioDare-compatible fit; 0 chooses it automatically with the closest rule found for BioDare2.</td>
 </tr>
 <tr>
-<td><code>nlls_circadian_min</code></td>
-<td>float or null</td>
-<td><code>null</code></td>
-<td>—</td>
-<td>hours</td>
-<td>≥ 0; less_than:nlls_circadian_max|period_max_hours; positive</td>
-<td>Legacy name for the FFT-NLLS component-selection lower bound, in hours. Null follows period_min_hours, including ultradian searches.</td>
+<td><code>nlls_biodare_detrend</code></td>
+<td>str</td>
+<td><code>"linear"</code></td>
+<td><code>linear</code>, <code>none</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>linear subtracts BioDare2's own straight trend line before fitting (BioDare default); none fits the series as given.</td>
 </tr>
 <tr>
-<td><code>nlls_circadian_max</code></td>
-<td>float or null</td>
-<td><code>null</code></td>
-<td>—</td>
-<td>hours</td>
-<td>≥ 0; greater_than:nlls_circadian_min|period_min_hours; positive</td>
-<td>Legacy name for the FFT-NLLS component-selection upper bound, in hours. Null follows period_max_hours, including infradian searches.</td>
+<td><code>nlls_biodare_long_components</code></td>
+<td>str</td>
+<td><code>"converge"</code></td>
+<td><code>converge</code>, <code>biodare</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Fit end point when a component exceeds 200 h or 1.75x the record: converge fully (default, best recovery) or keep BioDare2's stop (BioDare2-compatible, exact match).</td>
 </tr>
 <tr>
-<td><code>nlls_improvement_alpha</code></td>
-<td>float</td>
-<td><code>0.05</code></td>
+<td><code>nlls_biodare_drift_rule</code></td>
+<td>bool</td>
+<td><code>false</code></td>
 <td>—</td>
-<td>dimensionless</td>
-<td>≥ 1e-06; ≤ 0.5</td>
-<td>Significance threshold for nlls improvement; smaller values require stronger evidence.</td>
+<td>boolean switch</td>
+<td></td>
+<td>Treat components over 200 h or 1.75x the record as drift: remove a quadratic trend and refit; off by default.</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_full_precision</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>—</td>
+<td>boolean switch</td>
+<td></td>
+<td>Also report full-precision period, amplitude and phase beside BioDare's rounded values; never changes the fit.</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_phase_columns</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>—</td>
+<td>boolean switch</td>
+<td></td>
+<td>Report phase both in BioDare's convention (signed, rounded, wrapped by the rounded period) and as plain peak time mod period.</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_gof</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>—</td>
+<td>boolean switch</td>
+<td></td>
+<td>Also list BioDare's goodness of fit in the diagnostics as biodare_gof (0 best, capped at 1), whichever measure fills the GOF column.</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_goodness_of_fit</code></td>
+<td>str</td>
+<td><code>"biodare_gof"</code></td>
+<td><code>biodare_gof</code>, <code>r_squared</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Measure in the GOF column: BioDare2 GOF (default; lower is better, 1 = no better than a cubic baseline) or r-squared (higher is better).</td>
 </tr>
 <tr>
 <td><code>mesa_model_length</code></td>
@@ -4238,6 +4296,157 @@
 <td>integer seed</td>
 <td></td>
 <td>Fixed random-generator seed for sr; retain it to reproduce the stochastic calculation.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fft-nlls-advanced-defaults-are-biodares">FFT-NLLS, advanced (defaults are BioDare's)<a class="headerlink" href="#fft-nlls-advanced-defaults-are-biodares" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Allowed values</th>
+<th>Units</th>
+<th>Constraints</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nlls_biodare_max_components</code></td>
+<td>int</td>
+<td><code>8</code></td>
+<td>—</td>
+<td>count</td>
+<td>≥ 1; ≤ 25</td>
+<td>Largest component count the automatic count rule tries.</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_count_threshold</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>—</td>
+<td>dimensionless</td>
+<td>≥ 1e-06</td>
+<td>Automatic count stops before the first order with a component whose confidence-scaled relative amplitude error reaches this value.</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_solver</code></td>
+<td>str</td>
+<td><code>"commons_svd"</code></td>
+<td><code>commons_svd</code>, <code>least_squares</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>commons_svd solves each step by BioDare's SVD pseudo-inverse of J-transpose-J; least_squares uses NumPy least squares on J (faster, not BioDare-exact).</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_halving</code></td>
+<td>str</td>
+<td><code>"midpoint"</code></td>
+<td><code>midpoint</code>, <code>step</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>midpoint halves a rejected step to the midpoint of the current and rejected states (BioDare); step uses the current state plus a halved step.</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_extra_steps</code></td>
+<td>int</td>
+<td><code>12</code></td>
+<td>—</td>
+<td>count</td>
+<td>≥ 0; ≤ 10000</td>
+<td>Steps taken after the parameters stop changing, before the final stage ends.</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_max_halvings</code></td>
+<td>int</td>
+<td><code>60</code></td>
+<td>—</td>
+<td>count</td>
+<td>≥ 1; ≤ 1100</td>
+<td>Step halvings tried before a Gauss-Newton stage gives up.</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_cost_tolerance</code></td>
+<td>float</td>
+<td><code>1e-06</code></td>
+<td>—</td>
+<td>dimensionless</td>
+<td>≥ 0; ≤ 1</td>
+<td>Relative cost rise a trial step may make and still be accepted, if every parameter changes by at most the change threshold.</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_change_threshold</code></td>
+<td>float</td>
+<td><code>0.1</code></td>
+<td>—</td>
+<td>dimensionless</td>
+<td>≥ 1e-06</td>
+<td>Relative parameter change counted as small by the stop rule and by uphill-step acceptance.</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_stop_run</code></td>
+<td>int</td>
+<td><code>5</code></td>
+<td>—</td>
+<td>count</td>
+<td>≥ 1; ≤ 1000</td>
+<td>Consecutive small-change steps that end one pass of the stop rule.</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_step_cap</code></td>
+<td>int</td>
+<td><code>300</code></td>
+<td>—</td>
+<td>count</td>
+<td>≥ 1; ≤ 100000</td>
+<td>Maximum Gauss-Newton steps in the final, all-parameters-free stage.</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_held_step_cap</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>—</td>
+<td>count</td>
+<td>≥ 0; ≤ 100000</td>
+<td>Maximum steps in each period-held stage; 0 uses BioDare's rule (300 for one component, 200 for several).</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_window_rule</code></td>
+<td>str</td>
+<td><code>"biodare"</code></td>
+<td><code>biodare</code>, <code>none</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>biodare measures multi-component phase changes in BioDare's half-period window representation; none measures them on the raw peak times.</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_held_parameters</code></td>
+<td>str</td>
+<td><code>"zeroed"</code></td>
+<td><code>zeroed</code>, <code>removed</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>zeroed keeps held parameters as zero Jacobian columns in the step solve (BioDare); removed drops them from the solve.</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_fft_length</code></td>
+<td>int</td>
+<td><code>1024</code></td>
+<td>—</td>
+<td>count</td>
+<td>≥ 16; ≤ 1048576</td>
+<td>Zero-padded FFT length for the starting values (BioDare 1024); longer records use the next power of two.</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_time_origin</code></td>
+<td>str</td>
+<td><code>"file"</code></td>
+<td><code>file</code>, <code>midnight</code>, <code>first_sample</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Time zero of the fit; file uses an elapsed-hour file's own time column (BioDare's axis) or midnight of the first day for dated recordings; the fit depends on it.</td>
 </tr>
 </tbody>
 </table>

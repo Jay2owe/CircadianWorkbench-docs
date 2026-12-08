@@ -3636,8 +3636,8 @@ print(fixed_fit.measurements[&quot;amplitude&quot;].value)
 </code></pre>
 <p>The comparison inherits the 21-hour lower search bound and overrides its upper
 bound to 26 hours. The cosinor uses the explicitly requested 23.5-hour cycle.
-Missing samples stay missing and baseline-subtracted negative values are valid.
-Raw activity files still reject negative activity; those checks are not bypassed.</p>
+Missing samples stay missing and negative values are valid in every imported
+column and format; they are analysed exactly as recorded.</p>
 <p><code>result.run_record</code> retains the completed settings, processing, inputs and
 environment. The saved producer verifies those sources and software before
 recomputing, then checks the scientific result and complete figure definition.
