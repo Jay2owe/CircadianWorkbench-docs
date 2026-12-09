@@ -3610,7 +3610,7 @@
 
 
 <h1 id="complete-configuration-reference">Complete configuration reference<a class="headerlink" href="#complete-configuration-reference" title="Permanent link">&para;</a></h1>
-<p>All 211 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
+<p>All 217 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
 <p>A partial <code>config</code> or <code>settings</code> object may contain only the keys you change. Configurable registered actions store the complete resolved settings in <code>provenance.effective_config</code>, alongside the changed-settings summary; actions without configuration use <code>None</code>. Explicit action arguments and ordered preprocessing remain distinct from that settings mapping. Defaults come from the installed package, never saved run history. See <a href="../">settings precedence and compatibility loading</a>.</p>
 <h2 id="recording-and-trace-corrections">Recording and trace corrections<a class="headerlink" href="#recording-and-trace-corrections" title="Permanent link">&para;</a></h2>
 <table>
@@ -3986,7 +3986,7 @@
 <td><code>period_method</code></td>
 <td>str</td>
 <td><code>"lomb"</code></td>
-<td><code>lomb</code>, <code>chi_square</code>, <code>f</code>, <code>fft_nlls</code>, <code>mesa</code>, <code>mfourfit</code>, <code>spectrum_resampling</code>, <code>jtk</code>, <code>ejtk</code>; aliases: <code>fft_nlls_biodare</code> → <code>fft_nlls</code></td>
+<td><code>lomb</code>, <code>chi_square</code>, <code>f</code>, <code>fft_nlls</code>, <code>mesa_burg</code>, <code>mesa</code>, <code>mfourfit</code>, <code>spectrum_resampling</code>, <code>jtk</code>, <code>ejtk</code>; aliases: <code>fft_nlls_biodare</code> → <code>fft_nlls</code></td>
 <td>named choice or label</td>
 <td></td>
 <td>Single period estimator requested by estimate_period; independent of the periodogram used for a rhythmicity verdict.</td>
@@ -3995,7 +3995,7 @@
 <td><code>period_methods</code></td>
 <td>list</td>
 <td><code>["lomb"]</code></td>
-<td><code>lomb</code>, <code>chi_square</code>, <code>f</code>, <code>fft_nlls</code>, <code>mesa</code>, <code>mfourfit</code>, <code>spectrum_resampling</code>, <code>jtk</code>, <code>ejtk</code>; aliases: <code>fft_nlls_biodare</code> → <code>fft_nlls</code></td>
+<td><code>lomb</code>, <code>chi_square</code>, <code>f</code>, <code>fft_nlls</code>, <code>mesa_burg</code>, <code>mesa</code>, <code>mfourfit</code>, <code>spectrum_resampling</code>, <code>jtk</code>, <code>ejtk</code>; aliases: <code>fft_nlls_biodare</code> → <code>fft_nlls</code></td>
 <td>dimensionless</td>
 <td></td>
 <td>Estimators requested by <code>compare_periods</code>; the default runs Lomb-Scargle only.</td>
@@ -4022,7 +4022,7 @@
 <td><code>period_detrend</code></td>
 <td>str</td>
 <td><code>"none"</code></td>
-<td><code>amp_baseline</code>, <code>asymmetric_least_squares</code>, <code>first_difference</code>, <code>frequency</code>, <code>hodrick_prescott</code>, <code>kernel</code>, <code>linear</code>, <code>lowess</code>, <code>moving_median</code>, <code>none</code>, <code>polynomial</code>, <code>robust_linear</code>, <code>running_mean</code>, <code>savitzky_golay</code>; aliases: <code>robust</code> → <code>robust_linear</code>, <code>huber</code> → <code>robust_linear</code>, <code>first-difference</code> → <code>first_difference</code>, <code>difference</code> → <code>first_difference</code>, <code>diff</code> → <code>first_difference</code>, <code>cubic</code> → <code>polynomial</code>, <code>bicubic</code> → <code>polynomial</code>, <code>poly3</code> → <code>polynomial</code>, <code>poly6</code> → <code>polynomial</code>, <code>degree6</code> → <code>polynomial</code>, <code>baseline</code> → <code>kernel</code>, <code>moving_average</code> → <code>running_mean</code>, <code>running_median</code> → <code>moving_median</code>, <code>median</code> → <code>moving_median</code>, <code>loess</code> → <code>lowess</code>, <code>savitzky-golay</code> → <code>savitzky_golay</code>, <code>savgol</code> → <code>savitzky_golay</code>, <code>amp&amp;baseline</code> → <code>amp_baseline</code>, <code>asymmetric-least-squares</code> → <code>asymmetric_least_squares</code>, <code>asls</code> → <code>asymmetric_least_squares</code>, <code>als</code> → <code>asymmetric_least_squares</code>, <code>hp</code> → <code>hodrick_prescott</code></td>
+<td><code>amp_baseline</code>, <code>asymmetric_least_squares</code>, <code>biodare_amp_baseline</code>, <code>biodare_baseline</code>, <code>first_difference</code>, <code>frequency</code>, <code>hodrick_prescott</code>, <code>kernel</code>, <code>linear</code>, <code>lowess</code>, <code>moving_median</code>, <code>none</code>, <code>polynomial</code>, <code>robust_linear</code>, <code>running_mean</code>, <code>savitzky_golay</code>; aliases: <code>robust</code> → <code>robust_linear</code>, <code>huber</code> → <code>robust_linear</code>, <code>first-difference</code> → <code>first_difference</code>, <code>difference</code> → <code>first_difference</code>, <code>diff</code> → <code>first_difference</code>, <code>cubic</code> → <code>polynomial</code>, <code>bicubic</code> → <code>polynomial</code>, <code>poly3</code> → <code>polynomial</code>, <code>poly6</code> → <code>polynomial</code>, <code>degree6</code> → <code>polynomial</code>, <code>baseline</code> → <code>biodare_baseline</code>, <code>moving_average</code> → <code>running_mean</code>, <code>running_median</code> → <code>moving_median</code>, <code>median</code> → <code>moving_median</code>, <code>loess</code> → <code>lowess</code>, <code>savitzky-golay</code> → <code>savitzky_golay</code>, <code>savgol</code> → <code>savitzky_golay</code>, <code>amp&amp;baseline</code> → <code>biodare_amp_baseline</code>, <code>biodare-baseline</code> → <code>biodare_baseline</code>, <code>biodare_amp&amp;baseline</code> → <code>biodare_amp_baseline</code>, <code>biodare-amp&amp;baseline</code> → <code>biodare_amp_baseline</code>, <code>asymmetric-least-squares</code> → <code>asymmetric_least_squares</code>, <code>asls</code> → <code>asymmetric_least_squares</code>, <code>als</code> → <code>asymmetric_least_squares</code>, <code>hp</code> → <code>hodrick_prescott</code></td>
 <td>named choice or label</td>
 <td></td>
 <td>Baseline-removal method applied before extended period estimation.</td>
@@ -4136,13 +4136,22 @@
 <td>Reweighting passes used by asymmetric least-squares detrending.</td>
 </tr>
 <tr>
+<td><code>period_detrend_end_points</code></td>
+<td>str</td>
+<td><code>"forecast"</code></td>
+<td><code>forecast</code>, <code>biodare</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>End points added before BioDare-style local-fit detrending: forecast (checked 30-hour forecast with fallbacks, default) or biodare (unchecked 15-hour forecast, closest to BioDare2).</td>
+</tr>
+<tr>
 <td><code>nlls_biodare_components</code></td>
 <td>int</td>
 <td><code>0</code></td>
 <td>—</td>
 <td>count</td>
 <td>≥ 0; ≤ 25</td>
-<td>Number of cosine components for the BioDare-compatible fit; 0 chooses it automatically with the closest rule found for BioDare2.</td>
+<td>Number of cosine components for the BioDare-compatible fit; 0 chooses it automatically with the count rule.</td>
 </tr>
 <tr>
 <td><code>nlls_biodare_detrend</code></td>
@@ -4214,7 +4223,16 @@
 <td>—</td>
 <td>dimensionless</td>
 <td>≥ 2</td>
-<td>Autoregressive model length for maximum entropy spectral analysis; null derives it from sampling frequency and available data.</td>
+<td>Autoregressive model length for maximum entropy spectral analysis; null derives it from mesa_order_rule (mesa) or from the sampling frequency (mesa_burg).</td>
+</tr>
+<tr>
+<td><code>mesa_order_rule</code></td>
+<td>str</td>
+<td><code>"third"</code></td>
+<td><code>third</code>, <code>biodare2</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>How MESA chooses its model order when no length is given: third (one third of the points, default, most accurate on known-truth tests) or biodare2 (BioDare2's own rule, for BioDare2's exact periods). One third costs about 2 s at 30 days and 10-20 s at 60 days of 5-minute data; set mesa_model_length to bound it.</td>
 </tr>
 <tr>
 <td><code>chi_square_spline_interval_hours</code></td>
@@ -4233,6 +4251,33 @@
 <td>named choice or label</td>
 <td></td>
 <td>sokolove_bushell is the published chi-square statistic; legacy divides it by cycle count to reproduce releases through 0.5.0.</td>
+</tr>
+<tr>
+<td><code>lomb_period_rule</code></td>
+<td>str</td>
+<td><code>"workbench"</code></td>
+<td><code>workbench</code>, <code>biodare2</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Where the Lomb-Scargle period, rejected-or-not call and p-value come from: workbench (default) or biodare2 (BioDare2's own periodogram, for BioDare2's exact numbers).</td>
+</tr>
+<tr>
+<td><code>chi_square_period_rule</code></td>
+<td>str</td>
+<td><code>"workbench"</code></td>
+<td><code>workbench</code>, <code>biodare2</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Where the Enright (chi-square) period, rejected-or-not call and p-value come from: workbench (default) or biodare2 (BioDare2's own periodogram, for BioDare2's exact numbers).</td>
+</tr>
+<tr>
+<td><code>lomb_average_peaks</code></td>
+<td>str</td>
+<td><code>"paired"</code></td>
+<td><code>paired</code>, <code>biodare</code>, <code>none</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Lomb-Scargle average-peak phase and amplitude: paired (default; interior peak per cycle with a circular mean for phase, peaks of the folded fitted curve for amplitude), biodare (BioDare2's own rule) or none.</td>
 </tr>
 <tr>
 <td><code>mfourfit_harmonics</code></td>
@@ -4329,7 +4374,16 @@
 <td>—</td>
 <td>dimensionless</td>
 <td>≥ 1e-06</td>
-<td>Automatic count stops before the first order with a component whose confidence-scaled relative amplitude error reaches this value.</td>
+<td>Automatic count stops before the first order whose count-rule statistic reaches this value (amplitude_error: confidence-scaled relative amplitude error; amplitude_zero_spacing: amplitude lower confidence half-width / amplitude).</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_count_rule</code></td>
+<td>str</td>
+<td><code>"preset"</code></td>
+<td><code>preset</code>, <code>amplitude_error</code>, <code>amplitude_zero_spacing</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>How the automatic count rejects an order: preset follows the preset (amplitude_zero_spacing with long components biodare, else amplitude_error); amplitude_error stops when an amplitude's confidence-scaled standard error reaches the threshold; amplitude_zero_spacing stops when an amplitude could be zero in the 95% confidence region or two frequencies are closer than 1/record (BioDare2's count on 421/432 test traces).</td>
 </tr>
 <tr>
 <td><code>nlls_biodare_solver</code></td>

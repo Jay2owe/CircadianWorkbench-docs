@@ -3617,7 +3617,7 @@ cw.call(&quot;detrend&quot;, recording={&quot;path&quot;: &quot;mouse01.awd&quot
 <h2 id="required-inputs-and-controls">Required inputs and controls<a class="headerlink" href="#required-inputs-and-controls" title="Permanent link">&para;</a></h2>
 <p>The public function is the registered action below. <code>settings=</code> is accepted as a friendlier alias for <code>config=</code> by <code>cw.call</code>; the calculation stores the complete normalized config in provenance.</p>
 <h2 id="function-reference">Function reference<a class="headerlink" href="#function-reference" title="Permanent link">&para;</a></h2>
-<pre><code class="language-python">cw.call(&quot;detrend&quot;, recording, config=None, detrend_method='running_mean', window_hours=24.0, polynomial_degree=3, min_valid_fraction=0.5, bandwidth_hours=None, low_cut_hours=45.0, high_cut_hours=4.0, filter_order=2, lowess_fraction=None, lowess_iterations=3, asls_smoothness=1000000.0, asls_asymmetry=0.01, asls_iterations=10, smooth_window_hours=0.0, exclude_hours=None)
+<pre><code class="language-python">cw.call(&quot;detrend&quot;, recording, config=None, detrend_method='running_mean', end_points='forecast', window_hours=24.0, polynomial_degree=3, min_valid_fraction=0.5, bandwidth_hours=None, low_cut_hours=45.0, high_cut_hours=4.0, filter_order=2, lowess_fraction=None, lowess_iterations=3, asls_smoothness=1000000.0, asls_asymmetry=0.01, asls_iterations=10, smooth_window_hours=0.0, exclude_hours=None)
 </code></pre>
 <h3 id="arguments-and-parameters">Arguments and parameters<a class="headerlink" href="#arguments-and-parameters" title="Permanent link">&para;</a></h3>
 <table>
@@ -3654,7 +3654,15 @@ cw.call(&quot;detrend&quot;, recording={&quot;path&quot;: &quot;mouse01.awd&quot
 <td style="text-align: center;">no</td>
 <td><code>"running_mean"</code></td>
 <td>-</td>
-<td>Baseline removal method: none, linear, robust_linear/Huber, first_difference, running_mean, moving_median, lowess/loess, savitzky_golay, polynomial (including cubic/bicubic and poly6), kernel/baseline, amp_baseline, asymmetric_least_squares/asls, hodrick_prescott/HP, or frequency.</td>
+<td>Baseline removal method: none, linear, robust_linear/Huber, first_difference, running_mean, moving_median, lowess/loess, savitzky_golay, polynomial (including cubic/bicubic and poly6), kernel, amp_baseline, biodare_baseline/baseline, biodare_amp_baseline/amp&amp;baseline, asymmetric_least_squares/asls, hodrick_prescott/HP, or frequency.</td>
+</tr>
+<tr>
+<td><code>end_points</code></td>
+<td>string</td>
+<td style="text-align: center;">no</td>
+<td><code>"forecast"</code></td>
+<td>named choice or label</td>
+<td>How biodare_baseline and biodare_amp_baseline extend each end by 10 hourly points: forecast (checked 30-hour forecast, falling back to 15 hours, then a straight line) or biodare (unchecked 15-hour forecast, closest to BioDare2's numbers).</td>
 </tr>
 <tr>
 <td><code>window_hours</code></td>

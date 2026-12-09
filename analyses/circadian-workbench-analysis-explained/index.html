@@ -4188,7 +4188,7 @@ $$</p>
 <p>$$
 \tag{6} \widehat P_m=\underset{P\in\mathcal P}{\operatorname{argmax}}\;Q_m(P)
 $$</p>
-<p>Engine: <code>analysis.py:2014-2298</code>, <code>period_methods.py:394-1983</code>. Implemented estimators include Lomb–Scargle, Sokolove–Bushell chi-square, Dörrscheidt–Beck F, FFT-NLLS, Burg maximum entropy, mFourFit, and spectrum resampling.</p>
+<p>Engine: <code>analysis.py:2014-2298</code>, <code>period_methods.py:394-1983</code>. Implemented estimators include Lomb–Scargle, Sokolove–Bushell chi-square, Dörrscheidt–Beck F, FFT-NLLS, maximum entropy spectral analysis (BioDare2's forward-backward least-squares form as <code>mesa</code>, the Burg fit as <code>mesa_burg</code>), mFourFit, and spectrum resampling.</p>
 <h3 id="step-7-test-rank-based-rhythmicity">Step 7 — Test rank-based rhythmicity<a class="headerlink" href="#step-7-test-rank-based-rhythmicity" title="Permanent link">&para;</a></h3>
 <p>JTK_CYCLE compares observed and template orderings with Kendall tau-b. Empirical JTK_CYCLE permutes the observed ordering; the plus-one correction prevents a zero p value.</p>
 <pre><code class="language-text">(7) tau_b = (concordant-discordant)/SQRT((pairs-ties_x)*(pairs-ties_y)); p_emp = (1 + COUNT(abs(tau_null)&gt;=abs(tau_obs))) / (1 + permutations)
@@ -4282,7 +4282,7 @@ $$</p>
 <pre><code class="language-text">(18) phase[n+1] = (phase[n] + 24*T/tau + shift(phase[n])) MOD 24; S_wake_next = 1-(1-S)*EXP(-dt/tau_rise); S_sleep_next = S*EXP(-dt/tau_fall)
 </code></pre>
 <p>$$
-\tag{18} \phi_{n+1}=\left[\phi_n+\frac{24T}{\tau}+\Delta(\phi_n)\right]<em rise="rise">{24},\quad S_w(t+\Delta t)=1-[1-S(t)]e^{-\Delta t/\tau</em>
+\tag{18} \phi_{n+1}=\left[\phi_n+\frac{24T}{\tau}+\Delta(\phi_n)\right]<em rise>{24},\quad S_w(t+\Delta t)=1-[1-S(t)]e^{-\Delta t/\tau</em>
 $$}},\quad S_s(t+\Delta t)=S(t)e^{-\Delta t/\tau_{fall}</p>
 <p>Engine: <code>prediction.py:1-658</code> and <code>two_process.py:1-987</code>. The phase-map implementation and two-process fitting choices have no complete citation in source and are labelled original to this project where they extend the named models.</p>
 <h2 id="where-each-step-can-mislead">Where each step can mislead<a class="headerlink" href="#where-each-step-can-mislead" title="Permanent link">&para;</a></h2>

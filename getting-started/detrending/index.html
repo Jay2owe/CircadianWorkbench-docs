@@ -427,6 +427,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#biodare-style-detrending-and-its-end-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BioDare-style detrending and its end points
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#use-a-detrender-during-period-estimation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3395,6 +3406,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#biodare-style-detrending-and-its-end-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BioDare-style detrending and its end points
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#use-a-detrender-during-period-estimation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3494,10 +3516,16 @@ bundle retains the exact plotted values and standalone producer.</p>
 <td>Drops half a window at each edge and can make the baseline step-like.</td>
 </tr>
 <tr>
-<td><code>kernel</code> (<code>baseline</code>)</td>
-<td>Matching BioDare2 Gaussian-baseline detrending</td>
+<td><code>kernel</code></td>
+<td>A smooth Gaussian local mean is wanted</td>
 <td><code>window_hours</code>, <code>bandwidth_hours</code>, <code>min_valid_fraction</code></td>
-<td>Drops half a window at each edge and can absorb rhythmic amplitude.</td>
+<td>Drops half a window at each edge and can absorb rhythmic amplitude. An earlier approximation of BioDare2's <code>baseline</code>, which <code>baseline</code> selected in version 0.18.0 and earlier.</td>
+</tr>
+<tr>
+<td><code>biodare_baseline</code> (<code>baseline</code>)</td>
+<td>Matching BioDare2's <code>baseline</code> option</td>
+<td><code>end_points</code></td>
+<td>Fits a 15-hour local straight line through an hourly copy of the trace; loses no samples and adds the baseline's mean back.</td>
 </tr>
 <tr>
 <td><code>lowess</code> (<code>loess</code>)</td>
@@ -3518,10 +3546,16 @@ bundle retains the exact plotted values and standalone producer.</p>
 <td>High degrees can oscillate at the edges; named aliases force their stated degree.</td>
 </tr>
 <tr>
-<td><code>amp_baseline</code> (<code>amp&amp;baseline</code>)</td>
+<td><code>amp_baseline</code></td>
 <td>Both baseline drift and progressive amplitude damping must be removed</td>
 <td><code>window_hours</code>, <code>bandwidth_hours</code>, <code>min_valid_fraction</code></td>
-<td>Rescales amplitude and has strong edge artefacts.</td>
+<td>Rescales amplitude and has strong edge artefacts. An earlier approximation of BioDare2's <code>amp&amp;baseline</code>, which <code>amp&amp;baseline</code> selected in version 0.18.0 and earlier.</td>
+</tr>
+<tr>
+<td><code>biodare_amp_baseline</code> (<code>amp&amp;baseline</code>, <code>biodare_amp&amp;baseline</code>)</td>
+<td>Matching BioDare2's <code>amp&amp;baseline</code> option</td>
+<td><code>end_points</code></td>
+<td>As <code>biodare_baseline</code>, then divides by the local size of the swings; records of 30 hours or less get the baseline step only.</td>
 </tr>
 <tr>
 <td><code>asymmetric_least_squares</code> (<code>asls</code>, <code>als</code>)</td>
@@ -3626,6 +3660,11 @@ result.show()
 <td>Asymmetric reweighting passes, from 1 to 100.</td>
 </tr>
 <tr>
+<td><code>end_points</code></td>
+<td style="text-align: right;"><code>"forecast"</code></td>
+<td>How <code>biodare_baseline</code> and <code>biodare_amp_baseline</code> extend each end of the record; see below.</td>
+</tr>
+<tr>
 <td><code>smooth_window_hours</code></td>
 <td style="text-align: right;"><code>0.0</code></td>
 <td>Optional centred smoothing after detrending; zero disables it.</td>
@@ -3639,6 +3678,37 @@ result.show()
 </table>
 <p>The complete action reference also documents <code>recording</code>, <code>config</code>, accepted
 types, units, and returned fields: <a href="../../api/action-reference/#detrend">detrend action</a>.</p>
+<h2 id="biodare-style-detrending-and-its-end-points">BioDare-style detrending and its end points<a class="headerlink" href="#biodare-style-detrending-and-its-end-points" title="Permanent link">&para;</a></h2>
+<p>A local fit near the start or end of a record has data on one side only, so it
+tilts towards whatever the last few points do. BioDare2 avoids this by adding
+10 made-up hourly points before the first sample and after the last, then
+fitting through the lengthened record. The made-up points are thrown away
+afterwards; no real sample is lost.</p>
+<p><code>end_points</code> chooses how those points are made. Both choices continue the
+record's overall straight-line trend and add a forecast of the rhythm on top.</p>
+<ul>
+<li><code>"forecast"</code> (default): forecast the rhythm from the last 30 hours of
+  pattern. The forecast falls back when a forecast point lands more than one
+  full data range outside the data: it then uses a 15-hour forecast, and if
+  that fails the same check, the straight line alone. This stops the rare
+  forecast that runs away on a real trace (on 436 real traces it switched 3
+  ends). On two sets of 18,000 synthetic traces with a known answer it fired on
+  one end in 72,000, and that trace came out closer to the answer; every other
+  result was identical to the 30-hour forecast without a check.</li>
+<li><code>"biodare"</code>: always use the 15-hour forecast, with no check. Choose this to
+  reproduce BioDare2's numbers as closely as possible. BioDare2 does not
+  publish how it makes its own end points, so results still differ a little,
+  mostly near the ends. On 436 real traces, the largest difference on a trace
+  was typically 1.4 % of the trace's range for <code>biodare_baseline</code> (half of the
+  traces between 0.8 and 2.7 %) and 4.1 % for <code>biodare_amp_baseline</code> (2.6 to
+  6.8 %).</li>
+</ul>
+<pre><code class="language-python">result = trace.detrend(method=&quot;biodare_baseline&quot;, end_points=&quot;biodare&quot;)
+</code></pre>
+<p>The result reports which forecast each end used in <code>end_point_orders</code>.</p>
+<p>In the window, both methods are listed in the <strong>Filter / detrend trace</strong> dialog
+and in the Detrend analysis. Choosing either shows an <strong>End points</strong> control
+with the same two choices.</p>
 <h2 id="use-a-detrender-during-period-estimation">Use a detrender during period estimation<a class="headerlink" href="#use-a-detrender-during-period-estimation" title="Permanent link">&para;</a></h2>
 <p>Set <code>period_detrend</code> to any method or alias above. Every requested period
 estimator then receives the same detrended series.</p>
@@ -3650,7 +3720,8 @@ estimator then receives the same detrended series.</p>
     },
 ).period(method=&quot;lomb&quot;)
 </code></pre>
-<p>The corresponding <code>period_detrend_*</code> settings are listed in the
+<p>For the BioDare-style methods, <code>period_detrend_end_points</code> sets <code>end_points</code>.
+The corresponding <code>period_detrend_*</code> settings are listed in the
 <a href="../../parameters/config-reference/">complete configuration reference</a>.</p>
 <h2 id="choosing-safely">Choosing safely<a class="headerlink" href="#choosing-safely" title="Permanent link">&para;</a></h2>
 <ol>

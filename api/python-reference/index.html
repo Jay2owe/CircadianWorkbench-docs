@@ -3818,7 +3818,7 @@ assert coverage['ok']
 </tr>
 </tbody>
 </table>
-<h2 id="recordingcallerdetrendself-method-str-running_mean-window_hours-float-240-polynomial_degree-int-3-min_valid_fraction-float-05-bandwidth_hours-float-none-none-low_cut_hours-float-450-high_cut_hours-float-40-filter_order-int-2-lowess_fraction-float-none-none-lowess_iterations-int-3-asls_smoothness-float-10000000-asls_asymmetry-float-001-asls_iterations-int-10-smooth_window_hours-float-00-exclude_hours-float-none-none-settings-mappingstr-any-none-none-processedresult"><code>RecordingCaller.detrend(self, method: 'str' = 'running_mean', *, window_hours: 'float' = 24.0, polynomial_degree: 'int' = 3, min_valid_fraction: 'float' = 0.5, bandwidth_hours: 'float | None' = None, low_cut_hours: 'float' = 45.0, high_cut_hours: 'float' = 4.0, filter_order: 'int' = 2, lowess_fraction: 'float | None' = None, lowess_iterations: 'int' = 3, asls_smoothness: 'float' = 1000000.0, asls_asymmetry: 'float' = 0.01, asls_iterations: 'int' = 10, smooth_window_hours: 'float' = 0.0, exclude_hours: 'float | None' = None, settings: 'Mapping[str, Any] | None' = None) -&gt; 'ProcessedResult'</code><a class="headerlink" href="#recordingcallerdetrendself-method-str-running_mean-window_hours-float-240-polynomial_degree-int-3-min_valid_fraction-float-05-bandwidth_hours-float-none-none-low_cut_hours-float-450-high_cut_hours-float-40-filter_order-int-2-lowess_fraction-float-none-none-lowess_iterations-int-3-asls_smoothness-float-10000000-asls_asymmetry-float-001-asls_iterations-int-10-smooth_window_hours-float-00-exclude_hours-float-none-none-settings-mappingstr-any-none-none-processedresult" title="Permanent link">&para;</a></h2>
+<h2 id="recordingcallerdetrendself-method-str-running_mean-window_hours-float-240-polynomial_degree-int-3-min_valid_fraction-float-05-bandwidth_hours-float-none-none-low_cut_hours-float-450-high_cut_hours-float-40-filter_order-int-2-lowess_fraction-float-none-none-lowess_iterations-int-3-asls_smoothness-float-10000000-asls_asymmetry-float-001-asls_iterations-int-10-end_points-str-forecast-smooth_window_hours-float-00-exclude_hours-float-none-none-settings-mappingstr-any-none-none-processedresult"><code>RecordingCaller.detrend(self, method: 'str' = 'running_mean', *, window_hours: 'float' = 24.0, polynomial_degree: 'int' = 3, min_valid_fraction: 'float' = 0.5, bandwidth_hours: 'float | None' = None, low_cut_hours: 'float' = 45.0, high_cut_hours: 'float' = 4.0, filter_order: 'int' = 2, lowess_fraction: 'float | None' = None, lowess_iterations: 'int' = 3, asls_smoothness: 'float' = 1000000.0, asls_asymmetry: 'float' = 0.01, asls_iterations: 'int' = 10, end_points: 'str' = 'forecast', smooth_window_hours: 'float' = 0.0, exclude_hours: 'float | None' = None, settings: 'Mapping[str, Any] | None' = None) -&gt; 'ProcessedResult'</code><a class="headerlink" href="#recordingcallerdetrendself-method-str-running_mean-window_hours-float-240-polynomial_degree-int-3-min_valid_fraction-float-05-bandwidth_hours-float-none-none-low_cut_hours-float-450-high_cut_hours-float-40-filter_order-int-2-lowess_fraction-float-none-none-lowess_iterations-int-3-asls_smoothness-float-10000000-asls_asymmetry-float-001-asls_iterations-int-10-end_points-str-forecast-smooth_window_hours-float-00-exclude_hours-float-none-none-settings-mappingstr-any-none-none-processedresult" title="Permanent link">&para;</a></h2>
 <p>Baseline subtract, smooth, optionally exclude transients, and fit damping.</p>
 <p>Registered action: <a href="../action-reference/#detrend"><code>detrend</code></a>.</p>
 <table>
@@ -3835,7 +3835,7 @@ assert coverage['ok']
 <td><code>method</code></td>
 <td style="text-align: center;">no</td>
 <td><code>"running_mean"</code></td>
-<td>Baseline removal method: none, linear, robust_linear/Huber, first_difference, running_mean, moving_median, lowess/loess, savitzky_golay, polynomial (including cubic/bicubic and poly6), kernel/baseline, amp_baseline, asymmetric_least_squares/asls, hodrick_prescott/HP, or frequency. Units: -.</td>
+<td>Baseline removal method: none, linear, robust_linear/Huber, first_difference, running_mean, moving_median, lowess/loess, savitzky_golay, polynomial (including cubic/bicubic and poly6), kernel, amp_baseline, biodare_baseline/baseline, biodare_amp_baseline/amp&amp;baseline, asymmetric_least_squares/asls, hodrick_prescott/HP, or frequency. Units: -.</td>
 </tr>
 <tr>
 <td><code>window_hours</code></td>
@@ -3908,6 +3908,12 @@ assert coverage['ok']
 <td style="text-align: center;">no</td>
 <td><code>10</code></td>
 <td>Asymmetric least-squares reweighting passes, from 1 to 100. Units: count.</td>
+</tr>
+<tr>
+<td><code>end_points</code></td>
+<td style="text-align: center;">no</td>
+<td><code>"forecast"</code></td>
+<td>How biodare_baseline and biodare_amp_baseline extend each end by 10 hourly points: forecast (checked 30-hour forecast, falling back to 15 hours, then a straight line) or biodare (unchecked 15-hour forecast, closest to BioDare2's numbers). Units: named choice or label.</td>
 </tr>
 <tr>
 <td><code>smooth_window_hours</code></td>

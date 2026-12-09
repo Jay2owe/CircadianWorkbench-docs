@@ -1652,6 +1652,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#mesa-burg-before-019-mesa_burg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MESA (Burg, before 0.19) (mesa_burg)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#mfourfit-mfourfit" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5382,6 +5393,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#mesa-burg-before-019-mesa_burg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MESA (Burg, before 0.19) (mesa_burg)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#mfourfit-mfourfit" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7471,7 +7493,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="detrend"><code>detrend</code><a class="headerlink" href="#detrend" title="Permanent link">&para;</a></h2>
 <p>Baseline subtract, smooth, optionally exclude transients, and fit damping.</p>
-<pre><code class="language-python">cw.call(&quot;detrend&quot;, recording, config=None, detrend_method='running_mean', window_hours=24.0, polynomial_degree=3, min_valid_fraction=0.5, bandwidth_hours=None, low_cut_hours=45.0, high_cut_hours=4.0, filter_order=2, lowess_fraction=None, lowess_iterations=3, asls_smoothness=1000000.0, asls_asymmetry=0.01, asls_iterations=10, smooth_window_hours=0.0, exclude_hours=None)
+<pre><code class="language-python">cw.call(&quot;detrend&quot;, recording, config=None, detrend_method='running_mean', end_points='forecast', window_hours=24.0, polynomial_degree=3, min_valid_fraction=0.5, bandwidth_hours=None, low_cut_hours=45.0, high_cut_hours=4.0, filter_order=2, lowess_fraction=None, lowess_iterations=3, asls_smoothness=1000000.0, asls_asymmetry=0.01, asls_iterations=10, smooth_window_hours=0.0, exclude_hours=None)
 </code></pre>
 <table>
 <thead>
@@ -7507,7 +7529,15 @@
 <td style="text-align: center;">no</td>
 <td><code>"running_mean"</code></td>
 <td>-</td>
-<td>Baseline removal method: none, linear, robust_linear/Huber, first_difference, running_mean, moving_median, lowess/loess, savitzky_golay, polynomial (including cubic/bicubic and poly6), kernel/baseline, amp_baseline, asymmetric_least_squares/asls, hodrick_prescott/HP, or frequency.</td>
+<td>Baseline removal method: none, linear, robust_linear/Huber, first_difference, running_mean, moving_median, lowess/loess, savitzky_golay, polynomial (including cubic/bicubic and poly6), kernel, amp_baseline, biodare_baseline/baseline, biodare_amp_baseline/amp&amp;baseline, asymmetric_least_squares/asls, hodrick_prescott/HP, or frequency.</td>
+</tr>
+<tr>
+<td><code>end_points</code></td>
+<td>string</td>
+<td style="text-align: center;">no</td>
+<td><code>"forecast"</code></td>
+<td>named choice or label</td>
+<td>How biodare_baseline and biodare_amp_baseline extend each end by 10 hourly points: forecast (checked 30-hour forecast, falling back to 15 hours, then a straight line) or biodare (unchecked 15-hour forecast, closest to BioDare2's numbers).</td>
 </tr>
 <tr>
 <td><code>window_hours</code></td>
@@ -9535,9 +9565,9 @@
 <h2 id="period-estimator-settings">Period estimator settings<a class="headerlink" href="#period-estimator-settings" title="Permanent link">&para;</a></h2>
 <p>These references come from each installed method definition; their defaults, units and constraints come from the shared configuration reference. A template-period grid is distinct from a numeric search range. Batch multiple-testing correction is not an individual estimator setting.</p>
 <h3 id="er-periodogram-chi_square">ER Periodogram (<code>chi_square</code>)<a class="headerlink" href="#er-periodogram-chi_square" title="Permanent link">&para;</a></h3>
-<p>Fold-and-compare periodogram: how much of the variance a given period explains, against a chi-square critical value.</p>
+<p>Fold-and-compare periodogram: how much of the variance a given period explains, against a chi-square critical value. Known limit: it often calls noise rhythmic (14% of white-noise and 43% of drifting red-noise test records), so treat a rhythm that only it finds with caution.</p>
 <p>Shared inputs: <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>phase_reference</code>, <code>phase_units</code>.</p>
-<p>Method settings: <code>period_min_hours</code>, <code>period_max_hours</code>, <code>periodogram_alpha</code>, <code>chi_square_spline_interval_hours</code>, <code>chi_square_normalisation</code>.</p>
+<p>Method settings: <code>period_min_hours</code>, <code>period_max_hours</code>, <code>periodogram_alpha</code>, <code>chi_square_spline_interval_hours</code>, <code>chi_square_normalisation</code>, <code>chi_square_period_rule</code>.</p>
 <p>Detrending: explicit <code>period_detrend</code>, with the applicable settings below.</p>
 <ul>
 <li><code>none</code>: no additional controls</li>
@@ -9554,6 +9584,8 @@
 <li><code>asymmetric_least_squares</code>: <code>period_detrend_asls_smoothness</code>, <code>period_detrend_asls_asymmetry</code>, <code>period_detrend_asls_iterations</code></li>
 <li><code>hodrick_prescott</code>: <code>period_detrend_window_hours</code></li>
 <li><code>frequency</code>: <code>period_detrend_low_cut_hours</code>, <code>period_detrend_high_cut_hours</code>, <code>period_detrend_filter_order</code></li>
+<li><code>biodare_baseline</code>: <code>period_detrend_end_points</code></li>
+<li><code>biodare_amp_baseline</code>: <code>period_detrend_end_points</code></li>
 </ul>
 <h3 id="ejtk-ejtk">eJTK (<code>ejtk</code>)<a class="headerlink" href="#ejtk-ejtk" title="Permanent link">&para;</a></h3>
 <p>The same template match with the null built by permutation, which is better calibrated than the analytic one. The rhythmicity test to reach for on sparsely sampled data.</p>
@@ -9575,6 +9607,8 @@
 <li><code>asymmetric_least_squares</code>: <code>period_detrend_asls_smoothness</code>, <code>period_detrend_asls_asymmetry</code>, <code>period_detrend_asls_iterations</code></li>
 <li><code>hodrick_prescott</code>: <code>period_detrend_window_hours</code></li>
 <li><code>frequency</code>: <code>period_detrend_low_cut_hours</code>, <code>period_detrend_high_cut_hours</code>, <code>period_detrend_filter_order</code></li>
+<li><code>biodare_baseline</code>: <code>period_detrend_end_points</code></li>
+<li><code>biodare_amp_baseline</code>: <code>period_detrend_end_points</code></li>
 </ul>
 <h3 id="f-periodogram-f">F Periodogram (<code>f</code>)<a class="headerlink" href="#f-periodogram-f" title="Permanent link">&para;</a></h3>
 <p>The chi-square periodogram's variance ratio tested as an F statistic. BioDare2 has no equivalent; it is kept because it handles unequal sample counts per phase bin.</p>
@@ -9596,9 +9630,11 @@
 <li><code>asymmetric_least_squares</code>: <code>period_detrend_asls_smoothness</code>, <code>period_detrend_asls_asymmetry</code>, <code>period_detrend_asls_iterations</code></li>
 <li><code>hodrick_prescott</code>: <code>period_detrend_window_hours</code></li>
 <li><code>frequency</code>: <code>period_detrend_low_cut_hours</code>, <code>period_detrend_high_cut_hours</code>, <code>period_detrend_filter_order</code></li>
+<li><code>biodare_baseline</code>: <code>period_detrend_end_points</code></li>
+<li><code>biodare_amp_baseline</code>: <code>period_detrend_end_points</code></li>
 </ul>
 <h3 id="fft-nlls-fft_nlls">FFT NLLS (<code>fft_nlls</code>)<a class="headerlink" href="#fft-nlls-fft_nlls" title="Permanent link">&para;</a></h3>
-<p>Sum of independent cosines fitted from FFT starting values, as BioDare2 fits them; the only method that reports an error for period, phase and amplitude, and so the only source of RAE. Validated reconstruction of BioDare2's FFT-NLLS: at BioDare's component count it reproduces BioDare2's exported period, amplitude and phase on 420/432 test traces. The automatic count matched BioDare's on 356/407 traces. Applies BioDare's own trend line. Default: full convergence when a component exceeds 200 h or 1.75x the record (keeps 416/420 exact matches); the BioDare2-compatible preset (nlls_biodare_long_components='biodare') is exact. GOF is BioDare2's (lower is better).</p>
+<p>Sum of independent cosines fitted from FFT starting values, as BioDare2 fits them; the only method that reports an error for period, phase and amplitude, and so the only source of RAE. Validated reconstruction of BioDare2's FFT-NLLS: at BioDare's component count it reproduces BioDare2's exported period, amplitude and phase on 420/432 test traces. Under the BioDare2-compatible preset the automatic count matches BioDare's on 421/432 traces (415/432 exact end to end). Applies BioDare's own trend line. Default: full convergence when a component exceeds 200 h or 1.75x the record (keeps 416/420 exact matches); the BioDare2-compatible preset (nlls_biodare_long_components='biodare') is exact. GOF is BioDare2's (lower is better).</p>
 <p>Shared inputs: <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>phase_reference</code>, <code>phase_units</code>.</p>
 <p>Method settings: <code>period_min_hours</code>, <code>period_max_hours</code>, <code>nlls_biodare_long_components</code>, <code>nlls_biodare_drift_rule</code>, <code>nlls_biodare_components</code>, <code>nlls_biodare_detrend</code>, <code>nlls_biodare_goodness_of_fit</code>, <code>nlls_biodare_full_precision</code>, <code>nlls_biodare_phase_columns</code>, <code>nlls_biodare_gof</code>.</p>
 <p>Detrending: linear (forced by method).</p>
@@ -9622,11 +9658,13 @@
 <li><code>asymmetric_least_squares</code>: <code>period_detrend_asls_smoothness</code>, <code>period_detrend_asls_asymmetry</code>, <code>period_detrend_asls_iterations</code></li>
 <li><code>hodrick_prescott</code>: <code>period_detrend_window_hours</code></li>
 <li><code>frequency</code>: <code>period_detrend_low_cut_hours</code>, <code>period_detrend_high_cut_hours</code>, <code>period_detrend_filter_order</code></li>
+<li><code>biodare_baseline</code>: <code>period_detrend_end_points</code></li>
+<li><code>biodare_amp_baseline</code>: <code>period_detrend_end_points</code></li>
 </ul>
 <h3 id="ls-periodogram-lomb">LS Periodogram (<code>lomb</code>)<a class="headerlink" href="#ls-periodogram-lomb" title="Permanent link">&para;</a></h3>
 <p>Least-squares spectral estimate that tolerates gaps and uneven sampling, and carries a false-alarm probability.</p>
 <p>Shared inputs: <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>phase_reference</code>, <code>phase_units</code>.</p>
-<p>Method settings: <code>period_min_hours</code>, <code>period_max_hours</code>, <code>periodogram_alpha</code>.</p>
+<p>Method settings: <code>period_min_hours</code>, <code>period_max_hours</code>, <code>periodogram_alpha</code>, <code>lomb_period_rule</code>, <code>lomb_average_peaks</code>.</p>
 <p>Detrending: explicit <code>period_detrend</code>, with the applicable settings below.</p>
 <ul>
 <li><code>none</code>: no additional controls</li>
@@ -9643,8 +9681,15 @@
 <li><code>asymmetric_least_squares</code>: <code>period_detrend_asls_smoothness</code>, <code>period_detrend_asls_asymmetry</code>, <code>period_detrend_asls_iterations</code></li>
 <li><code>hodrick_prescott</code>: <code>period_detrend_window_hours</code></li>
 <li><code>frequency</code>: <code>period_detrend_low_cut_hours</code>, <code>period_detrend_high_cut_hours</code>, <code>period_detrend_filter_order</code></li>
+<li><code>biodare_baseline</code>: <code>period_detrend_end_points</code></li>
+<li><code>biodare_amp_baseline</code>: <code>period_detrend_end_points</code></li>
 </ul>
 <h3 id="mesa-mesa">MESA (<code>mesa</code>)<a class="headerlink" href="#mesa-mesa" title="Permanent link">&para;</a></h3>
+<p>Maximum entropy spectrum of an autoregressive model, computed as BioDare2 computes it. Shares no assumptions with the curve-fitting methods. The model order defaults to one third of the points; set mesa_order_rule to biodare2 for BioDare2's numbers.</p>
+<p>Shared inputs: <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>phase_reference</code>, <code>phase_units</code>.</p>
+<p>Method settings: <code>period_min_hours</code>, <code>period_max_hours</code>, <code>mesa_order_rule</code>, <code>mesa_model_length</code>.</p>
+<p>Detrending: linear (forced by method).</p>
+<h3 id="mesa-burg-before-019-mesa_burg">MESA (Burg, before 0.19) (<code>mesa_burg</code>)<a class="headerlink" href="#mesa-burg-before-019-mesa_burg" title="Permanent link">&para;</a></h3>
 <p>Maximum entropy spectrum of an autoregressive model. Shares no assumptions with the curve-fitting methods and is the most resilient of the six to baseline trend, so it is the one to validate the others against.</p>
 <p>Shared inputs: <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>phase_reference</code>, <code>phase_units</code>.</p>
 <p>Method settings: <code>period_min_hours</code>, <code>period_max_hours</code>, <code>mesa_model_length</code>.</p>
@@ -9664,6 +9709,8 @@
 <li><code>asymmetric_least_squares</code>: <code>period_detrend_asls_smoothness</code>, <code>period_detrend_asls_asymmetry</code>, <code>period_detrend_asls_iterations</code></li>
 <li><code>hodrick_prescott</code>: <code>period_detrend_window_hours</code></li>
 <li><code>frequency</code>: <code>period_detrend_low_cut_hours</code>, <code>period_detrend_high_cut_hours</code>, <code>period_detrend_filter_order</code></li>
+<li><code>biodare_baseline</code>: <code>period_detrend_end_points</code></li>
+<li><code>biodare_amp_baseline</code>: <code>period_detrend_end_points</code></li>
 </ul>
 <h3 id="mfourfit-mfourfit">MFourFit (<code>mfourfit</code>)<a class="headerlink" href="#mfourfit-mfourfit" title="Permanent link">&para;</a></h3>
 <p>A main cosine plus up to four harmonics of it, grid-searched over period. BioDare2 rates it the most accurate of the six on entrained data, but it returns a period even for noise, so it needs a significance test beside it.</p>
@@ -9690,6 +9737,8 @@
 <li><code>asymmetric_least_squares</code>: <code>period_detrend_asls_smoothness</code>, <code>period_detrend_asls_asymmetry</code>, <code>period_detrend_asls_iterations</code></li>
 <li><code>hodrick_prescott</code>: <code>period_detrend_window_hours</code></li>
 <li><code>frequency</code>: <code>period_detrend_low_cut_hours</code>, <code>period_detrend_high_cut_hours</code>, <code>period_detrend_filter_order</code></li>
+<li><code>biodare_baseline</code>: <code>period_detrend_end_points</code></li>
+<li><code>biodare_amp_baseline</code>: <code>period_detrend_end_points</code></li>
 </ul>
 
 
