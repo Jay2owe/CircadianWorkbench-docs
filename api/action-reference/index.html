@@ -9713,9 +9713,9 @@
 <li><code>biodare_amp_baseline</code>: <code>period_detrend_end_points</code></li>
 </ul>
 <h3 id="mfourfit-mfourfit">MFourFit (<code>mfourfit</code>)<a class="headerlink" href="#mfourfit-mfourfit" title="Permanent link">&para;</a></h3>
-<p>A main cosine plus up to four harmonics of it, grid-searched over period. BioDare2 rates it the most accurate of the six on entrained data, but it returns a period even for noise, so it needs a significance test beside it.</p>
+<p>A main cosine plus up to four harmonics of it, grid-searched over period. BioDare2 rates it the most accurate of the six on entrained data, but it returns a period even for noise, so it needs a significance test beside it. Set mfourfit_period_rule to biodare2 for BioDare2's numbers.</p>
 <p>Shared inputs: <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>phase_reference</code>, <code>phase_units</code>.</p>
-<p>Method settings: <code>period_min_hours</code>, <code>period_max_hours</code>, <code>mfourfit_step_hours</code>, <code>mfourfit_harmonics</code>.</p>
+<p>Method settings: <code>period_min_hours</code>, <code>period_max_hours</code>, <code>mfourfit_step_hours</code>, <code>mfourfit_harmonics</code>, <code>mfourfit_period_rule</code>.</p>
 <p>Detrending: linear (forced by method).</p>
 <h3 id="spectrum-resampling-spectrum_resampling">Spectrum Resampling (<code>spectrum_resampling</code>)<a class="headerlink" href="#spectrum-resampling-spectrum_resampling" title="Permanent link">&para;</a></h3>
 <p>Bootstraps the smoothed FFT spectrum and averages where the peak lands, which recovers periods finer than the FFT grid can hold. The only method whose confidence interval comes from the data rather than from a fit.</p>

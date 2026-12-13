@@ -3610,7 +3610,7 @@
 
 
 <h1 id="complete-configuration-reference">Complete configuration reference<a class="headerlink" href="#complete-configuration-reference" title="Permanent link">&para;</a></h1>
-<p>All 217 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
+<p>All 218 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
 <p>A partial <code>config</code> or <code>settings</code> object may contain only the keys you change. Configurable registered actions store the complete resolved settings in <code>provenance.effective_config</code>, alongside the changed-settings summary; actions without configuration use <code>None</code>. Explicit action arguments and ordered preprocessing remain distinct from that settings mapping. Defaults come from the installed package, never saved run history. See <a href="../">settings precedence and compatibility loading</a>.</p>
 <h2 id="recording-and-trace-corrections">Recording and trace corrections<a class="headerlink" href="#recording-and-trace-corrections" title="Permanent link">&para;</a></h2>
 <table>
@@ -4296,6 +4296,15 @@
 <td>hours</td>
 <td>≥ 0.001; ≤ 1</td>
 <td>Spacing between candidate periods in the mFourFit grid search.</td>
+</tr>
+<tr>
+<td><code>mfourfit_period_rule</code></td>
+<td>str</td>
+<td><code>"workbench"</code></td>
+<td><code>workbench</code>, <code>biodare2</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Where the mFourFit period comes from: workbench (default; smallest residual over the mfourfit_step_hours grid) or biodare2 (BioDare2's own search, for BioDare2's exact periods; its own 0.02 h grid and five cosines, so mfourfit_step_hours and mfourfit_harmonics do not change the period).</td>
 </tr>
 <tr>
 <td><code>sr_iterations</code></td>

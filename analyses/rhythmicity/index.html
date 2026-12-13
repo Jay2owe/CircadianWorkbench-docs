@@ -3666,7 +3666,7 @@ q_i=\operatorname{BH}(p_i)
 $$</p>
 <p>Implementation: <code>rhythm_detection.py::rhythmicity</code>.</p>
 <h2 id="outputs-and-interpretation">Outputs and interpretation<a class="headerlink" href="#outputs-and-interpretation" title="Permanent link">&para;</a></h2>
-<p>Each series returns its best period and phase, Kendall tau-b effect size, raw p value, corrected q value, rhythmic verdict, and the tested template grid.</p>
+<p>Each series returns its best period, its phase (the time of the peak, as in MetaCycle; a negative tau means the inverted template matched best, and the phase is still the peak), Kendall tau-b effect size, raw p value, corrected q value, rhythmic verdict, and the tested template grid.</p>
 <p><code>cw.call</code> returns a <code>Result</code>: use <code>.data</code> for calculated values, <code>.warnings</code> for scientific qualifications, <code>.provenance</code> for version and input identity, <code>.script</code> for an equivalent replay script, and <code>.files</code> for saved outputs.</p>
 <h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
 <p>All records must share a time grid. Dense recordings are reduced to at most <code>jtk_max_points</code>; classic JTK_CYCLE is retained for comparison with published work but is anti-conservative relative to empirical JTK_CYCLE.</p>
