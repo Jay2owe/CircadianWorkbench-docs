@@ -9639,9 +9639,9 @@
 <p>Method settings: <code>period_min_hours</code>, <code>period_max_hours</code>, <code>nlls_biodare_long_components</code>, <code>nlls_biodare_drift_rule</code>, <code>nlls_biodare_components</code>, <code>nlls_biodare_detrend</code>, <code>nlls_biodare_goodness_of_fit</code>, <code>nlls_biodare_full_precision</code>, <code>nlls_biodare_phase_columns</code>, <code>nlls_biodare_gof</code>.</p>
 <p>Detrending: linear (forced by method).</p>
 <h3 id="jtk_cycle-jtk">JTK_CYCLE (<code>jtk</code>)<a class="headerlink" href="#jtk_cycle-jtk" title="Permanent link">&para;</a></h3>
-<p>Rank correlation against a library of cosine templates, with an analytic null. Kept for comparability with published work; it is known to be anti-conservative, which is why eJTK exists.</p>
+<p>Rank correlation against a library of cosine templates, with an analytic null. Kept for comparability with published work; it is known to be anti-conservative, which is why eJTK exists. jtk_rule='metacycle' gives MetaCycle's meta2d JTK numbers instead.</p>
 <p>Shared inputs: <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>phase_reference</code>, <code>phase_units</code>.</p>
-<p>Method settings: <code>jtk_periods</code>, <code>jtk_asymmetries</code>, <code>jtk_phase_step_hours</code>, <code>jtk_max_points</code>, <code>jtk_alpha</code>.</p>
+<p>Method settings: <code>jtk_periods</code>, <code>jtk_rule</code>, <code>jtk_asymmetries</code>, <code>jtk_phase_step_hours</code>, <code>jtk_max_points</code>, <code>jtk_alpha</code>.</p>
 <p>Detrending: explicit <code>period_detrend</code>, with the applicable settings below.</p>
 <ul>
 <li><code>none</code>: no additional controls</li>

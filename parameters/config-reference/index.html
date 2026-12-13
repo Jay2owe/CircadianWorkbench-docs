@@ -3610,7 +3610,7 @@
 
 
 <h1 id="complete-configuration-reference">Complete configuration reference<a class="headerlink" href="#complete-configuration-reference" title="Permanent link">&para;</a></h1>
-<p>All 218 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
+<p>All 219 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
 <p>A partial <code>config</code> or <code>settings</code> object may contain only the keys you change. Configurable registered actions store the complete resolved settings in <code>provenance.effective_config</code>, alongside the changed-settings summary; actions without configuration use <code>None</code>. Explicit action arguments and ordered preprocessing remain distinct from that settings mapping. Defaults come from the installed package, never saved run history. See <a href="../">settings precedence and compatibility loading</a>.</p>
 <h2 id="recording-and-trace-corrections">Recording and trace corrections<a class="headerlink" href="#recording-and-trace-corrections" title="Permanent link">&para;</a></h2>
 <table>
@@ -4535,6 +4535,15 @@
 <td>hours</td>
 <td></td>
 <td>Template periods tested by JTK_CYCLE and empirical JTK_CYCLE.</td>
+</tr>
+<tr>
+<td><code>jtk_rule</code></td>
+<td>str</td>
+<td><code>"workbench"</code></td>
+<td><code>workbench</code>, <code>metacycle</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Which classic JTK_CYCLE: workbench (default; Kendall's tau-b against the jtk_periods templates, normal-approximation p) or metacycle (MetaCycle 1.2.1's meta2d JTK number for number: every multiple of the sampling interval from the smallest to the largest jtk_periods value, half-interval phases, exact p-value and an amplitude; jtk_asymmetries and jtk_phase_step_hours do not apply). eJTK is unaffected.</td>
 </tr>
 <tr>
 <td><code>jtk_asymmetries</code></td>
