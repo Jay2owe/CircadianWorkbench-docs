@@ -258,7 +258,7 @@
   <span class="md-ellipsis">
     
   
-    Getting started
+    Use the app
   
 
     
@@ -280,7 +280,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Getting started
+    Use the app
   
 
           </label>
@@ -2473,6 +2473,33 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run terminal commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -2506,7 +2533,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -2517,7 +2544,7 @@
   <span class="md-ellipsis">
     
   
-    Python
+    Write Python
   
 
     
@@ -2528,18 +2555,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Python
+    Write Python
   
 
           </label>
@@ -2835,7 +2862,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2857,14 +2884,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2994,7 +3021,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -3016,14 +3043,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3189,15 +3216,15 @@
 <p>Elapsed and estimated runtime in sample-size calculations, and declared output locations in report/export results, are not scientific equality claims. The existing wall-clock cost guard still applies. File-only export actions retain a workflow record, not a claim of identical file bytes; destructive actions require a new explicit call. Configuration-only scripts retain manual onset corrections and check software, but cannot verify an input hash they were never given. Verified equality is limited to the recorded software/platform conditions, not arbitrary machines or upgrades.</p>
 <h1 id="constructors-and-dispatch">Constructors and dispatch<a class="headerlink" href="#constructors-and-dispatch" title="Permanent link">&para;</a></h1>
 <h2 id="discover-supported-methods">Discover supported methods<a class="headerlink" href="#discover-supported-methods" title="Permanent link">&para;</a></h2>
-<pre><code class="language-python">import circadian_workbench as cw
-
-methods = cw.call('period_methods').data['methods']
-lomb = next(method for method in methods if method['key'] == 'lomb')
-arguments = lomb['arguments']  # live defaults, units, choices and constraints
-contract = cw.describe('estimate_period')  # inputs, result meanings and figure views
-coverage = cw.discover()  # independently checks package modules and scientific bindings
-assert coverage['ok']
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">circadian_workbench</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cw</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">methods</span> <span class="o">=</span> <span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s1">'period_methods'</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'methods'</span><span class="p">]</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">lomb</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">method</span> <span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="n">methods</span> <span class="k">if</span> <span class="n">method</span><span class="p">[</span><span class="s1">'key'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'lomb'</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">arguments</span> <span class="o">=</span> <span class="n">lomb</span><span class="p">[</span><span class="s1">'arguments'</span><span class="p">]</span>  <span class="c1"># live defaults, units, choices and constraints</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">contract</span> <span class="o">=</span> <span class="n">cw</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s1">'estimate_period'</span><span class="p">)</span>  <span class="c1"># inputs, result meanings and figure views</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">coverage</span> <span class="o">=</span> <span class="n">cw</span><span class="o">.</span><span class="n">discover</span><span class="p">()</span>  <span class="c1"># independently checks package modules and scientific bindings</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">assert</span> <span class="n">coverage</span><span class="p">[</span><span class="s1">'ok'</span><span class="p">]</span>
+</code></pre></div>
 <p>Discovery is read-only and needs no server. Select a subset of these definitions; do not maintain another circadian registry. A declared figure view requires its completed result payload; discovery does not execute an analysis.</p>
 <h2 id="cwdemo_data-tracecaller"><code>cw.demo_data() -&gt; "'TraceCaller'"</code><a class="headerlink" href="#cwdemo_data-tracecaller" title="Permanent link">&para;</a></h2>
 <p>Return twelve days of hourly samples with a 24 h cycle and amplitude 3.</p>

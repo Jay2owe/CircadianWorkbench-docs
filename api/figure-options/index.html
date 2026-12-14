@@ -258,7 +258,7 @@
   <span class="md-ellipsis">
     
   
-    Getting started
+    Use the app
   
 
     
@@ -280,7 +280,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Getting started
+    Use the app
   
 
           </label>
@@ -2473,6 +2473,33 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run terminal commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -2506,7 +2533,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -2517,7 +2544,7 @@
   <span class="md-ellipsis">
     
   
-    Python
+    Write Python
   
 
     
@@ -2528,18 +2555,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Python
+    Write Python
   
 
           </label>
@@ -2835,7 +2862,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2857,14 +2884,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2994,7 +3021,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -3016,14 +3043,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3227,19 +3254,19 @@ Resolved figures contain detached display values and can be rendered after
 unrelated plots without adopting their settings. Reproducibility assumes
 fixed data, explicit options and software versions, not arbitrary upgrades.</p>
 <h2 id="plot-and-save-a-completed-result">Plot and save a completed result<a class="headerlink" href="#plot-and-save-a-completed-result" title="Permanent link">&para;</a></h2>
-<pre><code class="language-python">import circadian_workbench as workbench
-
-recording = workbench.open(&quot;mouse.awd&quot;)
-result = recording.detrend(window_hours=24).compare_periods()
-saved = result.plot().save(&quot;periods.svg&quot;)
-print(saved.path)  # actual path under .circadian-agent
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">circadian_workbench</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">workbench</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">recording</span> <span class="o">=</span> <span class="n">workbench</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"mouse.awd"</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">result</span> <span class="o">=</span> <span class="n">recording</span><span class="o">.</span><span class="n">detrend</span><span class="p">(</span><span class="n">window_hours</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span><span class="o">.</span><span class="n">compare_periods</span><span class="p">()</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">saved</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"periods.svg"</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">saved</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>  <span class="c1"># actual path under .circadian-agent</span>
+</code></pre></div>
 <p><code>result.available_plots</code> lists explicit view names, default first. For example,
 <code>recording.bouts()</code> offers <code>bout_lengths</code> and <code>interbout_serial</code>:</p>
-<pre><code class="language-python">result = recording.bouts()
-figure = result.plot(&quot;interbout_serial&quot;, theme=&quot;classic&quot;, show_grid=False)
-saved = figure.save(&quot;intervals.pdf&quot;, root=&quot;my-figures&quot;)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">result</span> <span class="o">=</span> <span class="n">recording</span><span class="o">.</span><span class="n">bouts</span><span class="p">()</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">figure</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"interbout_serial"</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"classic"</span><span class="p">,</span> <span class="n">show_grid</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">saved</span> <span class="o">=</span> <span class="n">figure</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"intervals.pdf"</span><span class="p">,</span> <span class="n">root</span><span class="o">=</span><span class="s2">"my-figures"</span><span class="p">)</span>
+</code></pre></div>
 <p>Plotting uses the completed result, never a new scientific analysis or a fresh
 read of the source. <code>figure.definition</code> and <code>figure.data</code> return detached copies
 of the declared geometry and displayed values. Named display arguments override

@@ -258,7 +258,7 @@
   <span class="md-ellipsis">
     
   
-    Getting started
+    Use the app
   
 
     
@@ -280,7 +280,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Getting started
+    Use the app
   
 
           </label>
@@ -2475,6 +2475,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../terminal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run terminal commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
       
@@ -2504,7 +2531,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2515,7 +2542,7 @@
   <span class="md-ellipsis">
     
   
-    Python
+    Write Python
   
 
     
@@ -2526,18 +2553,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Python
+    Write Python
   
 
           </label>
@@ -2777,7 +2804,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -2799,14 +2826,14 @@
             </a>
             
               
-              <label class="md-nav__link md-nav__link--active" for="__nav_8" id="__nav_8_label" tabindex="0">
+              <label class="md-nav__link md-nav__link--active" for="__nav_9" id="__nav_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2936,7 +2963,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2958,14 +2985,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3150,11 +3177,11 @@
 <p>Workbench owns these definitions, like a single labelled measuring set shared
 by several benches. Motion and Auto-Organotypic select the definitions they
 need; they do not redefine a unit or scientific default.</p>
-<pre><code class="language-python">import circadian_workbench as workbench
-
-contract = workbench.describe(&quot;compare_periods&quot;)
-settings_help = contract[&quot;config_arguments&quot;]
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">circadian_workbench</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">workbench</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">contract</span> <span class="o">=</span> <span class="n">workbench</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"compare_periods"</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">settings_help</span> <span class="o">=</span> <span class="n">contract</span><span class="p">[</span><span class="s2">"config_arguments"</span><span class="p">]</span>
+</code></pre></div>
 <p>The action's parameter <code>references</code> identify which configuration definitions
 apply. Consumer <code>argument_group()</code> calls expose those same selected definitions
 as a fresh mapping. Display-only controls are owned separately by the shared
@@ -3177,8 +3204,8 @@ The shared validator explains errors beside the field without changing its value
 Switching questions retains drafts; temporarily irrelevant fields keep their
 values but are not submitted.</p>
 <h2 id="one-precedence-rule">One precedence rule<a class="headerlink" href="#one-precedence-rule" title="Permanent link">&para;</a></h2>
-<pre><code class="language-text">named method argument &gt; per-call settings &gt; bound settings &gt; installed defaults
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>named method argument &gt; per-call settings &gt; bound settings &gt; installed defaults
+</code></pre></div>
 <p>Bound settings are ones explicitly supplied when constructing the caller, not
 ones found in earlier runs. <code>None</code> means omitted; zero and <code>False</code> remain explicit.
 Unknown names, incompatible aliases and invalid new values raise an input error.

@@ -258,7 +258,7 @@
   <span class="md-ellipsis">
     
   
-    Getting started
+    Use the app
   
 
     
@@ -280,7 +280,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Getting started
+    Use the app
   
 
           </label>
@@ -2601,6 +2601,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../terminal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run terminal commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
       
@@ -2630,7 +2657,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2641,7 +2668,7 @@
   <span class="md-ellipsis">
     
   
-    Python
+    Write Python
   
 
     
@@ -2652,18 +2679,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Python
+    Write Python
   
 
           </label>
@@ -2901,7 +2928,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2923,14 +2950,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3060,7 +3087,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -3082,14 +3109,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3330,65 +3357,65 @@
 <h2 id="save-your-work">Save your work<a class="headerlink" href="#save-your-work" title="Permanent link">&para;</a></h2>
 <p>Use <strong>Save project</strong> to reopen the analysis with its settings, or <strong>Export</strong> to download selected plots and tables. Keep the recording with the project. <a href="../../outputs/">Choose what to save</a>.</p>
 <h2 id="compare-methods-after-removing-a-24-hour-running-mean-from-an-activity-file">Compare methods after removing a 24-hour running mean from an activity file<a class="headerlink" href="#compare-methods-after-removing-a-24-hour-running-mean-from-an-activity-file" title="Permanent link">&para;</a></h2>
-<pre><code class="language-python">import circadian_workbench as workbench
-
-recording = workbench.open(&quot;mouse.awd&quot;)
-result = recording.detrend(window_hours=24).compare_periods()
-result.plot().save(&quot;periods.svg&quot;)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">circadian_workbench</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">workbench</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">recording</span> <span class="o">=</span> <span class="n">workbench</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"mouse.awd"</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">result</span> <span class="o">=</span> <span class="n">recording</span><span class="o">.</span><span class="n">detrend</span><span class="p">(</span><span class="n">window_hours</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span><span class="o">.</span><span class="n">compare_periods</span><span class="p">()</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">result</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"periods.svg"</span><span class="p">)</span>
+</code></pre></div>
 <h2 id="compare-methods-on-your-own-arrays-of-elapsed-hours-and-measured-values">Compare methods on your own arrays of elapsed hours and measured values<a class="headerlink" href="#compare-methods-on-your-own-arrays-of-elapsed-hours-and-measured-values" title="Permanent link">&para;</a></h2>
 <p>Define <code>hours</code> and <code>values</code> as equal-length lists before running this example.</p>
-<pre><code class="language-python">import circadian_workbench as workbench
-
-recording = workbench.trace(
-    hours,
-    values,
-    settings={&quot;period_min_hours&quot;: 20, &quot;period_max_hours&quot;: 28},
-)
-result = recording.compare_periods()
-result.plot(theme=&quot;classic&quot;).save(&quot;periods.svg&quot;)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">circadian_workbench</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">workbench</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">recording</span> <span class="o">=</span> <span class="n">workbench</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">hours</span><span class="p">,</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">values</span><span class="p">,</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">settings</span><span class="o">=</span><span class="p">{</span><span class="s2">"period_min_hours"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"period_max_hours"</span><span class="p">:</span> <span class="mi">28</span><span class="p">},</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">)</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">result</span> <span class="o">=</span> <span class="n">recording</span><span class="o">.</span><span class="n">compare_periods</span><span class="p">()</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">result</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"classic"</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"periods.svg"</span><span class="p">)</span>
+</code></pre></div>
 <h2 id="keep-missing-samples-and-units-when-fitting-a-fixed-cycle">Keep missing samples and units when fitting a fixed cycle<a class="headerlink" href="#keep-missing-samples-and-units-when-fitting-a-fixed-cycle" title="Permanent link">&para;</a></h2>
-<pre><code class="language-python">import math
-import circadian_workbench as workbench
-
-hours = list(range(168))
-values = [20 + 0.02 * hour + 4 * math.cos(2 * math.pi * hour / 23.5)
-          for hour in hours]
-values[50] = None
-trace = workbench.trace(
-    hours, values, name=&quot;Synthetic cell&quot;, value_label=&quot;Luminescence&quot;,
-    value_unit=&quot;photons/s&quot;,
-    settings={&quot;period_min_hours&quot;: 21, &quot;period_max_hours&quot;: 27,
-              &quot;period_hours&quot;: 24, &quot;bin_minutes&quot;: 60},
-)
-processed = trace.detrend(window_hours=24)
-result = processed.compare_periods([&quot;lomb&quot;, &quot;mesa&quot;],
-                                  settings={&quot;period_max_hours&quot;: 26})
-print(result.tables[&quot;estimates&quot;])
-figure = result.plot(theme=&quot;classic&quot;, show_grid=False)
-saved = figure.save(&quot;numeric-periods.svg&quot;, root=&quot;my-figures&quot;)
-print(saved.path)
-
-# This fit overrides the per-call 24-hour cycle; it does not change the search.
-fixed_fit = processed.fit_cosinor(period_hours=23.5, settings={&quot;period_hours&quot;: 24})
-print(fixed_fit.amplitude)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">circadian_workbench</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">workbench</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">hours</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">168</span><span class="p">))</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">20</span> <span class="o">+</span> <span class="mf">0.02</span> <span class="o">*</span> <span class="n">hour</span> <span class="o">+</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">hour</span> <span class="o">/</span> <span class="mf">23.5</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>          <span class="k">for</span> <span class="n">hour</span> <span class="ow">in</span> <span class="n">hours</span><span class="p">]</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">values</span><span class="p">[</span><span class="mi">50</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">trace</span> <span class="o">=</span> <span class="n">workbench</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">hours</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Synthetic cell"</span><span class="p">,</span> <span class="n">value_label</span><span class="o">=</span><span class="s2">"Luminescence"</span><span class="p">,</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">value_unit</span><span class="o">=</span><span class="s2">"photons/s"</span><span class="p">,</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="n">settings</span><span class="o">=</span><span class="p">{</span><span class="s2">"period_min_hours"</span><span class="p">:</span> <span class="mi">21</span><span class="p">,</span> <span class="s2">"period_max_hours"</span><span class="p">:</span> <span class="mi">27</span><span class="p">,</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>              <span class="s2">"period_hours"</span><span class="p">:</span> <span class="mi">24</span><span class="p">,</span> <span class="s2">"bin_minutes"</span><span class="p">:</span> <span class="mi">60</span><span class="p">},</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="p">)</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">processed</span> <span class="o">=</span> <span class="n">trace</span><span class="o">.</span><span class="n">detrend</span><span class="p">(</span><span class="n">window_hours</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="n">result</span> <span class="o">=</span> <span class="n">processed</span><span class="o">.</span><span class="n">compare_periods</span><span class="p">([</span><span class="s2">"lomb"</span><span class="p">,</span> <span class="s2">"mesa"</span><span class="p">],</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>                                  <span class="n">settings</span><span class="o">=</span><span class="p">{</span><span class="s2">"period_max_hours"</span><span class="p">:</span> <span class="mi">26</span><span class="p">})</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"estimates"</span><span class="p">])</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="n">figure</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"classic"</span><span class="p">,</span> <span class="n">show_grid</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="n">saved</span> <span class="o">=</span> <span class="n">figure</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"numeric-periods.svg"</span><span class="p">,</span> <span class="n">root</span><span class="o">=</span><span class="s2">"my-figures"</span><span class="p">)</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="nb">print</span><span class="p">(</span><span class="n">saved</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="c1"># This fit overrides the per-call 24-hour cycle; it does not change the search.</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="n">fixed_fit</span> <span class="o">=</span> <span class="n">processed</span><span class="o">.</span><span class="n">fit_cosinor</span><span class="p">(</span><span class="n">period_hours</span><span class="o">=</span><span class="mf">23.5</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="p">{</span><span class="s2">"period_hours"</span><span class="p">:</span> <span class="mi">24</span><span class="p">})</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="nb">print</span><span class="p">(</span><span class="n">fixed_fit</span><span class="o">.</span><span class="n">amplitude</span><span class="p">)</span>
+</code></pre></div>
 <h2 id="compare-two-simulated-reporter-channels">Compare two simulated reporter channels<a class="headerlink" href="#compare-two-simulated-reporter-channels" title="Permanent link">&para;</a></h2>
-<pre><code class="language-python">import math
-import circadian_workbench as workbench
-
-hours = list(range(168))
-reporters = {
-    &quot;PER2&quot;: [10 + math.cos(2 * math.pi * hour / 24) for hour in hours],
-    &quot;BMAL1&quot;: [10 + math.cos(2 * math.pi * (hour - 6) / 24) for hour in hours],
-}
-recording = workbench.channels(hours, reporters, name=&quot;Synthetic dual reporter&quot;,
-                              settings={&quot;period_min_hours&quot;: 22, &quot;period_max_hours&quot;: 26})
-result = recording.compare()
-print(result.tables[&quot;channels&quot;])
-result.plot().save(&quot;reporter-comparison.svg&quot;)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">circadian_workbench</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">workbench</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">hours</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">168</span><span class="p">))</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">reporters</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="s2">"PER2"</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">hour</span> <span class="o">/</span> <span class="mi">24</span><span class="p">)</span> <span class="k">for</span> <span class="n">hour</span> <span class="ow">in</span> <span class="n">hours</span><span class="p">],</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="s2">"BMAL1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="p">(</span><span class="n">hour</span> <span class="o">-</span> <span class="mi">6</span><span class="p">)</span> <span class="o">/</span> <span class="mi">24</span><span class="p">)</span> <span class="k">for</span> <span class="n">hour</span> <span class="ow">in</span> <span class="n">hours</span><span class="p">],</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="p">}</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">recording</span> <span class="o">=</span> <span class="n">workbench</span><span class="o">.</span><span class="n">channels</span><span class="p">(</span><span class="n">hours</span><span class="p">,</span> <span class="n">reporters</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Synthetic dual reporter"</span><span class="p">,</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>                              <span class="n">settings</span><span class="o">=</span><span class="p">{</span><span class="s2">"period_min_hours"</span><span class="p">:</span> <span class="mi">22</span><span class="p">,</span> <span class="s2">"period_max_hours"</span><span class="p">:</span> <span class="mi">26</span><span class="p">})</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">result</span> <span class="o">=</span> <span class="n">recording</span><span class="o">.</span><span class="n">compare</span><span class="p">()</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"channels"</span><span class="p">])</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">result</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"reporter-comparison.svg"</span><span class="p">)</span>
+</code></pre></div>
 
 
 

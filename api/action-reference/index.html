@@ -258,7 +258,7 @@
   <span class="md-ellipsis">
     
   
-    Getting started
+    Use the app
   
 
     
@@ -280,7 +280,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Getting started
+    Use the app
   
 
           </label>
@@ -2473,6 +2473,33 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run terminal commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -2506,7 +2533,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -2517,7 +2544,7 @@
   <span class="md-ellipsis">
     
   
-    Python
+    Write Python
   
 
     
@@ -2528,18 +2555,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Python
+    Write Python
   
 
           </label>
@@ -3930,7 +3957,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -3952,14 +3979,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4089,7 +4116,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -4111,14 +4138,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -5375,8 +5402,8 @@
 <p>All successful actions return data, warnings, provenance, and an equivalent replay script. File-writing actions place files under <code>root</code>; source recordings remain read-only.</p>
 <h2 id="nested_comparison"><code>nested_comparison</code><a class="headerlink" href="#nested_comparison" title="Permanent link">&para;</a></h2>
 <p>Compare explicit biological samples across conditions, retaining cells but accounting for shared animals and optional slices.</p>
-<pre><code class="language-python">cw.call(&quot;nested_comparison&quot;, nested_rows=None, nested_options=None, nested_channels=None, nested_profiles=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"nested_comparison"</span><span class="p">,</span> <span class="n">nested_rows</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nested_options</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nested_channels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nested_profiles</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -5427,8 +5454,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="group_contrasts"><code>group_contrasts</code><a class="headerlink" href="#group_contrasts" title="Permanent link">&para;</a></h2>
 <p>Declared group contrasts of pooled per-unit tables: reduce to the replication unit, test, and correct within each declared family.</p>
-<pre><code class="language-python">cw.call(&quot;group_contrasts&quot;, contrast_tables, contrast_specs, contrast_missing_columns={}, contrast_resamples=2000, contrast_seed=20260902)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"group_contrasts"</span><span class="p">,</span> <span class="n">contrast_tables</span><span class="p">,</span> <span class="n">contrast_specs</span><span class="p">,</span> <span class="n">contrast_missing_columns</span><span class="o">=</span><span class="p">{},</span> <span class="n">contrast_resamples</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">contrast_seed</span><span class="o">=</span><span class="mi">20260902</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -5487,8 +5514,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="sample_contrast"><code>sample_contrast</code><a class="headerlink" href="#sample_contrast" title="Permanent link">&para;</a></h2>
 <p>Permutation contrast of one finite aggregate per independent or matched biological sample; never frames, pairs or cells.</p>
-<pre><code class="language-python">cw.call(&quot;sample_contrast&quot;, reference_values, target_values, contrast_settings, contrast_design='independent', contrast_metrics=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"sample_contrast"</span><span class="p">,</span> <span class="n">reference_values</span><span class="p">,</span> <span class="n">target_values</span><span class="p">,</span> <span class="n">contrast_settings</span><span class="p">,</span> <span class="n">contrast_design</span><span class="o">=</span><span class="s1">'independent'</span><span class="p">,</span> <span class="n">contrast_metrics</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -5547,8 +5574,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="association"><code>association</code><a class="headerlink" href="#association" title="Permanent link">&para;</a></h2>
 <p>Association evidence under a declared null: truncated time-shift, complete lag search, sample pairing permutation, rank pattern or exact sign test.</p>
-<pre><code class="language-python">cw.call(&quot;association&quot;, association_kind, association_reference, association_question, association_target=None, association_support=None, association_lags_hours=None, association_unit_ids=None, association_alpha=0.05)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"association"</span><span class="p">,</span> <span class="n">association_kind</span><span class="p">,</span> <span class="n">association_reference</span><span class="p">,</span> <span class="n">association_question</span><span class="p">,</span> <span class="n">association_target</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">association_support</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">association_lags_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">association_unit_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">association_alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -5631,8 +5658,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="spatial_permutation"><code>spatial_permutation</code><a class="headerlink" href="#spatial_permutation" title="Permanent link">&para;</a></h2>
 <p>Random-label evidence for a declared spatial question: complete cell marks permuted among fixed locations.</p>
-<pre><code class="language-python">cw.call(&quot;spatial_permutation&quot;, spatial_marks, spatial_reference_indices, spatial_target_indices, spatial_distances, spatial_near, spatial_question)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"spatial_permutation"</span><span class="p">,</span> <span class="n">spatial_marks</span><span class="p">,</span> <span class="n">spatial_reference_indices</span><span class="p">,</span> <span class="n">spatial_target_indices</span><span class="p">,</span> <span class="n">spatial_distances</span><span class="p">,</span> <span class="n">spatial_near</span><span class="p">,</span> <span class="n">spatial_question</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -5699,8 +5726,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="segmented_regression"><code>segmented_regression</code><a class="headerlink" href="#segmented_regression" title="Permanent link">&para;</a></h2>
 <p>One predeclared before/after mean contrast within a series, fitted by feasible GLS with stationary autoregressive errors.</p>
-<pre><code class="language-python">cw.call(&quot;segmented_regression&quot;, regression_baseline, regression_target, regression_settings, regression_operation='mean', regression_alpha=0.05)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"segmented_regression"</span><span class="p">,</span> <span class="n">regression_baseline</span><span class="p">,</span> <span class="n">regression_target</span><span class="p">,</span> <span class="n">regression_settings</span><span class="p">,</span> <span class="n">regression_operation</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">regression_alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -5759,8 +5786,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="rhythm_timing_summary"><code>rhythm_timing_summary</code><a class="headerlink" href="#rhythm_timing_summary" title="Permanent link">&para;</a></h2>
 <p>Keep observed cell timing, within-sample phase agreement and independent-sample repetition separate.</p>
-<pre><code class="language-python">cw.call(&quot;rhythm_timing_summary&quot;, timing_records, independent_units=False, summary_settings={})
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"rhythm_timing_summary"</span><span class="p">,</span> <span class="n">timing_records</span><span class="p">,</span> <span class="n">independent_units</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">summary_settings</span><span class="o">=</span><span class="p">{})</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -5803,8 +5830,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="rhythm_pair_timing"><code>rhythm_pair_timing</code><a class="headerlink" href="#rhythm_pair_timing" title="Permanent link">&para;</a></h2>
 <p>Compare uncertainty-supported detected rhythms through signed, gap-preserving analytic timing.</p>
-<pre><code class="language-python">cw.call(&quot;rhythm_pair_timing&quot;, timing_reference, timing_target, timing_settings={})
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"rhythm_pair_timing"</span><span class="p">,</span> <span class="n">timing_reference</span><span class="p">,</span> <span class="n">timing_target</span><span class="p">,</span> <span class="n">timing_settings</span><span class="o">=</span><span class="p">{})</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -5847,8 +5874,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="rhythm_window_comparison"><code>rhythm_window_comparison</code><a class="headerlink" href="#rhythm_window_comparison" title="Permanent link">&para;</a></h2>
 <p>Compare resolved native fitted components across distinct original windows with explicit residual assumptions and guarded phase comparability.</p>
-<pre><code class="language-python">cw.call(&quot;rhythm_window_comparison&quot;, window_reference, window_target, window_comparison_settings={})
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"rhythm_window_comparison"</span><span class="p">,</span> <span class="n">window_reference</span><span class="p">,</span> <span class="n">window_target</span><span class="p">,</span> <span class="n">window_comparison_settings</span><span class="o">=</span><span class="p">{})</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -5891,8 +5918,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="detection_agreement"><code>detection_agreement</code><a class="headerlink" href="#detection_agreement" title="Permanent link">&para;</a></h2>
 <p>Chance-corrected detection agreement with missing tests and biological sample units retained.</p>
-<pre><code class="language-python">cw.call(&quot;detection_agreement&quot;, agreement_records, independent_units=False, agreement_confidence=0.95, sample_fraction_method='none', agreement_permutations=9999, agreement_seed=20260910)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"detection_agreement"</span><span class="p">,</span> <span class="n">agreement_records</span><span class="p">,</span> <span class="n">independent_units</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">agreement_confidence</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">sample_fraction_method</span><span class="o">=</span><span class="s1">'none'</span><span class="p">,</span> <span class="n">agreement_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span> <span class="n">agreement_seed</span><span class="o">=</span><span class="mi">20260910</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -5959,8 +5986,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="inspect"><code>inspect</code><a class="headerlink" href="#inspect" title="Permanent link">&para;</a></h2>
 <p>Grounding snapshot: actions, defaults, and optional recording metadata.</p>
-<pre><code class="language-python">cw.call(&quot;inspect&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"inspect"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -5996,15 +6023,15 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="describe_config"><code>describe_config</code><a class="headerlink" href="#describe_config" title="Permanent link">&para;</a></h2>
 <p>Every config key, default, and enum domain.</p>
-<pre><code class="language-python">cw.call(&quot;describe_config&quot;)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"describe_config"</span><span class="p">)</span>
+</code></pre></div>
 <p>This action has no parameters.</p>
 <p>Result access: <code>raw</code>.</p>
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="normalize_config"><code>normalize_config</code><a class="headerlink" href="#normalize_config" title="Permanent link">&para;</a></h2>
 <p>Clamp and complete a partial config.</p>
-<pre><code class="language-python">cw.call(&quot;normalize_config&quot;, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"normalize_config"</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6032,8 +6059,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="bounded_mean_interval"><code>bounded_mean_interval</code><a class="headerlink" href="#bounded_mean_interval" title="Permanent link">&para;</a></h2>
 <p>Conservative uncertainty for a weighted bounded score with shared observations grouped.</p>
-<pre><code class="language-python">cw.call(&quot;bounded_mean_interval&quot;, bounded_units, confidence_level, interval_bounds)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"bounded_mean_interval"</span><span class="p">,</span> <span class="n">bounded_units</span><span class="p">,</span> <span class="n">confidence_level</span><span class="p">,</span> <span class="n">interval_bounds</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6076,8 +6103,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="filter_trace"><code>filter_trace</code><a class="headerlink" href="#filter_trace" title="Permanent link">&para;</a></h2>
 <p>Filter a signed trace within declared time windows without filling recording gaps.</p>
-<pre><code class="language-python">cw.call(&quot;filter_trace&quot;, hours, trace_values, filtering)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"filter_trace"</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">trace_values</span><span class="p">,</span> <span class="n">filtering</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6120,8 +6147,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="benchmark_cases"><code>benchmark_cases</code><a class="headerlink" href="#benchmark_cases" title="Permanent link">&para;</a></h2>
 <p>Generate reproducible known-truth rhythm, negative and insufficient-data benchmark cases.</p>
-<pre><code class="language-python">cw.call(&quot;benchmark_cases&quot;, design, profiles, partition, seed)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"benchmark_cases"</span><span class="p">,</span> <span class="n">design</span><span class="p">,</span> <span class="n">profiles</span><span class="p">,</span> <span class="n">partition</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6172,15 +6199,15 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="normalization_methods"><code>normalization_methods</code><a class="headerlink" href="#normalization_methods" title="Permanent link">&para;</a></h2>
 <p>Every value-normalisation method, formula, alias and requirement.</p>
-<pre><code class="language-python">cw.call(&quot;normalization_methods&quot;)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"normalization_methods"</span><span class="p">)</span>
+</code></pre></div>
 <p>This action has no parameters.</p>
 <p>Result access: <code>raw</code>.</p>
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="normalize"><code>normalize</code><a class="headerlink" href="#normalize" title="Permanent link">&para;</a></h2>
 <p>Normalise one selected trace with an explicit, reproducible method.</p>
-<pre><code class="language-python">cw.call(&quot;normalize&quot;, recording, config=None, normalization_method='minmax', target_min=-1.0, target_max=1.0, reference_value=None, reference_start_hours=None, reference_end_hours=None, reference_statistic='mean', standard_deviation_ddof=0, detrended=False, envelope_floor_fraction=0.1)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"normalize"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalization_method</span><span class="o">=</span><span class="s1">'minmax'</span><span class="p">,</span> <span class="n">target_min</span><span class="o">=-</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">target_max</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">reference_value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reference_start_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reference_end_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reference_statistic</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">standard_deviation_ddof</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">detrended</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">envelope_floor_fraction</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6296,8 +6323,8 @@
 <p>Figure views: <code>processed_trace</code>.</p>
 <h2 id="load_recording"><code>load_recording</code><a class="headerlink" href="#load_recording" title="Permanent link">&para;</a></h2>
 <p>Import a recording and return metadata.</p>
-<pre><code class="language-python">cw.call(&quot;load_recording&quot;, recording)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"load_recording"</span><span class="p">,</span> <span class="n">recording</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6324,15 +6351,15 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="list_output"><code>list_output</code><a class="headerlink" href="#list_output" title="Permanent link">&para;</a></h2>
 <p>List files written under the output root.</p>
-<pre><code class="language-python">cw.call(&quot;list_output&quot;)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"list_output"</span><span class="p">)</span>
+</code></pre></div>
 <p>This action has no parameters.</p>
 <p>Result access: <code>raw</code>.</p>
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="set_group_colours"><code>set_group_colours</code><a class="headerlink" href="#set_group_colours" title="Permanent link">&para;</a></h2>
 <p>Fix the colour a named group is drawn in, overriding the house cycle.</p>
-<pre><code class="language-python">cw.call(&quot;set_group_colours&quot;, colours=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"set_group_colours"</span><span class="p">,</span> <span class="n">colours</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6359,8 +6386,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="summary"><code>summary</code><a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
 <p>Headline read on one recording: period, rhythm, quality, metrics.</p>
-<pre><code class="language-python">cw.call(&quot;summary&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"summary"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6396,8 +6423,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="analyze"><code>analyze</code><a class="headerlink" href="#analyze" title="Permanent link">&para;</a></h2>
 <p>Full analysis with selectable sections.</p>
-<pre><code class="language-python">cw.call(&quot;analyze&quot;, recording, config=None, sections=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"analyze"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sections</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6441,8 +6468,8 @@
 <p>Figure views: <code>activity_profile</code>, <code>periodograms</code>, <code>daily_timing</code>, <code>onset_interval_serial</code>, <code>fft_spectrum</code>, <code>autocorrelation</code>, <code>bout_lengths</code>, <code>interbout_serial</code>, <code>time_series</code>, <code>wavelet</code>, <code>actogram</code>, <code>period_methods</code>.</p>
 <h2 id="quality"><code>quality</code><a class="headerlink" href="#quality" title="Permanent link">&para;</a></h2>
 <p>Data-quality metrics for the selected window.</p>
-<pre><code class="language-python">cw.call(&quot;quality&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"quality"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6478,8 +6505,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="rhythm"><code>rhythm</code><a class="headerlink" href="#rhythm" title="Permanent link">&para;</a></h2>
 <p>Rhythmic/arrhythmic verdict for the configured periodogram.</p>
-<pre><code class="language-python">cw.call(&quot;rhythm&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"rhythm"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6515,8 +6542,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="periodograms"><code>periodograms</code><a class="headerlink" href="#periodograms" title="Permanent link">&para;</a></h2>
 <p>Lomb-Scargle, chi-square and F periodograms.</p>
-<pre><code class="language-python">cw.call(&quot;periodograms&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"periodograms"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6552,8 +6579,8 @@
 <p>Figure views: <code>periodograms</code>.</p>
 <h2 id="daily_measures"><code>daily_measures</code><a class="headerlink" href="#daily_measures" title="Permanent link">&para;</a></h2>
 <p>Daily onset, offset, alpha and phase markers.</p>
-<pre><code class="language-python">cw.call(&quot;daily_measures&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"daily_measures"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6589,8 +6616,8 @@
 <p>Figure views: <code>daily_timing</code>.</p>
 <h2 id="onset_fits"><code>onset_fits</code><a class="headerlink" href="#onset_fits" title="Permanent link">&para;</a></h2>
 <p>Regression fits through daily onsets and offsets.</p>
-<pre><code class="language-python">cw.call(&quot;onset_fits&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"onset_fits"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6626,8 +6653,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="profile"><code>profile</code><a class="headerlink" href="#profile" title="Permanent link">&para;</a></h2>
 <p>Folded average-day activity profile.</p>
-<pre><code class="language-python">cw.call(&quot;profile&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"profile"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6663,8 +6690,8 @@
 <p>Figure views: <code>activity_profile</code>.</p>
 <h2 id="peak_aligned_profile"><code>peak_aligned_profile</code><a class="headerlink" href="#peak_aligned_profile" title="Permanent link">&para;</a></h2>
 <p>Align an average-cycle profile to a participant morning or evening peak.</p>
-<pre><code class="language-python">cw.call(&quot;peak_aligned_profile&quot;, recording, config=None, peak_period, anchor_amplitude=None, peak_options=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"peak_aligned_profile"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">peak_period</span><span class="p">,</span> <span class="n">anchor_amplitude</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">peak_options</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6724,8 +6751,8 @@
 <p>Figure views: <code>peak_aligned_profile</code>.</p>
 <h2 id="cosinor"><code>cosinor</code><a class="headerlink" href="#cosinor" title="Permanent link">&para;</a></h2>
 <p>Cosinor fit at the configured period.</p>
-<pre><code class="language-python">cw.call(&quot;cosinor&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"cosinor"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6761,15 +6788,15 @@
 <p>Figure views: <code>cosinor</code>.</p>
 <h2 id="period_methods"><code>period_methods</code><a class="headerlink" href="#period_methods" title="Permanent link">&para;</a></h2>
 <p>Which period methods are available, and what each one can report.</p>
-<pre><code class="language-python">cw.call(&quot;period_methods&quot;)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"period_methods"</span><span class="p">)</span>
+</code></pre></div>
 <p>This action has no parameters.</p>
 <p>Result access: <code>raw</code>.</p>
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="estimate_period"><code>estimate_period</code><a class="headerlink" href="#estimate_period" title="Permanent link">&para;</a></h2>
 <p>Period, phase and amplitude by one named method.</p>
-<pre><code class="language-python">cw.call(&quot;estimate_period&quot;, recording, config=None, method=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"estimate_period"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6813,8 +6840,8 @@
 <p>Figure views: <code>period_methods</code>.</p>
 <h2 id="compare_periods"><code>compare_periods</code><a class="headerlink" href="#compare_periods" title="Permanent link">&para;</a></h2>
 <p>Run several period methods over one record and return one comparison table.</p>
-<pre><code class="language-python">cw.call(&quot;compare_periods&quot;, recording, config=None, methods=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"compare_periods"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6858,8 +6885,8 @@
 <p>Figure views: <code>compare_periods</code>, <code>fft_nlls_components</code>, <code>mesa_spectrum</code>.</p>
 <h2 id="rhythmicity"><code>rhythmicity</code><a class="headerlink" href="#rhythmicity" title="Permanent link">&para;</a></h2>
 <p>JTK / eJTK rhythmicity test across sparsely sampled series, corrected together.</p>
-<pre><code class="language-python">cw.call(&quot;rhythmicity&quot;, recordings, config=None, rhythmicity_method=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"rhythmicity"</span><span class="p">,</span> <span class="n">recordings</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rhythmicity_method</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6903,8 +6930,8 @@
 <p>Figure views: <code>rhythmicity</code>.</p>
 <h2 id="nonparametric"><code>nonparametric</code><a class="headerlink" href="#nonparametric" title="Permanent link">&para;</a></h2>
 <p>IS, IV, RA, L5 and M10 metrics.</p>
-<pre><code class="language-python">cw.call(&quot;nonparametric&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"nonparametric"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6940,8 +6967,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="bouts"><code>bouts</code><a class="headerlink" href="#bouts" title="Permanent link">&para;</a></h2>
 <p>Activity bout detection and summary statistics.</p>
-<pre><code class="language-python">cw.call(&quot;bouts&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"bouts"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -6977,8 +7004,8 @@
 <p>Figure views: <code>bout_lengths</code>, <code>interbout_serial</code>.</p>
 <h2 id="fft"><code>fft</code><a class="headerlink" href="#fft" title="Permanent link">&para;</a></h2>
 <p>FFT amplitude or power spectrum.</p>
-<pre><code class="language-python">cw.call(&quot;fft&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"fft"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7014,8 +7041,8 @@
 <p>Figure views: <code>fft_spectrum</code>.</p>
 <h2 id="autocorrelation"><code>autocorrelation</code><a class="headerlink" href="#autocorrelation" title="Permanent link">&para;</a></h2>
 <p>Autocorrelation function and best period.</p>
-<pre><code class="language-python">cw.call(&quot;autocorrelation&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"autocorrelation"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7051,8 +7078,8 @@
 <p>Figure views: <code>autocorrelation</code>.</p>
 <h2 id="wavelet_spectrum"><code>wavelet_spectrum</code><a class="headerlink" href="#wavelet_spectrum" title="Permanent link">&para;</a></h2>
 <p>Full numeric Morlet spectrum with phase, amplitude, averages, simulated significance and edge/gap masks.</p>
-<pre><code class="language-python">cw.call(&quot;wavelet_spectrum&quot;, wavelet_values, wavelet_hours, wavelet_options=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"wavelet_spectrum"</span><span class="p">,</span> <span class="n">wavelet_values</span><span class="p">,</span> <span class="n">wavelet_hours</span><span class="p">,</span> <span class="n">wavelet_options</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7095,8 +7122,8 @@
 <p>Figure views: <code>wavelet</code>, <code>wavelet_average</code>, <code>wavelet_phase</code>, <code>wavelet_amplitude</code>.</p>
 <h2 id="wavelet_coherence"><code>wavelet_coherence</code><a class="headerlink" href="#wavelet_coherence" title="Permanent link">&para;</a></h2>
 <p>Cross-wavelet power, smoothed coherence and phase differences of two numeric traces.</p>
-<pre><code class="language-python">cw.call(&quot;wavelet_coherence&quot;, wavelet_values, wavelet_values_b, wavelet_hours, wavelet_options=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"wavelet_coherence"</span><span class="p">,</span> <span class="n">wavelet_values</span><span class="p">,</span> <span class="n">wavelet_values_b</span><span class="p">,</span> <span class="n">wavelet_hours</span><span class="p">,</span> <span class="n">wavelet_options</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7147,8 +7174,8 @@
 <p>Figure views: <code>cross_wavelet</code>, <code>wavelet_coherence</code>, <code>wavelet_phase_difference</code>, <code>cross_wavelet_average</code>, <code>wavelet_coherence_average</code>.</p>
 <h2 id="wavelet_reconstruct"><code>wavelet_reconstruct</code><a class="headerlink" href="#wavelet_reconstruct" title="Permanent link">&para;</a></h2>
 <p>Reconstruct a completed wavelet result by period, significance, ridge and edge selection.</p>
-<pre><code class="language-python">cw.call(&quot;wavelet_reconstruct&quot;, wavelet_result, wavelet_selection=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"wavelet_reconstruct"</span><span class="p">,</span> <span class="n">wavelet_result</span><span class="p">,</span> <span class="n">wavelet_selection</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7183,8 +7210,8 @@
 <p>Figure views: <code>wavelet_reconstruction</code>, <code>wavelet_components</code>.</p>
 <h2 id="wavelet_phases"><code>wavelet_phases</code><a class="headerlink" href="#wavelet_phases" title="Permanent link">&para;</a></h2>
 <p>Extract selected-period phases and phase differences from a completed spectrum.</p>
-<pre><code class="language-python">cw.call(&quot;wavelet_phases&quot;, wavelet_result, wavelet_selection=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"wavelet_phases"</span><span class="p">,</span> <span class="n">wavelet_result</span><span class="p">,</span> <span class="n">wavelet_selection</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7219,8 +7246,8 @@
 <p>Figure views: <code>selected_wavelet_phases</code>.</p>
 <h2 id="wavelet"><code>wavelet</code><a class="headerlink" href="#wavelet" title="Permanent link">&para;</a></h2>
 <p>Continuous wavelet transform power and ridge.</p>
-<pre><code class="language-python">cw.call(&quot;wavelet&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"wavelet"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7256,8 +7283,8 @@
 <p>Figure views: <code>wavelet</code>.</p>
 <h2 id="actogram"><code>actogram</code><a class="headerlink" href="#actogram" title="Permanent link">&para;</a></h2>
 <p>Actogram matrix and display levels (the numbers behind the plot).</p>
-<pre><code class="language-python">cw.call(&quot;actogram&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"actogram"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7293,8 +7320,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="time_series"><code>time_series</code><a class="headerlink" href="#time_series" title="Permanent link">&para;</a></h2>
 <p>Binned time series for every measurement channel.</p>
-<pre><code class="language-python">cw.call(&quot;time_series&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"time_series"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7330,8 +7357,8 @@
 <p>Figure views: <code>time_series</code>.</p>
 <h2 id="select_frame"><code>select_frame</code><a class="headerlink" href="#select_frame" title="Permanent link">&para;</a></h2>
 <p>Selected sample window as records, with truncation metadata.</p>
-<pre><code class="language-python">cw.call(&quot;select_frame&quot;, recording, config=None, limit=200)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"select_frame"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7375,8 +7402,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="methods_paragraph"><code>methods_paragraph</code><a class="headerlink" href="#methods_paragraph" title="Permanent link">&para;</a></h2>
 <p>Publication-ready Methods paragraph for the actual analysis.</p>
-<pre><code class="language-python">cw.call(&quot;methods_paragraph&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"methods_paragraph"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7412,8 +7439,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="analysis_script"><code>analysis_script</code><a class="headerlink" href="#analysis_script" title="Permanent link">&para;</a></h2>
 <p>Generate (but do not save) a runnable Python script that reproduces this analysis.</p>
-<pre><code class="language-python">cw.call(&quot;analysis_script&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"analysis_script"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7449,8 +7476,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="write_analysis_script"><code>write_analysis_script</code><a class="headerlink" href="#write_analysis_script" title="Permanent link">&para;</a></h2>
 <p>Write the replay script under root/scripts.</p>
-<pre><code class="language-python">cw.call(&quot;write_analysis_script&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"write_analysis_script"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7486,8 +7513,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="render_actogram"><code>render_actogram</code><a class="headerlink" href="#render_actogram" title="Permanent link">&para;</a></h2>
 <p>Render actogram SVG under root/figures.</p>
-<pre><code class="language-python">cw.call(&quot;render_actogram&quot;, recording, config=None, options=None, individual_layers=False)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"render_actogram"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">individual_layers</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7539,8 +7566,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="render_figures"><code>render_figures</code><a class="headerlink" href="#render_figures" title="Permanent link">&para;</a></h2>
 <p>Render the full figure set under root/figures.</p>
-<pre><code class="language-python">cw.call(&quot;render_figures&quot;, recording, config=None, interface_state=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"render_figures"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">interface_state</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7584,8 +7611,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="detrend"><code>detrend</code><a class="headerlink" href="#detrend" title="Permanent link">&para;</a></h2>
 <p>Baseline subtract, smooth, optionally exclude transients, and fit damping.</p>
-<pre><code class="language-python">cw.call(&quot;detrend&quot;, recording, config=None, detrend_method='running_mean', end_points='forecast', window_hours=24.0, polynomial_degree=3, min_valid_fraction=0.5, bandwidth_hours=None, low_cut_hours=45.0, high_cut_hours=4.0, filter_order=2, lowess_fraction=None, lowess_iterations=3, asls_smoothness=1000000.0, asls_asymmetry=0.01, asls_iterations=10, smooth_window_hours=0.0, exclude_hours=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"detrend"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">detrend_method</span><span class="o">=</span><span class="s1">'running_mean'</span><span class="p">,</span> <span class="n">end_points</span><span class="o">=</span><span class="s1">'forecast'</span><span class="p">,</span> <span class="n">window_hours</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span> <span class="n">polynomial_degree</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">min_valid_fraction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">bandwidth_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">low_cut_hours</span><span class="o">=</span><span class="mf">45.0</span><span class="p">,</span> <span class="n">high_cut_hours</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">filter_order</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">lowess_fraction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lowess_iterations</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">asls_smoothness</span><span class="o">=</span><span class="mf">1000000.0</span><span class="p">,</span> <span class="n">asls_asymmetry</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">asls_iterations</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">smooth_window_hours</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">exclude_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7749,8 +7776,8 @@
 <p>Figure views: <code>processed_trace</code>.</p>
 <h2 id="denoise"><code>denoise</code><a class="headerlink" href="#denoise" title="Permanent link">&para;</a></h2>
 <p>Reconstruct leading singular spectrum components without filling gaps.</p>
-<pre><code class="language-python">cw.call(&quot;denoise&quot;, recording, config=None, ssa_window_hours=24.0, ssa_components=2)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"denoise"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ssa_window_hours</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span> <span class="n">ssa_components</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7802,8 +7829,8 @@
 <p>Figure views: <code>denoise</code>.</p>
 <h2 id="damped_fit"><code>damped_fit</code><a class="headerlink" href="#damped_fit" title="Permanent link">&para;</a></h2>
 <p>Fit damping jointly with a fixed or score-selected polynomial baseline.</p>
-<pre><code class="language-python">cw.call(&quot;damped_fit&quot;, recording, config=None, fit_baseline_degree='1', fit_max_degree=6, fit_model_selection='bic')
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"damped_fit"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fit_baseline_degree</span><span class="o">=</span><span class="s1">'1'</span><span class="p">,</span> <span class="n">fit_max_degree</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fit_model_selection</span><span class="o">=</span><span class="s1">'bic'</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7863,8 +7890,8 @@
 <p>Figure views: <code>damped_fit</code>.</p>
 <h2 id="group_profile"><code>group_profile</code><a class="headerlink" href="#group_profile" title="Permanent link">&para;</a></h2>
 <p>Pool recordings into a mean +/- SEM group trace.</p>
-<pre><code class="language-python">cw.call(&quot;group_profile&quot;, recordings, config=None, normalize='own_mean', time_axis='clock_time', pool_order='profile_then_pool', statistic='mean', within_recording_reducer='mean', detrended=False)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"group_profile"</span><span class="p">,</span> <span class="n">recordings</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="s1">'own_mean'</span><span class="p">,</span> <span class="n">time_axis</span><span class="o">=</span><span class="s1">'clock_time'</span><span class="p">,</span> <span class="n">pool_order</span><span class="o">=</span><span class="s1">'profile_then_pool'</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">within_recording_reducer</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">detrended</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7948,8 +7975,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="phase_response_curve"><code>phase_response_curve</code><a class="headerlink" href="#phase_response_curve" title="Permanent link">&para;</a></h2>
 <p>Circadian time of a stimulus, per-animal shift, the cohort PRC and its type.</p>
-<pre><code class="language-python">cw.call(&quot;phase_response_curve&quot;, animals, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"phase_response_curve"</span><span class="p">,</span> <span class="n">animals</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -7985,8 +8012,8 @@
 <p>Figure views: <code>phase_response_curve</code>.</p>
 <h2 id="compare_phase_response_curves"><code>compare_phase_response_curves</code><a class="headerlink" href="#compare_phase_response_curves" title="Permanent link">&para;</a></h2>
 <p>Fit two cohorts' phase response curves with one model and test each difference.</p>
-<pre><code class="language-python">cw.call(&quot;compare_phase_response_curves&quot;, shift_cohorts, config=None, unit='animal')
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"compare_phase_response_curves"</span><span class="p">,</span> <span class="n">shift_cohorts</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'animal'</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8030,8 +8057,8 @@
 <p>Figure views: <code>compare_phase_response_curves</code>.</p>
 <h2 id="instantaneous_phase"><code>instantaneous_phase</code><a class="headerlink" href="#instantaneous_phase" title="Permanent link">&para;</a></h2>
 <p>Hilbert phase, instantaneous period and amplitude envelope over time.</p>
-<pre><code class="language-python">cw.call(&quot;instantaneous_phase&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"instantaneous_phase"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8067,8 +8094,8 @@
 <p>Figure views: <code>instantaneous_phase</code>.</p>
 <h2 id="phase_comparison"><code>phase_comparison</code><a class="headerlink" href="#phase_comparison" title="Permanent link">&para;</a></h2>
 <p>Circular summary and between-group test for phase.</p>
-<pre><code class="language-python">cw.call(&quot;phase_comparison&quot;, phases, config=None, period_hours=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"phase_comparison"</span><span class="p">,</span> <span class="n">phases</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">period_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8112,8 +8139,8 @@
 <p>Figure views: <code>phase_comparison</code>.</p>
 <h2 id="phase_summary"><code>phase_summary</code><a class="headerlink" href="#phase_summary" title="Permanent link">&para;</a></h2>
 <p>Circular mean, concentration and Rayleigh test for one set of phases.</p>
-<pre><code class="language-python">cw.call(&quot;phase_summary&quot;, phase_values, config=None, period_hours=None, label='')
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"phase_summary"</span><span class="p">,</span> <span class="n">phase_values</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">period_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8165,8 +8192,8 @@
 <p>Figure views: <code>phase_summary</code>.</p>
 <h2 id="synchrony"><code>synchrony</code><a class="headerlink" href="#synchrony" title="Permanent link">&para;</a></h2>
 <p>Kuramoto coherence over single cells, and whether damping is desynchrony or amplitude loss.</p>
-<pre><code class="language-python">cw.call(&quot;synchrony&quot;, traces, hours, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"synchrony"</span><span class="p">,</span> <span class="n">traces</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8210,8 +8237,8 @@
 <p>Figure views: <code>synchrony</code>.</p>
 <h2 id="period_dispersion"><code>period_dispersion</code><a class="headerlink" href="#period_dispersion" title="Permanent link">&para;</a></h2>
 <p>Whether a population lost coherence because its cells' periods diverged or because their phases were displaced.</p>
-<pre><code class="language-python">cw.call(&quot;period_dispersion&quot;, traces, hours, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"period_dispersion"</span><span class="p">,</span> <span class="n">traces</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8255,8 +8282,8 @@
 <p>Figure views: <code>period_dispersion</code>.</p>
 <h2 id="phase_angle"><code>phase_angle</code><a class="headerlink" href="#phase_angle" title="Permanent link">&para;</a></h2>
 <p>How far the animal's daily marker sits from the light transition, and whether that angle held.</p>
-<pre><code class="language-python">cw.call(&quot;phase_angle&quot;, recording, cohorts=None, config=None, marker=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"phase_angle"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">cohorts</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8308,8 +8335,8 @@
 <p>Figure views: <code>phase_angle</code>.</p>
 <h2 id="reentrainment"><code>reentrainment</code><a class="headerlink" href="#reentrainment" title="Permanent link">&para;</a></h2>
 <p>How many cycles the animal took to catch up with a shifted schedule, and at what rate.</p>
-<pre><code class="language-python">cw.call(&quot;reentrainment&quot;, recording, config=None, shift_day=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"reentrainment"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">shift_day</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8353,8 +8380,8 @@
 <p>Figure views: <code>reentrainment</code>.</p>
 <h2 id="masking"><code>masking</code><a class="headerlink" href="#masking" title="Permanent link">&para;</a></h2>
 <p>Whether a light pulse changed activity while it was on, which is not the same finding as a phase shift.</p>
-<pre><code class="language-python">cw.call(&quot;masking&quot;, recording, pulse_start, pulse_hours, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"masking"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">pulse_start</span><span class="p">,</span> <span class="n">pulse_hours</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8406,8 +8433,8 @@
 <p>Figure views: <code>masking</code>.</p>
 <h2 id="sleep"><code>sleep</code><a class="headerlink" href="#sleep" title="Permanent link">&para;</a></h2>
 <p>Sleep scored as sustained immobility, split by light and dark, with bouts and fragmentation.</p>
-<pre><code class="language-python">cw.call(&quot;sleep&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"sleep"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8443,8 +8470,8 @@
 <p>Figure views: <code>sleep</code>.</p>
 <h2 id="food_anticipation"><code>food_anticipation</code><a class="headerlink" href="#food_anticipation" title="Permanent link">&para;</a></h2>
 <p>Whether the animal became active before a declared mealtime, and whether that anticipation survived a fast.</p>
-<pre><code class="language-python">cw.call(&quot;food_anticipation&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"food_anticipation"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8480,8 +8507,8 @@
 <p>Figure views: <code>food_anticipation</code>.</p>
 <h2 id="two_process_fit"><code>two_process_fit</code><a class="headerlink" href="#two_process_fit" title="Permanent link">&para;</a></h2>
 <p>Fit the two-process model of sleep regulation to a scored record, and report which of its parameters the record does not separate.</p>
-<pre><code class="language-python">cw.call(&quot;two_process_fit&quot;, sleep_result, period_hours=24.0, acrophase_hours=0.0, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"two_process_fit"</span><span class="p">,</span> <span class="n">sleep_result</span><span class="p">,</span> <span class="n">period_hours</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span> <span class="n">acrophase_hours</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8533,8 +8560,8 @@
 <p>Figure views: <code>two_process_fit</code>.</p>
 <h2 id="two_process_predict"><code>two_process_predict</code><a class="headerlink" href="#two_process_predict" title="Permanent link">&para;</a></h2>
 <p>Run the fitted sleep model forward under a proposed cycle length, once per parameter set the record cannot rule out.</p>
-<pre><code class="language-python">cw.call(&quot;two_process_predict&quot;, fit, schedule, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"two_process_predict"</span><span class="p">,</span> <span class="n">fit</span><span class="p">,</span> <span class="n">schedule</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8578,8 +8605,8 @@
 <p>Figure views: <code>two_process_predict</code>.</p>
 <h2 id="entrainment_range"><code>entrainment_range</code><a class="headerlink" href="#entrainment_range" title="Permanent link">&para;</a></h2>
 <p>Which zeitgeber periods a measured phase response curve predicts this animal can entrain to, and the phase angle it would sit at.</p>
-<pre><code class="language-python">cw.call(&quot;entrainment_range&quot;, curve, tau_hours, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"entrainment_range"</span><span class="p">,</span> <span class="n">curve</span><span class="p">,</span> <span class="n">tau_hours</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8623,8 +8650,8 @@
 <p>Figure views: <code>entrainment_range</code>.</p>
 <h2 id="predicted_reentrainment"><code>predicted_reentrainment</code><a class="headerlink" href="#predicted_reentrainment" title="Permanent link">&para;</a></h2>
 <p>How many cycles the same curve predicts a schedule shift will take, and the transient on the way.</p>
-<pre><code class="language-python">cw.call(&quot;predicted_reentrainment&quot;, curve, tau_hours, shift_hours, t_hours=24.0, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"predicted_reentrainment"</span><span class="p">,</span> <span class="n">curve</span><span class="p">,</span> <span class="n">tau_hours</span><span class="p">,</span> <span class="n">shift_hours</span><span class="p">,</span> <span class="n">t_hours</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8684,8 +8711,8 @@
 <p>Figure views: <code>predicted_reentrainment</code>.</p>
 <h2 id="paired_measures"><code>paired_measures</code><a class="headerlink" href="#paired_measures" title="Permanent link">&para;</a></h2>
 <p>The same subjects measured in two epochs: what moved, by how much, and whether pairing bought any precision.</p>
-<pre><code class="language-python">cw.call(&quot;paired_measures&quot;, epochs, config=None, circular_measures=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-72-1" name="__codelineno-72-1" href="#__codelineno-72-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"paired_measures"</span><span class="p">,</span> <span class="n">epochs</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">circular_measures</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8729,8 +8756,8 @@
 <p>Figure views: <code>paired_measures</code>.</p>
 <h2 id="longitudinal_measures"><code>longitudinal_measures</code><a class="headerlink" href="#longitudinal_measures" title="Permanent link">&para;</a></h2>
 <p>The same subjects measured at three or more ordered visits: the omnibus across visits, the linear trend along them, and the pairs.</p>
-<pre><code class="language-python">cw.call(&quot;longitudinal_measures&quot;, epochs, config=None, circular_measures=None, order=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"longitudinal_measures"</span><span class="p">,</span> <span class="n">epochs</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">circular_measures</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8782,8 +8809,8 @@
 <p>Figure views: <code>longitudinal_measures</code>.</p>
 <h2 id="channel_comparison"><code>channel_comparison</code><a class="headerlink" href="#channel_comparison" title="Permanent link">&para;</a></h2>
 <p>The lag between two measurement channels of one subject, with each channel's own period so the lag is not misread as a phase angle.</p>
-<pre><code class="language-python">cw.call(&quot;channel_comparison&quot;, recording, channels, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"channel_comparison"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">channels</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8827,8 +8854,8 @@
 <p>Figure views: <code>channel_comparison</code>.</p>
 <h2 id="splitting"><code>splitting</code><a class="headerlink" href="#splitting" title="Permanent link">&para;</a></h2>
 <p>Two circadian components running at once, or the reason the record carries one.</p>
-<pre><code class="language-python">cw.call(&quot;splitting&quot;, recording, config=None, period_hours=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-75-1" name="__codelineno-75-1" href="#__codelineno-75-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"splitting"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">period_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8872,8 +8899,8 @@
 <p>Figure views: <code>splitting</code>.</p>
 <h2 id="ultradian"><code>ultradian</code><a class="headerlink" href="#ultradian" title="Permanent link">&para;</a></h2>
 <p>The strongest component faster than a day, and how large it is beside the daily one.</p>
-<pre><code class="language-python">cw.call(&quot;ultradian&quot;, recording, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-76-1" name="__codelineno-76-1" href="#__codelineno-76-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"ultradian"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8909,8 +8936,8 @@
 <p>Figure views: <code>ultradian</code>.</p>
 <h2 id="dose_response"><code>dose_response</code><a class="headerlink" href="#dose_response" title="Permanent link">&para;</a></h2>
 <p>Phase shift against stimulus dose at one circadian time: the half-maximal dose, the saturating maximum, and what was withheld.</p>
-<pre><code class="language-python">cw.call(&quot;dose_response&quot;, dose_points, config=None, dose_unit=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-77-1" name="__codelineno-77-1" href="#__codelineno-77-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"dose_response"</span><span class="p">,</span> <span class="n">dose_points</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dose_unit</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8954,8 +8981,8 @@
 <p>Figure views: <code>dose_response</code>.</p>
 <h2 id="temperature_compensation"><code>temperature_compensation</code><a class="headerlink" href="#temperature_compensation" title="Permanent link">&para;</a></h2>
 <p>Q10 for the period across a temperature series, and whether the clock is compensated.</p>
-<pre><code class="language-python">cw.call(&quot;temperature_compensation&quot;, temperature_points, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"temperature_compensation"</span><span class="p">,</span> <span class="n">temperature_points</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -8991,8 +9018,8 @@
 <p>Figure views: <code>temperature_compensation</code>.</p>
 <h2 id="phase_map"><code>phase_map</code><a class="headerlink" href="#phase_map" title="Permanent link">&para;</a></h2>
 <p>Phase against position across regions: whether there is a wave, and which way and how fast it travels.</p>
-<pre><code class="language-python">cw.call(&quot;phase_map&quot;, points, config=None, period_hours=None, position_units='um')
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-79-1" name="__codelineno-79-1" href="#__codelineno-79-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"phase_map"</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">period_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">position_units</span><span class="o">=</span><span class="s1">'um'</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -9044,8 +9071,8 @@
 <p>Figure views: <code>phase_map</code>.</p>
 <h2 id="coupling"><code>coupling</code><a class="headerlink" href="#coupling" title="Permanent link">&para;</a></h2>
 <p>How far one named trace leads another, whether that lag is a number, and whether it held.</p>
-<pre><code class="language-python">cw.call(&quot;coupling&quot;, series_a, series_b, hours, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"coupling"</span><span class="p">,</span> <span class="n">series_a</span><span class="p">,</span> <span class="n">series_b</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -9097,8 +9124,8 @@
 <p>Figure views: <code>coupling</code>.</p>
 <h2 id="sample_size"><code>sample_size</code><a class="headerlink" href="#sample_size" title="Permanent link">&para;</a></h2>
 <p>How many units a difference needs, or what power a given n has, by simulating the test that will actually be run.</p>
-<pre><code class="language-python">cw.call(&quot;sample_size&quot;, question='phase_difference', difference, resultant_length=None, n_per_group=None, target_power=None, config=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-81-1" name="__codelineno-81-1" href="#__codelineno-81-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"sample_size"</span><span class="p">,</span> <span class="n">question</span><span class="o">=</span><span class="s1">'phase_difference'</span><span class="p">,</span> <span class="n">difference</span><span class="p">,</span> <span class="n">resultant_length</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n_per_group</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">target_power</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -9166,8 +9193,8 @@
 <p>Figure views: <code>sample_size</code>.</p>
 <h2 id="compare_rhythms"><code>compare_rhythms</code><a class="headerlink" href="#compare_rhythms" title="Permanent link">&para;</a></h2>
 <p>Fit one cosinor to two groups and test which rhythm parameter differs.</p>
-<pre><code class="language-python">cw.call(&quot;compare_rhythms&quot;, groups, config=None, unit='subject')
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-82-1" name="__codelineno-82-1" href="#__codelineno-82-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"compare_rhythms"</span><span class="p">,</span> <span class="n">groups</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'subject'</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -9211,8 +9238,8 @@
 <p>Figure views: <code>compare_rhythms</code>.</p>
 <h2 id="group_comparison"><code>group_comparison</code><a class="headerlink" href="#group_comparison" title="Permanent link">&para;</a></h2>
 <p>Two-way mixed RM ANOVA with pointwise post-hoc across groups.</p>
-<pre><code class="language-python">cw.call(&quot;group_comparison&quot;, groups, config=None, alpha=0.05, correction='sidak', unit='subject', sphericity='greenhouse_geisser')
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-83-1" name="__codelineno-83-1" href="#__codelineno-83-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"group_comparison"</span><span class="p">,</span> <span class="n">groups</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">correction</span><span class="o">=</span><span class="s1">'sidak'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'subject'</span><span class="p">,</span> <span class="n">sphericity</span><span class="o">=</span><span class="s1">'greenhouse_geisser'</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -9280,8 +9307,8 @@
 <p>Figure views: <code>group_comparison</code>.</p>
 <h2 id="render_group_figure"><code>render_group_figure</code><a class="headerlink" href="#render_group_figure" title="Permanent link">&para;</a></h2>
 <p>Render the group overlay and optional significance bar to SVG.</p>
-<pre><code class="language-python">cw.call(&quot;render_group_figure&quot;, groups, config=None, normalize='own_mean', time_axis='clock_time', pool_order='profile_then_pool', statistic='mean', within_recording_reducer='mean', detrended=False, alpha=0.05, correction='sidak', unit='subject', sphericity='greenhouse_geisser', statistics=True, figure_options=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-84-1" name="__codelineno-84-1" href="#__codelineno-84-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"render_group_figure"</span><span class="p">,</span> <span class="n">groups</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="s1">'own_mean'</span><span class="p">,</span> <span class="n">time_axis</span><span class="o">=</span><span class="s1">'clock_time'</span><span class="p">,</span> <span class="n">pool_order</span><span class="o">=</span><span class="s1">'profile_then_pool'</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">within_recording_reducer</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">detrended</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">correction</span><span class="o">=</span><span class="s1">'sidak'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'subject'</span><span class="p">,</span> <span class="n">sphericity</span><span class="o">=</span><span class="s1">'greenhouse_geisser'</span><span class="p">,</span> <span class="n">statistics</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figure_options</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -9413,8 +9440,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="diagnosis_groups"><code>diagnosis_groups</code><a class="headerlink" href="#diagnosis_groups" title="Permanent link">&para;</a></h2>
 <p>Resolve cohort metadata into diagnosis-labelled recording groups.</p>
-<pre><code class="language-python">cw.call(&quot;diagnosis_groups&quot;, cohort)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-85-1" name="__codelineno-85-1" href="#__codelineno-85-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"diagnosis_groups"</span><span class="p">,</span> <span class="n">cohort</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -9441,8 +9468,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="study_report"><code>study_report</code><a class="headerlink" href="#study_report" title="Permanent link">&para;</a></h2>
 <p>One document for a whole study: the named analyses run on every recording of a cohort, the scalar table they produce, the group and paired comparisons, and every recording's checksum.</p>
-<pre><code class="language-python">cw.call(&quot;study_report&quot;, cohort, analyses, config=None, epoch_column=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-86-1" name="__codelineno-86-1" href="#__codelineno-86-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"study_report"</span><span class="p">,</span> <span class="n">cohort</span><span class="p">,</span> <span class="n">analyses</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">epoch_column</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -9494,8 +9521,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="render_diagnosis_profile"><code>render_diagnosis_profile</code><a class="headerlink" href="#render_diagnosis_profile" title="Permanent link">&para;</a></h2>
 <p>Render a diagnosis-condition average activity profile overlay from cohort metadata.</p>
-<pre><code class="language-python">cw.call(&quot;render_diagnosis_profile&quot;, cohort, config=None, normalize='own_mean', time_axis='clock_time', pool_order='profile_then_pool', statistic='mean', within_recording_reducer='mean', detrended=False, alpha=0.05, correction='sidak', unit='subject', sphericity='greenhouse_geisser', statistics=True, figure_options=None)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-87-1" name="__codelineno-87-1" href="#__codelineno-87-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"render_diagnosis_profile"</span><span class="p">,</span> <span class="n">cohort</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="s1">'own_mean'</span><span class="p">,</span> <span class="n">time_axis</span><span class="o">=</span><span class="s1">'clock_time'</span><span class="p">,</span> <span class="n">pool_order</span><span class="o">=</span><span class="s1">'profile_then_pool'</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">within_recording_reducer</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">detrended</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">correction</span><span class="o">=</span><span class="s1">'sidak'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'subject'</span><span class="p">,</span> <span class="n">sphericity</span><span class="o">=</span><span class="s1">'greenhouse_geisser'</span><span class="p">,</span> <span class="n">statistics</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figure_options</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -9627,8 +9654,8 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="clear_output"><code>clear_output</code><a class="headerlink" href="#clear_output" title="Permanent link">&para;</a></h2>
 <p>Delete generated files under the output root after confirmation.</p>
-<pre><code class="language-python">cw.call(&quot;clear_output&quot;, confirm=False)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-88-1" name="__codelineno-88-1" href="#__codelineno-88-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"clear_output"</span><span class="p">,</span> <span class="n">confirm</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>

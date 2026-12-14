@@ -258,7 +258,7 @@
   <span class="md-ellipsis">
     
   
-    Getting started
+    Use the app
   
 
     
@@ -280,7 +280,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Getting started
+    Use the app
   
 
           </label>
@@ -2585,6 +2585,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../terminal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run terminal commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
       
@@ -2614,7 +2641,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2625,7 +2652,7 @@
   <span class="md-ellipsis">
     
   
-    Python
+    Write Python
   
 
     
@@ -2636,18 +2663,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Python
+    Write Python
   
 
           </label>
@@ -2885,7 +2912,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2907,14 +2934,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3044,7 +3071,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -3066,14 +3093,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3302,15 +3329,15 @@
 <p>FFT–NLLS does not report a rhythmicity p-value. Check the selected interval, the fit warnings and the test result before interpreting a fitted period as evidence of a rhythm. If the estimate is close to a search limit, check whether the chosen limits constrained it. If phase or period appears to drift, try <a href="../../analyses/instantaneous-phase/">Track phase and period</a>.</p>
 <h2 id="try-a-24-hour-rhythm-without-a-file">Try a 24-hour rhythm without a file<a class="headerlink" href="#try-a-24-hour-rhythm-without-a-file" title="Permanent link">&para;</a></h2>
 <p>Paste this into a Python script or a notebook code cell. The practice recording has 12 days of hourly samples with a mean of 10 and an amplitude of 3.</p>
-<pre><code class="language-python">import circadian_workbench as cw
-
-recording = cw.demo_data()
-fit = recording.estimate_period(&quot;fft_nlls&quot;, preset=&quot;biodare2_compatible&quot;)
-print(fit.period_hours, fit.amplitude)
-print(fit.diagnostics[&quot;settings_preset&quot;])
-print(fit.components[[&quot;period_hours&quot;, &quot;selected&quot;]])
-df = fit.to_dataframe()
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">circadian_workbench</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cw</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">recording</span> <span class="o">=</span> <span class="n">cw</span><span class="o">.</span><span class="n">demo_data</span><span class="p">()</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">fit</span> <span class="o">=</span> <span class="n">recording</span><span class="o">.</span><span class="n">estimate_period</span><span class="p">(</span><span class="s2">"fft_nlls"</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s2">"biodare2_compatible"</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">period_hours</span><span class="p">,</span> <span class="n">fit</span><span class="o">.</span><span class="n">amplitude</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">diagnostics</span><span class="p">[</span><span class="s2">"settings_preset"</span><span class="p">])</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">components</span><span class="p">[[</span><span class="s2">"period_hours"</span><span class="p">,</span> <span class="s2">"selected"</span><span class="p">]])</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">df</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">to_dataframe</span><span class="p">()</span>
+</code></pre></div>
 <p>Look for a period close to 24 hours, an amplitude close to 3 and the preset name <code>biodare2_compatible</code>. To save your result, run <code>fit.to_csv("practice.csv")</code>. Replace <code>cw.demo_data()</code> with <code>cw.open("recording.csv")</code> for your own recording.</p>
 <h3 id="choose-a-period-preset">Choose a period preset<a class="headerlink" href="#choose-a-period-preset" title="Permanent link">&para;</a></h3>
 <p>Run <code>cw.period_presets()</code> to list the choices. Use <code>preset="default"</code> for the Workbench rules or <code>preset="biodare2_compatible"</code> for BioDare2's rules. Omitting the preset retains your recording settings.</p>
@@ -3345,13 +3372,13 @@ df = fit.to_dataframe()
 <h2 id="run-the-same-method-in-python">Run the same method in Python<a class="headerlink" href="#run-the-same-method-in-python" title="Permanent link">&para;</a></h2>
 <p>For an automated workflow, see <a href="../../api/#run-a-period-analysis-from-start-to-finish">run a period analysis from start to finish</a>. The example covers baseline removal, normalization, fitting and saving a table across files.</p>
 <p>Paste the code into a Python script or a Jupyter notebook code cell. <a href="../../api/#estimate-a-period-from-a-file">Set up Python and run the script</a>.</p>
-<pre><code class="language-python">import circadian_workbench as cw
-
-fit = cw.open(&quot;recording.csv&quot;).estimate_period(method=&quot;fft_nlls&quot;)
-print(fit.period_hours, fit.rae)
-print(fit.components)
-fit.to_csv(&quot;fit_results.csv&quot;)
-</code></pre>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">circadian_workbench</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cw</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">fit</span> <span class="o">=</span> <span class="n">cw</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"recording.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">estimate_period</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"fft_nlls"</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">period_hours</span><span class="p">,</span> <span class="n">fit</span><span class="o">.</span><span class="n">rae</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">components</span><span class="p">)</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">fit</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"fit_results.csv"</span><span class="p">)</span>
+</code></pre></div>
 <p>See <a href="../../api/#read-a-period-fit-and-save-the-results">all fit attributes and both CSV exports</a>. Use the recording's file path. To compare methods on one trace, use <code>cw.open("recording.csv").compare_periods(["lomb", "fft_nlls"])</code>.</p>
 <p><a href="../../analyses/compare-period-estimates/">Compare period estimates</a> shows an example result. The <a href="../../parameters/config-reference/">configuration reference</a> lists the fit-specific settings under <code>nlls_biodare_*</code>.</p>
 
