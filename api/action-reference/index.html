@@ -8622,7 +8622,7 @@
 <td style="text-align: center;">no</td>
 <td><code>null</code></td>
 <td>-</td>
-<td>jtk for classic JTK_CYCLE or ejtk for the permutation null (default). eJTK is the one to use; classic JTK is kept for comparability with published work and is known to be anti-conservative. Both are for sparsely sampled, omics-like data -- a densely sampled record is binned down to jtk_max_points before either sees it.</td>
+<td>jtk for classic JTK_CYCLE, ejtk for the permutation null (default) or rain for RAIN's rise-then-fall test (Thaben and Westermark 2014). eJTK is the one to use; classic JTK is kept for comparability with published work and is known to be anti-conservative. All three are for sparsely sampled, omics-like data -- a densely sampled record is binned down to jtk_max_points before any of them sees it.</td>
 </tr>
 </tbody>
 </table>
@@ -8815,7 +8815,7 @@
 <td style="text-align: center;">no</td>
 <td><code>null</code></td>
 <td>-</td>
-<td>Optional backend settings: period_min_hours, period_max_hours (hours), dj=.05 (log2 spacing), cycles=6, loess_span=0, n_sim=100, surrogate_method=white.noise (also shuffle, Fourier.rand, AR, ARIMA), seed=0, alpha=.05, ridge_band=5, ridge_threshold=.1, surrogate_params (p, q, include_mean, sd_factor, trim, trim_prop), surrogates (n_sim by samples). Coherence also accepts window_type_time and window_type_scale (none, bartlett, triangular, boxcar, hann, hamming, blackman), window_size_time_hours=5, window_size_scale=.25 and surrogates_b.</td>
+<td>Optional backend settings: wavelet_rule=workbench (ridge period between grid rows, amplitude in signal units, short gaps filled by straight lines and edge counted from the record ends; waveletcomp reproduces WaveletComp 1.2 analyze.wavelet exactly on complete records; pyboat reproduces pyBOAT 1.1 conventions with no significance test), edge_rule (waveletcomp or the narrower torrence_compo edge), gap_rule (interpolate, or record to transform each observed stretch separately), period_count=64 (pyboat rule only), precise_phase=True (False skips the slow high-precision phase recovery), period_min_hours, period_max_hours (hours), dj=.05 (log2 spacing), cycles=6, loess_span=0, n_sim=100, surrogate_method=white.noise (also shuffle, Fourier.rand, AR, ARIMA), seed=0, alpha=.05, ridge_band=5, ridge_threshold=.1, surrogate_params (p, q, include_mean, sd_factor, trim, trim_prop), surrogates (n_sim by samples). Coherence also accepts window_type_time and window_type_scale (none, bartlett, triangular, boxcar, hann, hamming, blackman), window_size_time_hours=5, window_size_scale=.25 and surrogates_b.</td>
 </tr>
 </tbody>
 </table>
@@ -8867,7 +8867,7 @@
 <td style="text-align: center;">no</td>
 <td><code>null</code></td>
 <td>-</td>
-<td>Optional backend settings: period_min_hours, period_max_hours (hours), dj=.05 (log2 spacing), cycles=6, loess_span=0, n_sim=100, surrogate_method=white.noise (also shuffle, Fourier.rand, AR, ARIMA), seed=0, alpha=.05, ridge_band=5, ridge_threshold=.1, surrogate_params (p, q, include_mean, sd_factor, trim, trim_prop), surrogates (n_sim by samples). Coherence also accepts window_type_time and window_type_scale (none, bartlett, triangular, boxcar, hann, hamming, blackman), window_size_time_hours=5, window_size_scale=.25 and surrogates_b.</td>
+<td>Optional backend settings: wavelet_rule=workbench (ridge period between grid rows, amplitude in signal units, short gaps filled by straight lines and edge counted from the record ends; waveletcomp reproduces WaveletComp 1.2 analyze.wavelet exactly on complete records; pyboat reproduces pyBOAT 1.1 conventions with no significance test), edge_rule (waveletcomp or the narrower torrence_compo edge), gap_rule (interpolate, or record to transform each observed stretch separately), period_count=64 (pyboat rule only), precise_phase=True (False skips the slow high-precision phase recovery), period_min_hours, period_max_hours (hours), dj=.05 (log2 spacing), cycles=6, loess_span=0, n_sim=100, surrogate_method=white.noise (also shuffle, Fourier.rand, AR, ARIMA), seed=0, alpha=.05, ridge_band=5, ridge_threshold=.1, surrogate_params (p, q, include_mean, sd_factor, trim, trim_prop), surrogates (n_sim by samples). Coherence also accepts window_type_time and window_type_scale (none, bartlett, triangular, boxcar, hann, hamming, blackman), window_size_time_hours=5, window_size_scale=.25 and surrogates_b.</td>
 </tr>
 </tbody>
 </table>
@@ -8903,7 +8903,7 @@
 <td style="text-align: center;">no</td>
 <td><code>null</code></td>
 <td>-</td>
-<td>Reconstruction options: periods_hours or period_min_hours/period_max_hours; significant_only=True, inside_coi=False, ridge_only=False, minimum_power=0, rescale=True, series=first or second, coi_convention=period (or waveletcomp for its legacy scale/index convention), significance_level (optional override). Phase extraction: periods_hours (required), inside_coi=True, significant_only=False.</td>
+<td>Reconstruction options: periods_hours or period_min_hours/period_max_hours; significant_only=True, inside_coi=False, ridge_only=False, minimum_power=0, rescale=True, series=first or second, coi_convention=period (or waveletcomp to reproduce WaveletComp reconstruct's only.coi selection), significance_level (optional override). Phase extraction: periods_hours (required), inside_coi=True, significant_only=False.</td>
 </tr>
 </tbody>
 </table>
@@ -8939,7 +8939,7 @@
 <td style="text-align: center;">no</td>
 <td><code>null</code></td>
 <td>-</td>
-<td>Reconstruction options: periods_hours or period_min_hours/period_max_hours; significant_only=True, inside_coi=False, ridge_only=False, minimum_power=0, rescale=True, series=first or second, coi_convention=period (or waveletcomp for its legacy scale/index convention), significance_level (optional override). Phase extraction: periods_hours (required), inside_coi=True, significant_only=False.</td>
+<td>Reconstruction options: periods_hours or period_min_hours/period_max_hours; significant_only=True, inside_coi=False, ridge_only=False, minimum_power=0, rescale=True, series=first or second, coi_convention=period (or waveletcomp to reproduce WaveletComp reconstruct's only.coi selection), significance_level (optional override). Phase extraction: periods_hours (required), inside_coi=True, significant_only=False.</td>
 </tr>
 </tbody>
 </table>
@@ -11409,7 +11409,7 @@
 <h3 id="ejtk-ejtk">eJTK (<code>ejtk</code>)<a class="headerlink" href="#ejtk-ejtk" title="Permanent link">&para;</a></h3>
 <p>The same template match with the null built by permutation, which is better calibrated than the analytic one. The rhythmicity test to reach for on sparsely sampled data.</p>
 <p>Shared inputs: <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>phase_reference</code>, <code>phase_units</code>.</p>
-<p>Method settings: <code>jtk_periods</code>, <code>jtk_asymmetries</code>, <code>jtk_phase_step_hours</code>, <code>jtk_max_points</code>, <code>jtk_alpha</code>, <code>ejtk_permutations</code>, <code>jtk_seed</code>.</p>
+<p>Method settings: <code>jtk_periods</code>, <code>ejtk_rule</code>, <code>ejtk_asymmetries</code>, <code>jtk_asymmetries</code>, <code>jtk_phase_step_hours</code>, <code>jtk_max_points</code>, <code>jtk_alpha</code>, <code>ejtk_permutations</code>, <code>jtk_seed</code>.</p>
 <p>Detrending: explicit <code>period_detrend</code>, with the applicable settings below.</p>
 <ul>
 <li><code>none</code>: no additional controls</li>
@@ -11430,7 +11430,7 @@
 <li><code>biodare_amp_baseline</code>: <code>period_detrend_end_points</code></li>
 </ul>
 <h3 id="f-periodogram-f">F Periodogram (<code>f</code>)<a class="headerlink" href="#f-periodogram-f" title="Permanent link">&para;</a></h3>
-<p>The chi-square periodogram's variance ratio tested as an F statistic. BioDare2 has no equivalent; it is kept because it handles unequal sample counts per phase bin.</p>
+<p>A one-way analysis of variance of every sample grouped by its phase at each candidate period, tested as an F statistic. BioDare2 has no equivalent; it is kept because it handles unequal sample counts per phase bin.</p>
 <p>Shared inputs: <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>phase_reference</code>, <code>phase_units</code>.</p>
 <p>Method settings: <code>period_min_hours</code>, <code>period_max_hours</code>, <code>periodogram_alpha</code>, <code>chi_square_spline_interval_hours</code>, <code>chi_square_normalisation</code>.</p>
 <p>Detrending: explicit <code>period_detrend</code>, with the applicable settings below.</p>

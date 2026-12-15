@@ -4960,8 +4960,8 @@
 <li>Check the minimum continuous duration used for the rule. The result uses immobility as a proxy for sleep.</li>
 </ol>
 <p>See <a href="../../analyses/immobility-sleep/">Score immobility sleep</a> for the reported measures and limitations.</p>
-<p><img alt="Immobility sleep profile refusing a 5-minute recording" src="../screenshots/sleep-and-ultradian-immobility.png" /></p>
-<p>On the demo, which is sampled every 5 minutes, the profile refuses: a zero in a 5-minute sample is not a 1-minute run of immobility. As the message says, set <code>sleep_immobility_minutes</code> to at least the sampling interval if that is the rule you mean.</p>
+<p><img alt="Immobility sleep profile of a one-minute recording" src="../screenshots/sleep-and-ultradian-immobility.png" /></p>
+<p>This screenshot is of a recording sampled every minute: seven days of simulated beam-break counts from a night-active mouse. On the demo, which is sampled every 5 minutes, the profile refuses instead, because a zero in a 5-minute sample is not a 1-minute run of immobility. Set <code>sleep_immobility_minutes</code> to at least the sampling interval if that is the rule you mean.</p>
 <h2 id="look-for-a-rhythm-shorter-than-a-day">Look for a rhythm shorter than a day<a class="headerlink" href="#look-for-a-rhythm-shorter-than-a-day" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Open <strong>Spectral → Faster rhythms</strong> for the selected trace and interval.</li>

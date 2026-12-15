@@ -5265,11 +5265,11 @@
 <td style="text-align: center;">no</td>
 <td><code>null</code></td>
 <td>-</td>
-<td>jtk for classic JTK_CYCLE or ejtk for the permutation null (default). eJTK is the one to use; classic JTK is kept for comparability with published work and is known to be anti-conservative. Both are for sparsely sampled, omics-like data -- a densely sampled record is binned down to jtk_max_points before either sees it.</td>
+<td>jtk for classic JTK_CYCLE, ejtk for the permutation null (default) or rain for RAIN's rise-then-fall test (Thaben and Westermark 2014). eJTK is the one to use; classic JTK is kept for comparability with published work and is known to be anti-conservative. All three are for sparsely sampled, omics-like data -- a densely sampled record is binned down to jtk_max_points before any of them sees it.</td>
 </tr>
 </tbody>
 </table>
-<p>Settings you do not pass keep the installed defaults. This analysis reads these settings: <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>manual_trace_channel</code>, <code>trace_settings</code>, <code>collection_edit_revision</code>, <code>jtk_periods</code>, <code>jtk_rule</code>, <code>jtk_asymmetries</code>, <code>jtk_phase_step_hours</code>, <code>ejtk_permutations</code>, <code>jtk_correction</code>, <code>jtk_alpha</code>, <code>jtk_seed</code>, <code>jtk_max_points</code>. Look each one up in the <a href="../../parameters/config-reference/">settings reference</a> for its default, units and allowed values.</p>
+<p>Settings you do not pass keep the installed defaults. This analysis reads these settings: <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>manual_trace_channel</code>, <code>trace_settings</code>, <code>collection_edit_revision</code>, <code>jtk_periods</code>, <code>jtk_rule</code>, <code>ejtk_rule</code>, <code>ejtk_asymmetries</code>, <code>jtk_asymmetries</code>, <code>jtk_phase_step_hours</code>, <code>ejtk_permutations</code>, <code>jtk_correction</code>, <code>jtk_alpha</code>, <code>jtk_seed</code>, <code>jtk_max_points</code>, <code>rain_method</code>, <code>rain_period_hours</code>, <code>rain_period_delta_hours</code>, <code>rain_peak_border</code>, <code>rain_rule</code>, <code>rain_permutations</code>. Look each one up in the <a href="../../parameters/config-reference/">settings reference</a> for its default, units and allowed values.</p>
 <h2 id="methods-and-presets">Methods and presets<a class="headerlink" href="#methods-and-presets" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -5289,6 +5289,11 @@
 <td><code>rhythmicity_method</code></td>
 <td><code>ejtk</code></td>
 <td>Empirical JTK_CYCLE (eJTK)</td>
+</tr>
+<tr>
+<td><code>rhythmicity_method</code></td>
+<td><code>rain</code></td>
+<td>Rain</td>
 </tr>
 </tbody>
 </table>
@@ -5349,9 +5354,9 @@
 </code></pre></div>
 <p>Output:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>   label  period_hours  phase_hours       tau   q_value  significant
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>0   Per2          24.0     3.866667  0.918320  0.001499         True
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>1  Bmal1          24.0    15.866667 -0.913995  0.001499         True
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>2   Flat          24.0    23.200000  0.188406  0.774226        False
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>0   Per2          24.0     3.866667  0.940718  0.001499         True
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>1  Bmal1          24.0    16.266667 -0.929103  0.001499         True
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>2   Flat          28.0    14.466667 -0.268116  0.851149        False
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>['Per2', 'Bmal1']
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>1000 bh
 </code></pre></div>

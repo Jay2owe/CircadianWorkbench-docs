@@ -5173,7 +5173,7 @@
 
 
 <h1 id="complete-configuration-reference">Complete configuration reference<a class="headerlink" href="#complete-configuration-reference" title="Permanent link">&para;</a></h1>
-<p>All 220 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
+<p>All 234 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
 <p>A partial <code>config</code> or <code>settings</code> object may contain only the keys you change. Configurable registered actions store the complete resolved settings in <code>provenance.effective_config</code>, alongside the changed-settings summary; actions without configuration use <code>None</code>. Explicit action arguments and ordered preprocessing remain distinct from that settings mapping. Defaults come from the installed package, never saved run history. See <a href="../">settings precedence and compatibility loading</a>.</p>
 <h2 id="recording-and-trace-corrections">Recording and trace corrections<a class="headerlink" href="#recording-and-trace-corrections" title="Permanent link">&para;</a></h2>
 <table>
@@ -5411,6 +5411,33 @@
 <td>minutes</td>
 <td>≥ 0</td>
 <td>Longest inactive gap joined inside an activity bout; zero keeps every gap.</td>
+</tr>
+<tr>
+<td><code>nonparametric_rule</code></td>
+<td>str</td>
+<td><code>"workbench"</code></td>
+<td><code>workbench</code>, <code>pyactigraphy</code>, <code>nparact</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Which IS, IV, RA, L5 and M10: workbench (default; hourly sums from midnight of the first day for IS and IV, and a bin_minutes average day for L5 and M10, in counts per minute), pyactigraphy (pyActigraphy 1.2.2's IS, IV, RA, L5 and M10: hourly sums from the first sample with sample variances, L5 and M10 at the recording's own sampling interval in counts per sample) or nparact (nparACT 0.9.1's nparACT_base: minute and hourly means, L5 and M10 from the first sample's clock time, RA from the two-decimal L5 and M10; needs a record without missing values sampled at most every 60 s).</td>
+</tr>
+<tr>
+<td><code>nonparametric_binarize_threshold</code></td>
+<td>float or null</td>
+<td><code>null</code></td>
+<td>—</td>
+<td>recording units</td>
+<td></td>
+<td>pyactigraphy rule only: activity above this value counts as 1 and the rest as 0 before the measures (pyActigraphy's binarize; its own default threshold is 4). Null (default) uses activity as recorded.</td>
+</tr>
+<tr>
+<td><code>nonparametric_full_days</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>—</td>
+<td>boolean switch</td>
+<td></td>
+<td>nparact rule only: keep only whole 24 h periods from the first sample (nparACT's fulldays, default on).</td>
 </tr>
 <tr>
 <td><code>onset_off_hours</code></td>
@@ -5831,7 +5858,7 @@
 <td><code>workbench</code>, <code>biodare2</code>, <code>zeitgebr</code></td>
 <td>named choice or label</td>
 <td></td>
-<td>Where the Enright (chi-square) period, rejected-or-not call and p-value come from: zeitgebr (default; zeitgebr 0.3.8's chi_sq_periodogram and find_peaks: samples resampled at bin_minutes with gaps interpolated, the whole series folded, a significance line corrected over every period tried, and no period when no peak crosses it), workbench (Workbench's own periodogram, the default through 0.19.2: whole cycles and a line set period by period) or biodare2 (BioDare2's own periodogram, for BioDare2's exact numbers).</td>
+<td>Where the Enright (chi-square) period, rejected-or-not call and p-value come from: zeitgebr (default; zeitgebr 0.3.8's chi_sq_periodogram and find_peaks: samples resampled at bin_minutes with gaps interpolated, the whole series folded, a significance line corrected over every period tried, and no period when no peak crosses it), workbench (Workbench's own periodogram, the default through 0.19.2: whole cycles, the highest peak, and a line set period by period with no correction for the many periods tried, so 29% of white-noise records cross it somewhere at alpha 0.01; zeitgebr is the corrected default) or biodare2 (BioDare2's own periodogram, for BioDare2's exact numbers).</td>
 </tr>
 <tr>
 <td><code>chi_square_time_resolution_hours</code></td>
@@ -6118,13 +6145,31 @@
 <td>Which classic JTK_CYCLE: workbench (default; Kendall's tau-b against the jtk_periods templates, normal-approximation p) or metacycle (MetaCycle 1.2.1's meta2d JTK number for number: every multiple of the sampling interval from the smallest to the largest jtk_periods value, half-interval phases, exact p-value and an amplitude; jtk_asymmetries and jtk_phase_step_hours do not apply). eJTK is unaffected.</td>
 </tr>
 <tr>
+<td><code>ejtk_rule</code></td>
+<td>str</td>
+<td><code>"workbench"</code></td>
+<td><code>workbench</code>, <code>hutchison</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Which empirical JTK_CYCLE: workbench (default; Circadian Workbench's templates and a seeded rank-permutation null) or hutchison (the published eJTK program of Hutchison et al. 2015 number for number: cosine peak-and-trough templates on whole hours, a Gaussian null with a fitted Gamma tail, its GammaP and GammaBH; series with a missing value are skipped, as the program cannot read them).</td>
+</tr>
+<tr>
+<td><code>ejtk_asymmetries</code></td>
+<td>str</td>
+<td><code>"grid"</code></td>
+<td><code>grid</code>, <code>symmetric</code>, <code>jtk</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Which reference curves eJTK compares each series with: grid (default; every rise-and-fall split on the phase grid, as the published eJTK program searches, the symmetric cosine among them), symmetric (symmetric cosines only, eJTK's curves through 0.20.2) or jtk (the rise fractions in jtk_asymmetries, as classic JTK uses).</td>
+</tr>
+<tr>
 <td><code>jtk_asymmetries</code></td>
 <td>list or null</td>
 <td><code>null</code></td>
 <td>—</td>
 <td>dimensionless</td>
 <td>≥ 0.05; ≤ 0.95</td>
-<td>Optional active:inactive waveform ratios for JTK templates; <code>null</code> uses symmetric templates.</td>
+<td>Optional rise fractions for classic JTK templates (and eJTK's when ejtk_asymmetries is jtk); <code>null</code> uses symmetric templates.</td>
 </tr>
 <tr>
 <td><code>jtk_phase_step_hours</code></td>
@@ -6179,6 +6224,60 @@
 <td>count</td>
 <td>≥ 4; ≤ 1024</td>
 <td>Maximum time points passed to rank-based rhythmicity tests; denser recordings are binned first.</td>
+</tr>
+<tr>
+<td><code>rain_method</code></td>
+<td>str</td>
+<td><code>"independent"</code></td>
+<td><code>independent</code>, <code>longitudinal</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>RAIN's test: independent (default; each time point a separate sample, as in RAIN's default) or longitudinal (one subject followed over time, so rises and falls are tested along the record's own order).</td>
+</tr>
+<tr>
+<td><code>rain_period_hours</code></td>
+<td>float</td>
+<td><code>24.0</code></td>
+<td>—</td>
+<td>hours</td>
+<td>≥ 1; ≤ 240</td>
+<td>Period RAIN tests for. Units: hours.</td>
+</tr>
+<tr>
+<td><code>rain_period_delta_hours</code></td>
+<td>float</td>
+<td><code>0.0</code></td>
+<td>—</td>
+<td>hours</td>
+<td>≥ 0; ≤ 120</td>
+<td>RAIN also tests every whole number of sampling intervals within this many hours of rain_period_hours (RAIN's period.delta). Units: hours.</td>
+</tr>
+<tr>
+<td><code>rain_peak_border</code></td>
+<td>list</td>
+<td><code>[0.3,0.7]</code></td>
+<td>—</td>
+<td>dimensionless</td>
+<td>≥ 0; ≤ 1</td>
+<td>Earliest and latest allowed peak, as fractions of the period from the trough (RAIN's peak.border; its longitudinal test reads the pair as fractions from the peak to the trough, as RAIN does); [0.5, 0.5] tests symmetric waves only.</td>
+</tr>
+<tr>
+<td><code>rain_rule</code></td>
+<td>str</td>
+<td><code>"workbench"</code></td>
+<td><code>workbench</code>, <code>rain</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Which p-value RAIN reports: workbench (default; RAIN's best model, with its p from rain_permutations seeded shuffles of the series; a series with a missing or tied sample keeps RAIN's own p, which runs high on sparse designs, and its row's null column says so) or rain (Bioconductor rain's own p-value, number for number).</td>
+</tr>
+<tr>
+<td><code>rain_permutations</code></td>
+<td>int</td>
+<td><code>1000</code></td>
+<td>—</td>
+<td>count</td>
+<td>≥ 10; ≤ 100000</td>
+<td>Seeded shuffles (jtk_seed) of each series used for RAIN's permutation null under rain_rule workbench.</td>
 </tr>
 </tbody>
 </table>
@@ -6694,6 +6793,24 @@
 <td>≥ 0</td>
 <td>Largest activity value still counted as immobile; zero suits exact-zero beam-break sensors.</td>
 </tr>
+<tr>
+<td><code>sleep_window_seconds</code></td>
+<td>float</td>
+<td><code>0.0</code></td>
+<td>—</td>
+<td>seconds</td>
+<td>≥ 0; ≤ 14400</td>
+<td>Score windows of this many seconds instead of the samples themselves: a window is moving if any sample in it is above sleep_activity_threshold, unknown if a sample in it is missing and none moved, and unknown when it holds no sample. 0 (default) scores the samples. Must be no finer than the sampling interval and no wider than sleep_immobility_minutes.</td>
+</tr>
+<tr>
+<td><code>sleep_gap_rule</code></td>
+<td>str</td>
+<td><code>"bridge"</code></td>
+<td><code>bridge</code>, <code>break</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>What a still run does at a hole (missing values or dropped rows): bridge (default; a hole shorter than sleep_immobility_minutes is assumed still and its time counted, a longer hole ends the run) or break (any hole ends the run, so no unobserved time is ever counted as sleep).</td>
+</tr>
 </tbody>
 </table>
 <h2 id="ultradian-and-temperature-analyses">Ultradian and temperature analyses<a class="headerlink" href="#ultradian-and-temperature-analyses" title="Permanent link">&para;</a></h2>
@@ -6842,6 +6959,15 @@
 <td>dimensionless</td>
 <td>≥ 1e-06; ≤ 0.5</td>
 <td>Significance threshold for differential; smaller values require stronger evidence.</td>
+</tr>
+<tr>
+<td><code>differential_rule</code></td>
+<td>str</td>
+<td><code>"workbench"</code></td>
+<td><code>workbench</code>, <code>circacompare</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>How rhythm-parameter differences are tested: workbench (default; standard errors clustered by unit, df = units - 2, rhythmicity by the cosinor F-test, refused below differential_min_units) or circacompare (CircaCompare 0.2.0: ordinary nls standard errors with every point independent, df = points - 6, rhythmicity by the amplitude Wald t-test, any n). Estimates are identical.</td>
 </tr>
 <tr>
 <td><code>paired_min_subjects</code></td>

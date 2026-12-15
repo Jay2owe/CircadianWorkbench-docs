@@ -5003,10 +5003,10 @@
 <h2 id="in-the-app">In the app<a class="headerlink" href="#in-the-app" title="Permanent link">&para;</a></h2>
 <p>Open <strong>Bouts → Immobility sleep profile</strong>. Check the sampling interval and find the immobility episodes and daily sleep profile for the selected trace.</p>
 <h2 id="what-the-analysis-does">What the analysis does<a class="headerlink" href="#what-the-analysis-does" title="Permanent link">&para;</a></h2>
-<p>Consecutive bins at or below the activity threshold are scored as sleep only when the run reaches the minimum immobility duration. Movement and excluded or missing bins break a run.</p>
+<p>Consecutive samples at or below the activity threshold are scored as sleep when their clock time reaches the minimum immobility duration. Movement breaks a run. A missing value or dropped rows shorter than the rule are bridged as still (sleep_gap_rule bridge, the default); a longer hole, or any hole under break, ends the run.</p>
 <h2 id="read-the-result">Read the result<a class="headerlink" href="#read-the-result" title="Permanent link">&para;</a></h2>
 <p>The result contains the binary sleep mask, episodes, hourly profile, daily totals, light/dark summaries, bout duration, fragmentation, coverage, and scoring settings.</p>
-<p>Immobility is not electroencephalographic sleep. Missing data are not inactivity, and the scorer deliberately does not bridge movement or excluded samples.</p>
+<p>Immobility is not electroencephalographic sleep. Missing data are not inactivity: the default bridges only holes shorter than the rule, and the scorer never bridges movement or a hole as long as the rule; set sleep_gap_rule to break to count no unobserved time.</p>
 <p><img alt="Example output for score immobility sleep" src="../../gallery/plots/immobility-sleep.svg" /></p>
 <p>This example uses simulated data.</p>
 <h2 id="in-python">In Python<a class="headerlink" href="#in-python" title="Permanent link">&para;</a></h2>
@@ -5014,9 +5014,9 @@
 <p>See <a href="../../api/action-reference/#sleep">arguments and defaults</a> and the <a href="../../parameters/config-reference/">settings reference</a>.</p>
 <details class="note">
 <summary>Methods and equation</summary>
-<p>Sleep was operationally defined as uninterrupted activity at or below the declared threshold for at least the configured immobility duration; movement, missing values, and exclusions broke each run.</p>
+<p>Sleep was operationally defined as activity at or below the declared threshold for at least the configured immobility duration of clock time; movement broke each run, and missing or excluded samples broke it unless the gap was shorter than the immobility duration.</p>
 <p>$$
-N_{\min}=\left\lceil\frac{t_{\mathrm{immobility}}}{\Delta t}\right\rceil
+t_{\mathrm{next}}-t_{\mathrm{first}}\ \ge\ t_{\mathrm{immobility}}
 $$</p>
 </details>
 <h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
