@@ -177,7 +177,59 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/channel-comparison-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/compare-fitted-rhythms-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/compare-group-phases-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/compare-phase-response-curves-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/compare_periods/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/coupling-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/daily-cosine-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/damped-rhythm-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/denoise-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/detection-agreement/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/detrend-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/dose-response-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/entrainment-range-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/estimate_period/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -185,7 +237,79 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/food-anticipation-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/function-index/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/group-rhythm-comparison-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/immobility-sleep-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/instantaneous-phase-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/longitudinal-measures-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/masking-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/normalize-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/paired-measures-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/peak-aligned-profile-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/period-dispersion-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/period-results/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/phase-angle-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/phase-map-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/phase-response-curve-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/population-synchrony-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/predicted-reentrainment-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/python-reference/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/reentrainment-python/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -197,11 +321,43 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/rhythmicity-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/sample-size-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/scored-phase-summary-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/shared-workflow-explained/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/splitting-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/temperature-compensation-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/trace-filtering/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/two-process-fit-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/two-process-predict-python/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jay2owe.github.io/CircadianWorkbench-docs/api/ultradian-rhythms-python/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
