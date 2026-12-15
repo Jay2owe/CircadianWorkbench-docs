@@ -1,6 +1,6 @@
 {
-  "version": "0.20.2",
-  "source_commit": "8cc618018535b8bd630dc934a927b50918d92999",
+  "version": "0.20.3",
+  "source_commit": "ffd5ae94dc303ccd124f92c9012f867c7ac4f852",
   "files": {
     "404.html": "1629551620d49ac174a0cfff0ceb7b112c16517abf4b866d6bfcdde7f5e15a5b",
     "analyses/channel-comparison/index.html": "1d63c2e6fb6178ab858e0dc1536527f5608a4307b6d5fa6cb8f9539186a69866",
@@ -296,8 +296,8 @@
     "parameters/config-reference/index.html": "1e5887c6f31ae9b0971c618a496c4d7592b2e993acadd44d17702758ced18093",
     "parameters/index.html": "d8b02de818f6dead913b2fb8cd2ed59b02d5c1ea82eacecb1554744a61051acc",
     "search/search_index.json": "6f5ffebec2a8133448e458f9da39200310903c786adbf75724d4c3452bf41b14",
-    "sitemap.xml": "d9caca130c3f73264244ab2f28f40ac819717c9ab2ba36ee90ffc017f22a1106",
-    "sitemap.xml.gz": "21127611f3936f801fb3e46e3a0342d063b78fb5fcd8517a732b21a2fc856719",
+    "sitemap.xml": "51bd8ff3f4e8d50806fc0bdfa0635bccf4872ff587f20599c952ad2eaa3fbc3b",
+    "sitemap.xml.gz": "b6f30c30bb100be37d5109e0e21cf4703a41e206c52150bf83b98915fa5666d9",
     "stylesheets/extra.css": "a19391ae62ae21fc780b3232f3eeff44d0b38967a0ca6a068a4cbbd1f0a82c37",
     "terminal/index.html": "58fa366fc79d0da16da661bc03252d001cf85bee2eb46e359cd7ec1c9dc53a88",
     "troubleshooting/application-and-exports/index.html": "60b902f53f23f972725c0237dc299a124b0806b4a4b1205426d3ec8f1dac6757",
@@ -321,7 +321,7 @@
     "workflows/screenshots/publication-export.png": "5842e920bff91e5e8cc9ee57eec121b4191a1af97175eff717a715586bbe252a",
     "workflows/screenshots/sleep-and-ultradian-immobility.png": "9aedf12e8ba07db97f2abc0c2e1eb640dcc725a1d9e1d3d2bd36f8157ecf94c2",
     "workflows/screenshots/sleep-and-ultradian.png": "1cf1352e9e684b5c4b58f5575a7f3e560c2bccb232d62e0ac3bac6080f3cb9c8",
-    "workflows/screenshots/within-recording-population.png": "f70fef3cbf79432654ffd6d5a1b8a3683f88b97a4582744a9475f4860b399b48",
+    "workflows/screenshots/within-recording-population.png": "ead39988e87738cd001c678c4769dedd154d2875cc9bd199f8cea9e0b31dddc6",
     "workflows/sleep-and-ultradian/index.html": "aa786340737bad638c52fdaa2f2cf79b349fd4fd8a33670de6dc12b16a950a9d",
     "workflows/within-recording-population/index.html": "9bb1446df5eeab605148740c31723ffefd63147200cde8dbb10492990f459881"
   }
