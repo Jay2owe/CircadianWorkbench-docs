@@ -5298,10 +5298,10 @@
 </code></pre></div>
 <p>Output:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>zeitgebr None
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>workbench 29.15
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>workbench 28.5
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>None no_significant_peak
 </code></pre></div>
-<p>On a trace with no rhythm, the default reports no chi-square period and the periodogram panel says why (<code>chi_square_status</code> is <code>no_significant_peak</code>, with the reason in <code>chi_square_reason</code>). The earlier rule names a 29.15 h period anyway. Its p-value is the one at that period alone, with no correction for the 241 periods tried, so it calls noise significant far more often than <code>periodogram_alpha</code> suggests: on 200 white-noise records of 12 days at 15-minute sampling, 29% crossed the line at some period at <code>periodogram_alpha = 0.01</code>. The default <code>"zeitgebr"</code> corrects its line for every period tried. Use <code>"workbench"</code> only to reproduce results from before 0.20.2.</p>
+<p>On a trace with no rhythm, the default reports no chi-square period and the periodogram panel says why (<code>chi_square_status</code> is <code>no_significant_peak</code>, with the reason in <code>chi_square_reason</code>). The earlier rule names a 28.5 h period anyway. Its p-value is the one at that period alone, with no correction for the 241 periods tried, so it calls noise significant far more often than <code>periodogram_alpha</code> suggests: on 200 white-noise records of 12 days at 15-minute sampling, 29% crossed the line at some period at <code>periodogram_alpha = 0.01</code>. The default <code>"zeitgebr"</code> corrects its line for every period tried. Use <code>"workbench"</code> only to reproduce results from before 0.20.2.</p>
 <h2 id="returns">Returns<a class="headerlink" href="#returns" title="Permanent link">&para;</a></h2>
 <p><code>Result</code> with one row per method. <code>comparison.tables["estimates"]</code> is a DataFrame and <code>comparison.data["estimates"]</code> is a list of dictionaries. <a href="../period-results/">Read every field, table column and method</a>.</p>
 <h2 id="accessing-results">Accessing results<a class="headerlink" href="#accessing-results" title="Permanent link">&para;</a></h2>

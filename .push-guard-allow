@@ -1,0 +1,2 @@
+# ReproFig figure records embed gzip+base64 data; random base64 can match key shapes (2026-12-15, api/figures/sample-size-adjusted.svg looked like a Google API key).
+^<fig:figure-record xmlns:fig="https://reprofig\.org/ns/figure-record/1" schema="reprofig/1" encoding="gzip\+base64">[A-Za-z0-9+/=]+</fig:figure-record>$
