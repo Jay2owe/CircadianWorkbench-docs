@@ -1,10 +1,10 @@
 {
-  "version": "0.21.1",
-  "source_commit": "05e98db603e504b557da8c878ad4f01bd4e77659",
+  "version": "0.21.2",
+  "source_commit": "b3a6eeb074e9f4d05d1794fc3ce39c3379a2de96",
   "files": {
     "404.html": "1629551620d49ac174a0cfff0ceb7b112c16517abf4b866d6bfcdde7f5e15a5b",
     "analyses/channel-comparison/index.html": "1d63c2e6fb6178ab858e0dc1536527f5608a4307b6d5fa6cb8f9539186a69866",
-    "analyses/circadian-workbench-analysis-explained/index.html": "bd2ca2ef9c834b2466e8bd04ddc9fd8e0355c74179917915005e036bb1d05a15",
+    "analyses/circadian-workbench-analysis-explained/index.html": "93ef924b84ac70047e20af2298a907cd9c6e44e484c4700d5cdbdbbe1057f1e5",
     "analyses/compare-fitted-rhythms/index.html": "480f4580fef7cb1d3e1f84dc5e861240bbca9be7085ef2a70b5a97ba74f62075",
     "analyses/compare-group-phases/index.html": "30d48ce0ae83027aef9f1cb16070991232d4c4ed96b93347a138005cd6c86121",
     "analyses/compare-period-estimates/index.html": "903ded96a67e2a04a8ab3e517ecdd8ee9dc1bb382f7bbb62e6d3296d39265a98",
@@ -295,7 +295,7 @@
     "outputs/index.html": "a164425e93c1f6913466bcfee36bcb4658462e3fea8607f87bcc042829817c55",
     "parameters/config-reference/index.html": "ddf37f11c23bc20d150f509f94956272536a46c1c1ab2af8aa1c356436f20c0d",
     "parameters/index.html": "d8b02de818f6dead913b2fb8cd2ed59b02d5c1ea82eacecb1554744a61051acc",
-    "search/search_index.json": "6440d284afda23247c8f4d74eeb234bddc1e790f68df7c300085f7d32b2ccd0a",
+    "search/search_index.json": "19dc33e0b24ac0198cb8d11ab4416acbd66c169fbfcbc7c04da9128d49a467dd",
     "sitemap.xml": "51bd8ff3f4e8d50806fc0bdfa0635bccf4872ff587f20599c952ad2eaa3fbc3b",
     "sitemap.xml.gz": "b6f30c30bb100be37d5109e0e21cf4703a41e206c52150bf83b98915fa5666d9",
     "stylesheets/extra.css": "a19391ae62ae21fc780b3232f3eeff44d0b38967a0ca6a068a4cbbd1f0a82c37",
