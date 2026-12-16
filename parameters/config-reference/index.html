@@ -4652,6 +4652,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#method-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Method compatibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#selection-core-period-and-actogram" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4744,6 +4755,17 @@
     <span class="md-ellipsis">
       
         Ultradian and temperature analyses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#group-profile-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Group profile statistics
       
     </span>
   </a>
@@ -5024,6 +5046,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#method-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Method compatibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#selection-core-period-and-actogram" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5123,6 +5156,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#group-profile-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Group profile statistics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#differential-paired-and-predictive-analyses" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5173,7 +5217,7 @@
 
 
 <h1 id="complete-configuration-reference">Complete configuration reference<a class="headerlink" href="#complete-configuration-reference" title="Permanent link">&para;</a></h1>
-<p>All 234 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
+<p>All 240 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
 <p>A partial <code>config</code> or <code>settings</code> object may contain only the keys you change. Configurable registered actions store the complete resolved settings in <code>provenance.effective_config</code>, alongside the changed-settings summary; actions without configuration use <code>None</code>. Explicit action arguments and ordered preprocessing remain distinct from that settings mapping. Defaults come from the installed package, never saved run history. See <a href="../">settings precedence and compatibility loading</a>.</p>
 <h2 id="recording-and-trace-corrections">Recording and trace corrections<a class="headerlink" href="#recording-and-trace-corrections" title="Permanent link">&para;</a></h2>
 <table>
@@ -5215,6 +5259,40 @@
 <td>dimensionless</td>
 <td></td>
 <td>Collection edit fingerprint used to invalidate cached plots after a correction.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="method-compatibility">Method compatibility<a class="headerlink" href="#method-compatibility" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Allowed values</th>
+<th>Units</th>
+<th>Constraints</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>method_compatibility</code></td>
+<td>str</td>
+<td><code>"best_proven"</code></td>
+<td><code>best_proven</code>, <code>biodare2</code>, <code>most_used</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Which package every external-package rule matches: best_proven (default; the shipped defaults, least error on known truth), biodare2 (every rule with a BioDare2 option set to it, the rest best proven) or most_used (per analysis, the option matching the most widely used external tool). It sets the mapped rules (method_compatibility.RULES); a mapped rule given beside it with a different value is kept, and that analysis is marked custom (overridden). Omitted: best_proven.</td>
+</tr>
+<tr>
+<td><code>method_compatibility_overrides</code></td>
+<td>dict</td>
+<td><code>{}</code></td>
+<td>—</td>
+<td>dimensionless</td>
+<td></td>
+<td>Per-analysis exceptions to method_compatibility, {analysis: profile}: period, rhythm_detection, nonparametric or differential mapped to best_proven, biodare2, most_used or custom (keep that analysis's rules exactly as given). An absent analysis follows method_compatibility.</td>
 </tr>
 </tbody>
 </table>
@@ -5845,11 +5923,11 @@
 <tr>
 <td><code>lomb_period_rule</code></td>
 <td>str</td>
-<td><code>"workbench"</code></td>
+<td><code>"biodare2"</code></td>
 <td><code>workbench</code>, <code>biodare2</code></td>
 <td>named choice or label</td>
 <td></td>
-<td>Where the Lomb-Scargle period, rejected-or-not call and p-value come from: workbench (default) or biodare2 (BioDare2's own periodogram, for BioDare2's exact numbers).</td>
+<td>Where the Lomb-Scargle period, rejected-or-not call and p-value come from: biodare2 (default from 0.22; BioDare2's own periodogram, which removes a straight-line trend first and gave the least period error on known-truth records, docs/decisions.md D-010) or workbench (Workbench's own periodogram on the untrended record, the default through 0.21; fewer red-noise records called rhythmic). Reported power is the 0-1 normalised Lomb power under both rules (BioDare2's statistic is kept as *_biodare2), and a peak outside the period band is never reported as the period.</td>
 </tr>
 <tr>
 <td><code>chi_square_period_rule</code></td>
@@ -6138,11 +6216,11 @@
 <tr>
 <td><code>jtk_rule</code></td>
 <td>str</td>
-<td><code>"workbench"</code></td>
+<td><code>"metacycle"</code></td>
 <td><code>workbench</code>, <code>metacycle</code></td>
 <td>named choice or label</td>
 <td></td>
-<td>Which classic JTK_CYCLE: workbench (default; Kendall's tau-b against the jtk_periods templates, normal-approximation p) or metacycle (MetaCycle 1.2.1's meta2d JTK number for number: every multiple of the sampling interval from the smallest to the largest jtk_periods value, half-interval phases, exact p-value and an amplitude; jtk_asymmetries and jtk_phase_step_hours do not apply). eJTK is unaffected.</td>
+<td>Which classic JTK_CYCLE: metacycle (default from 0.22; MetaCycle 1.2.1's meta2d JTK number for number: every multiple of the sampling interval from the smallest to the largest jtk_periods value, half-interval phases, exact p-value and an amplitude; jtk_asymmetries and jtk_phase_step_hours do not apply; more power at matched false-positive rates on known-truth records, docs/decisions.md D-011) or workbench (Kendall's tau-b against the jtk_periods templates, normal-approximation p; the default through 0.21). eJTK is unaffected.</td>
 </tr>
 <tr>
 <td><code>ejtk_rule</code></td>
@@ -6348,6 +6426,15 @@
 <td>named choice or label</td>
 <td></td>
 <td>Multiple-testing correction within the circular comparison family, not across unrelated analyses.</td>
+</tr>
+<tr>
+<td><code>circular_rule</code></td>
+<td>str</td>
+<td><code>"workbench"</code></td>
+<td><code>workbench</code>, <code>pycircstat2</code>, <code>r_circular</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Where the Rayleigh p-value and the Watson-Williams concentration come from: workbench (default; the exact Rayleigh tail below 10 phases, Zar 1999 eq. 27.4 from 10, and kappa from the within-group resultant), pycircstat2 (Zar eq. 27.4 at every n: the same numbers as pycircstat2 0.1.15 and CircStat for MATLAB) or r_circular (R circular 0.5-2's numbers: Fisher 1993 eq. 4.17 below 50 phases, reported as 0 for tight clusters where that series goes negative, exp(-nR^2) from 50, and kappa from the pooled phases, which inflates F for groups far apart). Means, R and circular SD are identical under all three, and Watson-Williams is identical under workbench and pycircstat2.</td>
 </tr>
 <tr>
 <td><code>instantaneous_band_min_hours</code></td>
@@ -6892,6 +6979,40 @@
 </tr>
 </tbody>
 </table>
+<h2 id="group-profile-statistics">Group profile statistics<a class="headerlink" href="#group-profile-statistics" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Allowed values</th>
+<th>Units</th>
+<th>Constraints</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>group_missing_rule</code></td>
+<td>str</td>
+<td><code>"complete_block"</code></td>
+<td><code>complete_block</code>, <code>mixed_model</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>How a group profile comparison handles missing bins: complete_block (default; the ANOVA runs on the larger complete block, dropping either the units with a missing bin or the bins any unit misses, whichever keeps more values, and each bin's test uses every value present) or mixed_model (a random-intercept mixed model fitted by REML to every value present, Wald F with containment df as in nlme; it rejects true nulls too often when neighbouring bins are correlated). Complete data are unaffected.</td>
+</tr>
+<tr>
+<td><code>group_ss_rule</code></td>
+<td>str</td>
+<td><code>"type2"</code></td>
+<td><code>type2</code>, <code>type3</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Sums of squares for the group profile ANOVA: type2 (default; R car and pingouin) or type3 (afex and SPSS GLM). Only the time effect differs, and only when group sizes differ.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="differential-paired-and-predictive-analyses">Differential, paired, and predictive analyses<a class="headerlink" href="#differential-paired-and-predictive-analyses" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -7360,6 +7481,15 @@
 <td>cycles</td>
 <td>≥ 3; ≤ 20</td>
 <td>Cycles in the Morlet wavelet; trades temporal localisation against period resolution.</td>
+</tr>
+<tr>
+<td><code>wavelet_rule</code></td>
+<td>str</td>
+<td><code>"workbench"</code></td>
+<td><code>workbench</code>, <code>waveletcomp</code>, <code>pyboat</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Which conventions the recording page's wavelet follows: workbench (default; WaveletComp 1.2's transform with gaps filled linearly, the ridge period between grid rows, docs/decisions.md D-002), waveletcomp (WaveletComp 1.2's analyze.wavelet exactly) or pyboat (pyBOAT 1.1.1: omega0 = 2 pi, evenly spaced periods, power over the record's variance; wavelet_cycles is not used). The wavelet_spectrum and wavelet_coherence actions take their own wavelet_options.wavelet_rule.</td>
 </tr>
 <tr>
 <td><code>lights_on</code></td>
