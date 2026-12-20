@@ -5217,7 +5217,7 @@
 
 
 <h1 id="complete-configuration-reference">Complete configuration reference<a class="headerlink" href="#complete-configuration-reference" title="Permanent link">&para;</a></h1>
-<p>All 240 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
+<p>All 241 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
 <p>A partial <code>config</code> or <code>settings</code> object may contain only the keys you change. Configurable registered actions store the complete resolved settings in <code>provenance.effective_config</code>, alongside the changed-settings summary; actions without configuration use <code>None</code>. Explicit action arguments and ordered preprocessing remain distinct from that settings mapping. Defaults come from the installed package, never saved run history. See <a href="../">settings precedence and compatibility loading</a>.</p>
 <h2 id="recording-and-trace-corrections">Recording and trace corrections<a class="headerlink" href="#recording-and-trace-corrections" title="Permanent link">&para;</a></h2>
 <table>
@@ -5543,6 +5543,15 @@
 <td>percent</td>
 <td>≥ 1; ≤ 99</td>
 <td>Percentage of nonzero activity counts treated as active for daily onset and offset detection.</td>
+</tr>
+<tr>
+<td><code>onset_rule</code></td>
+<td>str</td>
+<td><code>"clocklab"</code></td>
+<td><code>clocklab</code>, <code>workbench</code>, <code>first_tie</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>How daily onsets and offsets are found: clocklab (default; ClockLab Analysis 6's rule, worked out minute by minute), or Workbench's own template on the analysis bins, taking of equally good times the earliest at which activity starts or stops (workbench) or simply the earliest (first_tie, the rule through 0.22.0).</td>
 </tr>
 <tr>
 <td><code>onset_overrides</code></td>

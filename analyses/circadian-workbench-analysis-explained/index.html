@@ -5721,7 +5721,7 @@ $$</p>
 $$</p>
 <p>Engine: <code>analysis.py:1719-1780</code>.</p>
 <h3 id="step-3-detect-daily-markers-and-estimate-onset-tau">Step 3 — Detect daily markers and estimate onset tau<a class="headerlink" href="#step-3-detect-daily-markers-and-estimate-onset-tau" title="Permanent link">&para;</a></h3>
-<p>The onset template rewards activity after a candidate and inactivity before it. A flat score curve is withheld. Accepted circular marker times are unwrapped and fitted against day (d); one hour of daily drift changes tau by one hour.</p>
+<p>The onset template rewards activity after a candidate and inactivity before it. The default rule (<code>onset_rule="clocklab"</code>) scores every minute and weighs minutes next to the candidate up to 1.25 times those at the template's ends; under <code>workbench</code> and <code>first_tie</code> every analysis bin weighs 1, as in the equation. A day with no activity near the candidate is left blank. Accepted circular marker times are unwrapped and fitted against day (d); one hour of daily drift changes tau by one hour.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>(3) score(c) = (SUM(after_active) - SUM(before_inactive)) / (n_on + n_off); onset[d] = a + b*d; tau = 24 + b
 </code></pre></div>
 <p>$$
