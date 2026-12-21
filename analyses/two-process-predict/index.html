@@ -5006,7 +5006,7 @@
 <p>Every parameter set in the fitted family is simulated under the proposed schedule. Amount is summarised across the family, while timing is withheld when family members disagree beyond tolerance.</p>
 <h2 id="read-the-result">Read the result<a class="headerlink" href="#read-the-result" title="Permanent link">&para;</a></h2>
 <p>The result reports proposed-schedule sleep fraction and range, profile and family band when timing agrees, disagreement, schedule fields, inherited fit quality, verdict, and notes.</p>
-<p>The schedule contains <code>days</code>, <code>period_hours</code>, optional <code>acrophase_hours</code>, and optional <code>label</code>; it does not accept a hand-entered wake/sleep state series. A fit without a parameter ensemble is refused.</p>
+<p>The schedule contains <code>days</code>, <code>period_hours</code>, optional <code>acrophase_hours</code>, and optional <code>label</code>; it does not accept a hand-entered wake/sleep state series. A fit without a parameter ensemble is refused. Sleep pressure matches twoprocessmodel 0.0.1 exactly; the circadian threshold is one cosine, not the Borbely-Achermann five-harmonic curve, so timings differ from models built on that curve (docs/decisions.md D-021).</p>
 <p><img alt="Example output for predict sleep pressure" src="../../gallery/plots/two-process-predict.svg" /></p>
 <p>This example uses simulated data.</p>
 <h2 id="in-python">In Python<a class="headerlink" href="#in-python" title="Permanent link">&para;</a></h2>

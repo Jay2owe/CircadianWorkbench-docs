@@ -5277,7 +5277,7 @@
 <td style="text-align: center;">no</td>
 <td><code>null</code></td>
 <td>-</td>
-<td>Peak-alignment options: alignment_window_hours, smoothing_window_bins, polynomial_order, minimum_peak_distance_hours, active_window_hours, and allow_window_max_fallback.</td>
+<td>Peak-alignment options: alignment_window_hours, smoothing_window_bins, polynomial_order, minimum_peak_distance_hours, active_window_hours, allow_window_max_fallback, and detection_rule (workbench, the default, or amyloid_script, which finds peaks exactly as the human amyloid project's own script does). docs/decisions.md D-022.</td>
 </tr>
 </tbody>
 </table>
@@ -5397,7 +5397,7 @@
 <p><code>figure.save(...)</code> (see Visualisation) writes the SVG beneath <code>root</code> together with <code>&lt;name&gt;.figure.json</code>, <code>figure_data_&lt;name&gt;.csv</code>, <code>statistics_&lt;name&gt;.csv</code> and a <code>plot_&lt;name&gt;_svg.py</code> script that replays the analysis. Without <code>root</code>, files go to <code>.circadian-agent</code> in the working folder. Saving the same figure again is allowed; a name already used by a different figure is refused.</p>
 <h2 id="interpretation">Interpretation<a class="headerlink" href="#interpretation" title="Permanent link">&para;</a></h2>
 <p>The result includes relative time, aligned values, detected peak and alignment settings.</p>
-<p>The window and peak choice control which feature is aligned; inspect the candidates for ambiguous peaks.</p>
+<p>The window and peak choice control which feature is aligned; inspect the candidates for ambiguous peaks. <code>peak_options.detection_rule="amyloid_script"</code> finds peaks exactly as the human amyloid project's own script does; the default differs from it on some profiles (docs/decisions.md D-022).</p>
 <h2 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h2>
 <p>Asking for a peak the record does not have is refused with the window that was searched.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">try</span><span class="p">:</span>

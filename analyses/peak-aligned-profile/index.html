@@ -5006,7 +5006,7 @@
 <p>A peak is detected in the chosen clock-time window and the profile is shifted around that peak.</p>
 <h2 id="read-the-result">Read the result<a class="headerlink" href="#read-the-result" title="Permanent link">&para;</a></h2>
 <p>The result includes relative time, aligned values, detected peak and alignment settings.</p>
-<p>The window and peak choice control which feature is aligned; inspect the candidates for ambiguous peaks.</p>
+<p>The window and peak choice control which feature is aligned; inspect the candidates for ambiguous peaks. <code>peak_options.detection_rule="amyloid_script"</code> finds peaks exactly as the human amyloid project's own script does; the default differs from it on some profiles (docs/decisions.md D-022).</p>
 <p><img alt="Example output for align a signal to its peak" src="../../gallery/plots/peak-aligned-profile.svg" /></p>
 <p>This example uses simulated data.</p>
 <h2 id="in-python">In Python<a class="headerlink" href="#in-python" title="Permanent link">&para;</a></h2>

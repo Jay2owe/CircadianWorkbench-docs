@@ -5239,7 +5239,7 @@
 
 
 <h1 id="complete-configuration-reference">Complete configuration reference<a class="headerlink" href="#complete-configuration-reference" title="Permanent link">&para;</a></h1>
-<p>All 249 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
+<p>All 259 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
 <p>A partial <code>config</code> or <code>settings</code> object may contain only the keys you change. Configurable registered actions store the complete resolved settings in <code>provenance.effective_config</code>, alongside the changed-settings summary; actions without configuration use <code>None</code>. Explicit action arguments and ordered preprocessing remain distinct from that settings mapping. Defaults come from the installed package, never saved run history. See <a href="../">settings precedence and compatibility loading</a>.</p>
 <h2 id="recording-and-trace-corrections">Recording and trace corrections<a class="headerlink" href="#recording-and-trace-corrections" title="Permanent link">&para;</a></h2>
 <table>
@@ -6512,6 +6512,15 @@
 <td>≥ 0.25; ≤ 5</td>
 <td>Filter-edge duration removed from each end, measured in cycles.</td>
 </tr>
+<tr>
+<td><code>instantaneous_envelope_screen</code></td>
+<td>str</td>
+<td><code>"fade_removed"</code></td>
+<td><code>fade_removed</code>, <code>raw</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>How the screen that refuses a trace with no rhythm reads its amplitude: fade_removed (default; the envelope's best-fitting exponential decay or growth is divided out first, so a damped rhythm passes and band-limited noise is still refused) or raw (the envelope as it is, the rule through 0.23.0, so a trace that damps by more than about half across the kept hours is refused as noise). Used by every analysis built on instantaneous phase: coupling, channel comparison, synchrony and period dispersion. Under instantaneous_phase_rule local_cosine or pyboat the fade is always divided out.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="phase-response-and-longitudinal-analyses">Phase response and longitudinal analyses<a class="headerlink" href="#phase-response-and-longitudinal-analyses" title="Permanent link">&para;</a></h2>
@@ -6849,6 +6858,24 @@
 <td>Usable days required on each side of a schedule shift to establish baseline and endpoint.</td>
 </tr>
 <tr>
+<td><code>reentrainment_rule</code></td>
+<td>str</td>
+<td><code>"settled"</code></td>
+<td><code>first_run_to_end</code>, <code>settled</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Which days count as re-entrained: settled (default; partial first and last days left out, each day judged with its neighbours, and no later run of hold days outside the tolerance) or first_run_to_end (the first run of hold days in tolerance, with the record's last day also in tolerance; the rule through 0.23.0).</td>
+</tr>
+<tr>
+<td><code>reentrainment_marker</code></td>
+<td>str</td>
+<td><code>"by_direction"</code></td>
+<td><code>entrainment_marker</code>, <code>by_direction</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Marker followed after a shift: by_direction (default; onset after an advance, offset after a delay, the edge light does not mask in a nocturnal animal whose activity light suppresses) or entrainment_marker (the phase-angle marker; the rule through 0.23.0; with entrainment_marker=onset it follows onsets only).</td>
+</tr>
+<tr>
 <td><code>masking_control_days</code></td>
 <td>int</td>
 <td><code>7</code></td>
@@ -6874,6 +6901,15 @@
 <td>dimensionless</td>
 <td>≥ 1e-06; ≤ 0.5</td>
 <td>Significance threshold for masking; smaller values require stronger evidence.</td>
+</tr>
+<tr>
+<td><code>masking_partial_windows</code></td>
+<td>str</td>
+<td><code>"scaled"</code></td>
+<td><code>as_found</code>, <code>scaled</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Windows cut by the record's edge or a gap: scaled (default; coverage against the samples the window should hold; a window at least half covered is scaled to full length) or as_found (coverage counts only the samples found, totals as summed; the rule through 0.23.0).</td>
 </tr>
 <tr>
 <td><code>faa_window_hours</code></td>
@@ -6928,6 +6964,24 @@
 <td>dimensionless</td>
 <td>≥ 1e-06; ≤ 0.5</td>
 <td>Significance threshold for faa; smaller values require stronger evidence.</td>
+</tr>
+<tr>
+<td><code>faa_rule</code></td>
+<td>str</td>
+<td><code>"share_and_counts"</code></td>
+<td><code>share</code>, <code>share_and_counts</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>What a day must clear to count as anticipatory: share_and_counts (default; both the pre-meal share and the pre-meal counts above their own baselines by at least faa_min_rise; onset counted in calendar days) or share (the pre-meal share of the day above baseline plus faa_criterion_sd SD; the rule through 0.23.0).</td>
+</tr>
+<tr>
+<td><code>faa_min_rise</code></td>
+<td>float</td>
+<td><code>0.1</code></td>
+<td>—</td>
+<td>multiples of the uniform share</td>
+<td>≥ 0; ≤ 10</td>
+<td>Smallest rise share_and_counts accepts, in multiples of faa_window_hours / 24 of the baseline day: 0.1 with a 3 h window is 1.25 % of the day's activity.</td>
 </tr>
 <tr>
 <td><code>sleep_immobility_minutes</code></td>
@@ -7016,6 +7070,15 @@
 <td>dimensionless</td>
 <td>≥ 0; ≤ 1</td>
 <td>Smallest ultradian amplitude relative to the circadian amplitude considered appreciable.</td>
+</tr>
+<tr>
+<td><code>ultradian_harmonic_rule</code></td>
+<td>str</td>
+<td><code>"fundamental"</code></td>
+<td><code>fundamental</code>, <code>waveform</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>What the faster search removes first: fundamental (default; the daily cosine only, and the 2nd-4th harmonics are named, Workbench through 0.23.0) or waveform (the whole daily waveform, every harmonic down to ultradian_min_hours, at a daily period refined on that waveform; each daily cycle shifted by up to 2 h to fit, the shift set from the 24 h and 12 h terms; every harmonic order in the band is named). Under fundamental a real ultradian rhythm is found only when it is larger than every harmonic in the band; waveform finds it beside a daily rhythm that is not a sine, at the cost of some false calls when a day's two activity bouts move independently from day to day.</td>
 </tr>
 <tr>
 <td><code>compensation_band_low</code></td>
@@ -7376,7 +7439,7 @@
 <td><code>noise_corrected</code>, <code>workbench</code></td>
 <td>named choice or label</td>
 <td></td>
-<td>How synchrony turns cell phases into R(t), amplitude and a damping verdict: noise_corrected (default; phases from the local cosine fit whatever instantaneous_phase_rule says; each cell's own noise is measured and its effect on R and on amplitude removed; a fading cell is kept while it is strong) or workbench (the 0.22.0 rule; phases from instantaneous_phase_rule, nothing corrected). Neither the correction nor the verdict has an outside reference (docs/decisions.md D-015).</td>
+<td>How synchrony turns cell phases into R(t), amplitude and a damping verdict: noise_corrected (default; phases from the local cosine fit whatever instantaneous_phase_rule says; each cell's own noise is measured and its effect on R and on amplitude removed; a fading cell is kept while it is strong) or workbench (the 0.22.0 rule, which gives 0.22.0's numbers with instantaneous_envelope_screen raw; phases from instantaneous_phase_rule, nothing corrected). Neither the correction nor the verdict has an outside reference (docs/decisions.md D-015).</td>
 </tr>
 <tr>
 <td><code>synchrony_min_fall</code></td>
@@ -7451,6 +7514,15 @@
 <td>Minimum smaller-to-larger position covariance eigenvalue ratio for identifying both spatial gradient directions.</td>
 </tr>
 <tr>
+<td><code>spatial_collinear_rule</code></td>
+<td>str</td>
+<td><code>"refuse"</code></td>
+<td><code>refuse</code>, <code>along_line</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>When the positions lie on a line (under spatial_collinear_ratio): refuse (default; no direction is reported) or along_line (the gradient along the line only, the same fit as Kempter et al. 2012's circular-linear regression; the direction is along the line and the speed is the speed along it, never less than the wave's own).</td>
+</tr>
+<tr>
 <td><code>coupling_alpha</code></td>
 <td>float</td>
 <td><code>0.05</code></td>
@@ -7476,6 +7548,24 @@
 <td>cycles</td>
 <td>≥ 1; ≤ 100</td>
 <td>Sliding-window width, in cycles, for the phase-locking series between traces.</td>
+</tr>
+<tr>
+<td><code>coupling_lag_period</code></td>
+<td>str</td>
+<td><code>"measured"</code></td>
+<td><code>measured</code>, <code>configured</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Which period turns the lag between two traces from an angle into hours, with its interval and drift: measured (default; the pair's own median instantaneous period) or configured (period_hours, 24 h unless changed; the rule through 0.23.0). Cycles are still counted in period_hours, so the lock verdict is the same under both. They differ when the traces run at a period other than period_hours: at 21 or 27 h the configured period puts the lag up to 0.8 h out.</td>
+</tr>
+<tr>
+<td><code>channel_periods_rule</code></td>
+<td>str</td>
+<td><code>"drift"</code></td>
+<td><code>drift</code>, <code>resolution</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>When channel comparison calls two channels' periods the same: drift (default; the lag between them does not drift, by the same slope test that decides locked) or resolution (closer than one Fourier spacing P^2/T, the rule through 0.23.0, which lets periods differ by up to that spacing and the lag slide by most of a cycle).</td>
 </tr>
 <tr>
 <td><code>period_dispersion_min_cycles</code></td>
