@@ -5003,10 +5003,10 @@
 <h2 id="in-the-app">In the app<a class="headerlink" href="#in-the-app" title="Permanent link">&para;</a></h2>
 <p>Open the recording and select the analysis interval. Choose <strong>Workbench → Fit a damped rhythm</strong>, fill in the analysis inputs and select <strong>Run analysis</strong>.</p>
 <h2 id="what-the-analysis-does">What the analysis does<a class="headerlink" href="#what-the-analysis-does" title="Permanent link">&para;</a></h2>
-<p>A decaying cosine and a selected baseline are fitted to the time series.</p>
+<p>A decaying cosine and a quadratic baseline (fit_baseline_degree) are fitted to the time series. By default (damped_fit_rule full_search) every period in the allowed range is tried, the rhythm may grow as well as fade, and a fit stuck on the edge of the range gives no answer, with the reason. workbench is the single-start fit of 0.22.0, which never lets the damping rate go below zero; circacompare is the full search on a flat baseline and reproduces CircaCompare 0.2.0.</p>
 <h2 id="read-the-result">Read the result<a class="headerlink" href="#read-the-result" title="Permanent link">&para;</a></h2>
-<p>The fit includes the fitted curve, baseline, oscillation and parameter estimates.</p>
-<p>Fit parameters can be poorly identified in short or irregular records; inspect convergence.</p>
+<p>The fit includes the fitted curve, baseline, oscillation and parameter estimates. A damping rate k of 0.02 per hour means the swing halves about every 35 hours (0.693 / k). The fit also gives the peak time, standard errors and an amplitude p-value, and warns when the rhythm grows or its damping or amplitude cannot be told from zero.</p>
+<p>Records shorter than about three cycles cannot separate period, damping and a bending baseline well. A steady rhythm gets a small non-zero damping rate, and the 95% interval of the period held the true value 86 to 91% of the time on synthetic records, not 95%.</p>
 <p><img alt="Example output for fit a damped rhythm" src="../../gallery/plots/damped-rhythm.svg" /></p>
 <p>This example uses simulated data.</p>
 <h2 id="in-python">In Python<a class="headerlink" href="#in-python" title="Permanent link">&para;</a></h2>

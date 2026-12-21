@@ -9477,7 +9477,7 @@
 <p>Figure views: <code>processed_trace</code>.</p>
 <h2 id="denoise"><code>denoise</code><a class="headerlink" href="#denoise" title="Permanent link">&para;</a></h2>
 <p>Reconstruct leading singular spectrum components without filling gaps.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"denoise"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ssa_window_hours</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span> <span class="n">ssa_components</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"denoise"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ssa_window_hours</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span> <span class="n">ssa_components</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ssa_baseline</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9521,7 +9521,15 @@
 <td style="text-align: center;">no</td>
 <td><code>2</code></td>
 <td>count</td>
-<td>Leading singular components retained during diagonal reconstruction.</td>
+<td>Leading singular components retained during diagonal reconstruction. A rhythm needs two; with ssa_baseline keep, an average level away from zero takes one more.</td>
+</tr>
+<tr>
+<td><code>ssa_baseline</code></td>
+<td>string</td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>-</td>
+<td>What happens to the average level: line (subtract each uninterrupted segment's straight line first and add it back, so two components hold the rhythm) or keep (decompose the trace as it is, matching pyts and Rssa). Omit to follow the config's ssa_baseline (default line).</td>
 </tr>
 </tbody>
 </table>
@@ -9530,7 +9538,7 @@
 <p>Figure views: <code>denoise</code>.</p>
 <h2 id="damped_fit"><code>damped_fit</code><a class="headerlink" href="#damped_fit" title="Permanent link">&para;</a></h2>
 <p>Fit damping jointly with a fixed or score-selected polynomial baseline.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"damped_fit"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fit_baseline_degree</span><span class="o">=</span><span class="s1">'1'</span><span class="p">,</span> <span class="n">fit_max_degree</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fit_model_selection</span><span class="o">=</span><span class="s1">'bic'</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"damped_fit"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fit_baseline_degree</span><span class="o">=</span><span class="s1">'2'</span><span class="p">,</span> <span class="n">fit_max_degree</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fit_model_selection</span><span class="o">=</span><span class="s1">'bic'</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9564,9 +9572,9 @@
 <td><code>fit_baseline_degree</code></td>
 <td>string</td>
 <td style="text-align: center;">no</td>
-<td><code>"1"</code></td>
+<td><code>"2"</code></td>
 <td>-</td>
-<td>Polynomial degree 0 through 6, or auto to compare degrees by the selected information criterion.</td>
+<td>Polynomial degree 0 through 6, or auto to compare degrees by the selected information criterion. The default is a quadratic baseline (2); 1 is a straight line, the default up to 0.22.0. Ignored by damped_fit_rule circacompare, which is always flat.</td>
 </tr>
 <tr>
 <td><code>fit_max_degree</code></td>
@@ -9757,7 +9765,7 @@
 <p>Result access: <code>declared</code>.</p>
 <p>Figure views: <code>compare_phase_response_curves</code>.</p>
 <h2 id="instantaneous_phase"><code>instantaneous_phase</code><a class="headerlink" href="#instantaneous_phase" title="Permanent link">&para;</a></h2>
-<p>Hilbert phase, instantaneous period and amplitude envelope over time.</p>
+<p>Phase at every sample, instantaneous period and amplitude envelope over time.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"instantaneous_phase"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>

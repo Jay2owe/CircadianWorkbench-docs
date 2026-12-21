@@ -4762,6 +4762,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#damped-rhythm-fit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Damped rhythm fit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#group-profile-statistics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5156,6 +5167,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#damped-rhythm-fit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Damped rhythm fit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#group-profile-statistics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5217,7 +5239,7 @@
 
 
 <h1 id="complete-configuration-reference">Complete configuration reference<a class="headerlink" href="#complete-configuration-reference" title="Permanent link">&para;</a></h1>
-<p>All 241 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
+<p>All 249 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
 <p>A partial <code>config</code> or <code>settings</code> object may contain only the keys you change. Configurable registered actions store the complete resolved settings in <code>provenance.effective_config</code>, alongside the changed-settings summary; actions without configuration use <code>None</code>. Explicit action arguments and ordered preprocessing remain distinct from that settings mapping. Defaults come from the installed package, never saved run history. See <a href="../">settings precedence and compatibility loading</a>.</p>
 <h2 id="recording-and-trace-corrections">Recording and trace corrections<a class="headerlink" href="#recording-and-trace-corrections" title="Permanent link">&para;</a></h2>
 <table>
@@ -5552,6 +5574,15 @@
 <td>named choice or label</td>
 <td></td>
 <td>How daily onsets and offsets are found: clocklab (default; ClockLab Analysis 6's rule, worked out minute by minute), or Workbench's own template on the analysis bins, taking of equally good times the earliest at which activity starts or stops (workbench) or simply the earliest (first_tie, the rule through 0.22.0).</td>
+</tr>
+<tr>
+<td><code>onset_split_days</code></td>
+<td>str</td>
+<td><code>"both"</code></td>
+<td><code>both</code>, <code>one</code></td>
+<td>days</td>
+<td></td>
+<td>Days when activity falls in two separate bouts, for 10 days or more: both (default) gives each bout its own onset and offset, with alpha, fits and phase results following one of them throughout; one gives a single onset a day, as ClockLab does, which can jump from one bout to the other.</td>
 </tr>
 <tr>
 <td><code>onset_overrides</code></td>
@@ -6446,6 +6477,15 @@
 <td>Where the Rayleigh p-value and the Watson-Williams concentration come from: workbench (default; the exact Rayleigh tail below 10 phases, Zar 1999 eq. 27.4 from 10, and kappa from the within-group resultant), pycircstat2 (Zar eq. 27.4 at every n: the same numbers as pycircstat2 0.1.15 and CircStat for MATLAB) or r_circular (R circular 0.5-2's numbers: Fisher 1993 eq. 4.17 below 50 phases, reported as 0 for tight clusters where that series goes negative, exp(-nR^2) from 50, and kappa from the pooled phases, which inflates F for groups far apart). Means, R and circular SD are identical under all three, and Watson-Williams is identical under workbench and pycircstat2.</td>
 </tr>
 <tr>
+<td><code>instantaneous_phase_rule</code></td>
+<td>str</td>
+<td><code>"hilbert"</code></td>
+<td><code>hilbert</code>, <code>local_cosine</code>, <code>pyboat</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>How phase is read at each sample by instantaneous_phase, synchrony, period_dispersion, coupling and channel_comparison: hilbert (default; band filter and Hilbert transform), local_cosine (a straight line plus a cosine fitted around each sample in a 6-cycle Gaussian window, solved on the samples that exist; smaller error near record ends and in period, docs/decisions.md D-015) or pyboat (the wavelet ridge of pyBOAT 1.1.1 on 64 evenly spaced periods; its phase is read one sample late).</td>
+</tr>
+<tr>
 <td><code>instantaneous_band_min_hours</code></td>
 <td>float or null</td>
 <td><code>null</code></td>
@@ -6622,13 +6662,22 @@
 </thead>
 <tbody>
 <tr>
+<td><code>splitting_rule</code></td>
+<td>str</td>
+<td><code>"two_bouts"</code></td>
+<td><code>two_bouts</code>, <code>two_periods</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>What counts as a split: two_bouts (default; one daily bout seen to divide into two that settle apart, or two to join) or two_periods (two rhythms with different periods running at once; the rule through 0.22.0).</td>
+</tr>
+<tr>
 <td><code>splitting_min_days</code></td>
 <td>float</td>
 <td><code>10.0</code></td>
 <td>—</td>
 <td>days</td>
 <td>≥ 1</td>
-<td>Recording duration required before testing for two circadian components; spectral resolution still depends on total duration.</td>
+<td>Days that two separate bouts must last, for the split analysis and for two onsets a day; under two_periods, the recording length required before testing.</td>
 </tr>
 <tr>
 <td><code>splitting_min_separation_hours</code></td>
@@ -6637,7 +6686,7 @@
 <td>—</td>
 <td>hours</td>
 <td>≥ 0</td>
-<td>Absolute floor on separation of two candidate periods, in addition to the record's resolution limit.</td>
+<td>Absolute floor on separation of two candidate periods, in addition to the record's resolution limit. Used by two_periods only.</td>
 </tr>
 <tr>
 <td><code>splitting_alpha</code></td>
@@ -6655,7 +6704,7 @@
 <td>—</td>
 <td>days</td>
 <td>≥ 1</td>
-<td>Consecutive windows required to support persistent splitting rather than an isolated second peak.</td>
+<td>Consecutive windows required to support persistent splitting rather than an isolated second peak. Used by two_periods only.</td>
 </tr>
 <tr>
 <td><code>splitting_harmonic_tolerance</code></td>
@@ -6664,7 +6713,7 @@
 <td>—</td>
 <td>resolution elements</td>
 <td>≥ 0</td>
-<td>Distance, in spectral resolution elements, inside which two peaks cannot be distinguished from harmonics.</td>
+<td>Distance, in spectral resolution elements, inside which two peaks cannot be distinguished from harmonics. Used by two_periods only.</td>
 </tr>
 <tr>
 <td><code>dose_min_levels</code></td>
@@ -6701,6 +6750,15 @@
 <td>count</td>
 <td>≥ 50; ≤ 20000</td>
 <td>Animal-level bootstrap resamples used for dose-response uncertainty.</td>
+</tr>
+<tr>
+<td><code>dose_interval_rule</code></td>
+<td>str</td>
+<td><code>"expanded"</code></td>
+<td><code>expanded</code>, <code>percentile</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>How dose-response intervals are read off the resamples: expanded (default; further out than the central 95% by a Student t factor for the number of animals) or percentile (the central 95%, the limits of version 0.22.0 and earlier). Estimates are the same under both. Percentile intervals are too narrow when each of a few animals is measured at every dose. docs/decisions.md D-017.</td>
 </tr>
 </tbody>
 </table>
@@ -6985,6 +7043,31 @@
 <td>dimensionless</td>
 <td>≥ 1e-06; ≤ 0.5</td>
 <td>Significance threshold for compensation; smaller values require stronger evidence.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="damped-rhythm-fit">Damped rhythm fit<a class="headerlink" href="#damped-rhythm-fit" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Allowed values</th>
+<th>Units</th>
+<th>Constraints</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>damped_fit_rule</code></td>
+<td>str</td>
+<td><code>"full_search"</code></td>
+<td><code>workbench</code>, <code>full_search</code>, <code>circacompare</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>How damped_fit and the damping numbers of detrend fit a fading sine wave: full_search (default; every period from period_min_hours to period_max_hours is tried, the rhythm may also grow, a fit stuck on the edge of that range is refused with a reason, and standard errors and warnings are reported), workbench (the fit of 0.22.0 and earlier: one start at period_hours, damping never below zero) or circacompare (full_search on a flat baseline, the model and numbers of CircaCompare 0.2.0's circa_single with alpha decay and a free period).</td>
 </tr>
 </tbody>
 </table>
@@ -7287,6 +7370,24 @@
 <td>Study figure formats; svg is supported and an empty list skips figures.</td>
 </tr>
 <tr>
+<td><code>synchrony_rule</code></td>
+<td>str</td>
+<td><code>"noise_corrected"</code></td>
+<td><code>noise_corrected</code>, <code>workbench</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>How synchrony turns cell phases into R(t), amplitude and a damping verdict: noise_corrected (default; phases from the local cosine fit whatever instantaneous_phase_rule says; each cell's own noise is measured and its effect on R and on amplitude removed; a fading cell is kept while it is strong) or workbench (the 0.22.0 rule; phases from instantaneous_phase_rule, nothing corrected). Neither the correction nor the verdict has an outside reference (docs/decisions.md D-015).</td>
+</tr>
+<tr>
+<td><code>synchrony_min_fall</code></td>
+<td>float or null</td>
+<td><code>null</code></td>
+<td>—</td>
+<td>dimensionless</td>
+<td>≥ 0.0; ≤ 0.9</td>
+<td>Share by which single-cell amplitude or R must fall before the damping verdict can name it (0.05 is 5%), as well as by more than its own scatter; null uses 0.05 for synchrony_rule noise_corrected and 0 for workbench.</td>
+</tr>
+<tr>
 <td><code>synchrony_min_cells</code></td>
 <td>int</td>
 <td><code>10</code></td>
@@ -7499,6 +7600,15 @@
 <td>named choice or label</td>
 <td></td>
 <td>Which conventions the recording page's wavelet follows: workbench (default; WaveletComp 1.2's transform with gaps filled linearly, the ridge period between grid rows, docs/decisions.md D-002), waveletcomp (WaveletComp 1.2's analyze.wavelet exactly) or pyboat (pyBOAT 1.1.1: omega0 = 2 pi, evenly spaced periods, power over the record's variance; wavelet_cycles is not used). The wavelet_spectrum and wavelet_coherence actions take their own wavelet_options.wavelet_rule.</td>
+</tr>
+<tr>
+<td><code>ssa_baseline</code></td>
+<td>str</td>
+<td><code>"line"</code></td>
+<td><code>line</code>, <code>keep</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>What singular spectrum denoising does with the average level: line (default; subtract each uninterrupted stretch's straight line, denoise, add it back, so two components hold a rhythm on any level) or keep (denoise the trace as it is; equals pyts 0.14.2 and Rssa 1.1, and is closer to the truth for a trace already centred on zero, such as a detrended one). Used by denoise; a processed trace made in the window records its own choice. docs/decisions.md D-016.</td>
 </tr>
 <tr>
 <td><code>lights_on</code></td>

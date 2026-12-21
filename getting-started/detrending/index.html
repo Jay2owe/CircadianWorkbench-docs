@@ -5239,6 +5239,11 @@ bundle retains the exact plotted values and standalone producer.</p>
 </tr>
 </tbody>
 </table>
+<p><code>detrend</code> also fits a damped sine wave with a straight-line baseline to the trace before detrending and returns its
+period and damping rate under <code>fit</code>. The <code>damped_fit_rule</code> setting chooses how: <code>full_search</code> (default) tries every
+period from <code>period_min_hours</code> to <code>period_max_hours</code> and gives no damping numbers, with the reason, for about 1 record
+in 8 whose best period lies on the edge of that range; <code>workbench</code> is the single-start fit of 0.22.0. The detrended
+trace is the same under every rule. See <a href="../../analyses/damped-rhythm/">fit a damped rhythm</a>.</p>
 <p>The complete action reference also documents <code>recording</code>, <code>config</code>, accepted
 types, units, and returned fields: <a href="../../api/action-reference/#detrend">detrend action</a>.</p>
 <h2 id="biodare-style-detrending-and-its-end-points">BioDare-style detrending and its end points<a class="headerlink" href="#biodare-style-detrending-and-its-end-points" title="Permanent link">&para;</a></h2>

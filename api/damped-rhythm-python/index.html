@@ -5181,7 +5181,7 @@
 
 <p><em>Does a damped rhythm explain the changing signal?</em></p>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
-<p>Use this when the rhythmic signal changes amplitude through the recording. A decaying cosine and a selected baseline are fitted to the time series.</p>
+<p>Use this when the rhythmic signal changes amplitude through the recording. A decaying cosine and a quadratic baseline (fit_baseline_degree) are fitted to the time series. By default (damped_fit_rule full_search) every period in the allowed range is tried, the rhythm may grow as well as fade, and a fit stuck on the edge of the range gives no answer, with the reason. workbench is the single-start fit of 0.22.0, which never lets the damping rate go below zero; circacompare is the full search on a flat baseline and reproduces CircaCompare 0.2.0.</p>
 <p>To do this without code, see <a href="../../analyses/damped-rhythm/">Fit a damped rhythm in the app</a>.</p>
 <h2 id="quick-example">Quick example<a class="headerlink" href="#quick-example" title="Permanent link">&para;</a></h2>
 <p>Paste this into a Python file or notebook cell. It builds its own practice data, so it runs offline.</p>
@@ -5199,7 +5199,7 @@
 </code></pre></div>
 <p>The fitted period is 24.5 h and the damping rate 1/120 per hour (0.00833), the values used to build the data.</p>
 <h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"damped_fit"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fit_baseline_degree</span><span class="o">=</span><span class="s1">'1'</span><span class="p">,</span> <span class="n">fit_max_degree</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fit_model_selection</span><span class="o">=</span><span class="s1">'bic'</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"damped_fit"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fit_baseline_degree</span><span class="o">=</span><span class="s1">'2'</span><span class="p">,</span> <span class="n">fit_max_degree</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fit_model_selection</span><span class="o">=</span><span class="s1">'bic'</span><span class="p">)</span>
 </code></pre></div>
 <p>This analysis is reached through <code>cw.call("damped_fit", ...)</code>.</p>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
@@ -5235,9 +5235,9 @@
 <td><code>fit_baseline_degree</code></td>
 <td>string</td>
 <td style="text-align: center;">no</td>
-<td><code>"1"</code></td>
+<td><code>"2"</code></td>
 <td>-</td>
-<td>Polynomial degree 0 through 6, or auto to compare degrees by the selected information criterion.</td>
+<td>Polynomial degree 0 through 6, or auto to compare degrees by the selected information criterion. The default is a quadratic baseline (2); 1 is a straight line, the default up to 0.22.0. Ignored by damped_fit_rule circacompare, which is always flat.</td>
 </tr>
 <tr>
 <td><code>fit_max_degree</code></td>
@@ -5257,7 +5257,7 @@
 </tr>
 </tbody>
 </table>
-<p>Settings you do not pass keep the installed defaults. This analysis reads these settings: <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>manual_trace_channel</code>, <code>trace_settings</code>, <code>collection_edit_revision</code>, <code>period_hours</code>, <code>period_min_hours</code>, <code>period_max_hours</code>. Look each one up in the <a href="../../parameters/config-reference/">settings reference</a> for its default, units and allowed values.</p>
+<p>Settings you do not pass keep the installed defaults. This analysis reads these settings: <code>method_compatibility</code>, <code>method_compatibility_overrides</code>, <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>manual_trace_channel</code>, <code>trace_settings</code>, <code>collection_edit_revision</code>, <code>period_hours</code>, <code>period_min_hours</code>, <code>period_max_hours</code>, <code>damped_fit_rule</code>. Look each one up in the <a href="../../parameters/config-reference/">settings reference</a> for its default, units and allowed values.</p>
 <h2 id="methods-and-presets">Methods and presets<a class="headerlink" href="#methods-and-presets" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -5342,14 +5342,34 @@
 <td><code>24.38</code></td>
 </tr>
 <tr>
+<td><code>result.measurements["fit.peak_hours"].value</code></td>
+<td>hours</td>
+<td><code>6</code></td>
+</tr>
+<tr>
+<td><code>result.measurements["fit.se_p"].value</code></td>
+<td>hours</td>
+<td><code>&lt; 1e-9</code></td>
+</tr>
+<tr>
 <td><code>result.measurements["fit.k"].value</code></td>
 <td>1/hours</td>
 <td><code>0.008333</code></td>
 </tr>
 <tr>
+<td><code>result.measurements["fit.se_k"].value</code></td>
+<td>1/hours</td>
+<td><code>&lt; 1e-9</code></td>
+</tr>
+<tr>
 <td><code>result.measurements["fit.a"].value</code></td>
 <td>—</td>
 <td><code>30</code></td>
+</tr>
+<tr>
+<td><code>result.measurements["fit.se_a"].value</code></td>
+<td>—</td>
+<td><code>&lt; 1e-9</code></td>
 </tr>
 <tr>
 <td><code>result.measurements["fit.rms_residual"].value</code></td>
@@ -5364,7 +5384,12 @@
 <tr>
 <td><code>result.measurements["fit.selection_score"].value</code></td>
 <td>dimensionless</td>
-<td><code>-6402</code></td>
+<td><code>-6397</code></td>
+</tr>
+<tr>
+<td><code>result.measurements["fit.amplitude_p_value"].value</code></td>
+<td>dimensionless</td>
+<td><code>0</code></td>
 </tr>
 </tbody>
 </table>
@@ -5413,13 +5438,22 @@
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>hours 240 100.96
 </code></pre></div>
 <h2 id="worked-examples">Worked examples<a class="headerlink" href="#worked-examples" title="Permanent link">&para;</a></h2>
-<p>A reporter that damps three times faster returns a three times larger damping rate <code>k</code> (1/40 = 0.025 per hour).</p>
+<p>A reporter that damps three times faster returns a three times larger damping rate <code>k</code> (1/40 = 0.025 per hour). A rhythm that grows returns a negative <code>k</code> and a warning that says so. The 0.22.0 fit (<code>config={"damped_fit_rule": "workbench"}</code>) cannot go below zero and reports it as undamped.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">faster</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">+</span> <span class="mi">30</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">hours</span> <span class="o">/</span> <span class="mi">40</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="p">(</span><span class="n">hours</span> <span class="o">-</span> <span class="mi">6</span><span class="p">)</span> <span class="o">/</span> <span class="mf">24.5</span><span class="p">)</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">fast</span> <span class="o">=</span> <span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"damped_fit"</span><span class="p">,</span> <span class="n">recording</span><span class="o">=</span><span class="p">{</span><span class="s2">"trace"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"hours"</span><span class="p">:</span> <span class="n">hours</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="s2">"values"</span><span class="p">:</span> <span class="n">faster</span><span class="o">.</span><span class="n">tolist</span><span class="p">()}})</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">fast</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"fit"</span><span class="p">][</span><span class="s2">"k"</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">growing</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">+</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">hours</span> <span class="o">/</span> <span class="mi">120</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="p">(</span><span class="n">hours</span> <span class="o">-</span> <span class="mi">6</span><span class="p">)</span> <span class="o">/</span> <span class="mf">24.5</span><span class="p">)</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">recovering</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"trace"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"hours"</span><span class="p">:</span> <span class="n">hours</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="s2">"values"</span><span class="p">:</span> <span class="n">growing</span><span class="o">.</span><span class="n">tolist</span><span class="p">()}}</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">full</span> <span class="o">=</span> <span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"damped_fit"</span><span class="p">,</span> <span class="n">recording</span><span class="o">=</span><span class="n">recovering</span><span class="p">)</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">full</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"fit"</span><span class="p">][</span><span class="s2">"k"</span><span class="p">],</span> <span class="mi">5</span><span class="p">),</span> <span class="n">full</span><span class="o">.</span><span class="n">warnings</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">old</span> <span class="o">=</span> <span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"damped_fit"</span><span class="p">,</span> <span class="n">recording</span><span class="o">=</span><span class="n">recovering</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="p">{</span><span class="s2">"damped_fit_rule"</span><span class="p">:</span> <span class="s2">"workbench"</span><span class="p">})</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">old</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"fit"</span><span class="p">][</span><span class="s2">"k"</span><span class="p">],</span> <span class="mi">5</span><span class="p">))</span>
 </code></pre></div>
 <p>Output:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>0.025
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>-0.00833 fit: The rhythm grows rather than fades (-0.008333 per hour): a half-life does not apply.
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>0.0
 </code></pre></div>
 <p>Replace the <code>trace</code> entry with <code>{"path": "reporter.csv"}</code> to fit your own recording.</p>
 <h2 id="visualisation">Visualisation<a class="headerlink" href="#visualisation" title="Permanent link">&para;</a></h2>
@@ -5457,8 +5491,8 @@
 </code></pre></div>
 <p><code>figure.save(...)</code> (see Visualisation) writes the SVG beneath <code>root</code> together with <code>&lt;name&gt;.figure.json</code>, <code>figure_data_&lt;name&gt;.csv</code>, <code>statistics_&lt;name&gt;.csv</code> and a <code>plot_&lt;name&gt;_svg.py</code> script that replays the analysis. Without <code>root</code>, files go to <code>.circadian-agent</code> in the working folder. Saving the same figure again is allowed; a name already used by a different figure is refused.</p>
 <h2 id="interpretation">Interpretation<a class="headerlink" href="#interpretation" title="Permanent link">&para;</a></h2>
-<p>The fit includes the fitted curve, baseline, oscillation and parameter estimates.</p>
-<p>Fit parameters can be poorly identified in short or irregular records; inspect convergence.</p>
+<p>The fit includes the fitted curve, baseline, oscillation and parameter estimates. A damping rate k of 0.02 per hour means the swing halves about every 35 hours (0.693 / k). The fit also gives the peak time, standard errors and an amplitude p-value, and warns when the rhythm grows or its damping or amplitude cannot be told from zero.</p>
+<p>Records shorter than about three cycles cannot separate period, damping and a bending baseline well. A steady rhythm gets a small non-zero damping rate, and the 95% interval of the period held the true value 86 to 91% of the time on synthetic records, not 95%.</p>
 <h2 id="related-functions">Related functions<a class="headerlink" href="#related-functions" title="Permanent link">&para;</a></h2>
 <p><a href="../rhythmicity-python/">Test rhythmicity</a> · <a href="../splitting-python/">Detect two circadian components</a> · <a href="../instantaneous-phase-python/">Track phase and period</a> · <a href="../daily-cosine-python/">Fit a daily cosine</a> · <a href="../scored-phase-summary-python/">Summarise scored phases</a> · <a href="../../analyses/damped-rhythm/">Run it in the app</a> · <a href="../action-reference/#damped_fit">Action reference</a> · <a href="../function-index/">Function index</a></p>
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>

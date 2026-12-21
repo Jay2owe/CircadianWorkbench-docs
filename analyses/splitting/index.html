@@ -4999,14 +4999,14 @@
 
 
 <h1 id="detect-two-circadian-components">Detect two circadian components<a class="headerlink" href="#detect-two-circadian-components" title="Permanent link">&para;</a></h1>
-<p>Use this when one record appears to contain two close circadian components rather than one broad peak or a harmonic.</p>
+<p>Use this when one daily bout of activity may have divided into two, as in hamsters in constant light, or when a record may hold two rhythms with different periods.</p>
 <h2 id="in-the-app">In the app<a class="headerlink" href="#in-the-app" title="Permanent link">&para;</a></h2>
 <p>Open <strong>Spectral → Two circadian components</strong>. Use the selected interval and candidate period search range for the trace you want to assess.</p>
 <h2 id="what-the-analysis-does">What the analysis does<a class="headerlink" href="#what-the-analysis-does" title="Permanent link">&para;</a></h2>
-<p>The analysis finds two circadian spectral candidates, rejects unresolved and harmonic pairs, checks persistence, and compares a two-component cosinor with a one-component fit.</p>
+<p>By default (<code>splitting_rule="two_bouts"</code>) it follows the daily bouts and looks for an ordinary split, where one bout divides into two that settle about half a cycle apart and share a period, and reports the day they divide and the day they join. <code>splitting_rule="two_periods"</code> instead finds two spectral candidates with different periods, rejects unresolved and harmonic pairs, checks persistence, and compares a two-component cosinor with a one-component fit; it cannot see an ordinary split. It answers "two bouts throughout" when the record never shows them dividing, and "still moving apart" when they have not settled.</p>
 <h2 id="read-the-result">Read the result<a class="headerlink" href="#read-the-result" title="Permanent link">&para;</a></h2>
-<p>The result reports both component periods, separation, record resolution, persistence, joint-fit support, separation rate, each guard, and a final split/not-split verdict.</p>
-<p>At least the configured duration is needed. Two large peaks are insufficient when their separation is below resolution or one is a harmonic of the other.</p>
+<p>By default the result answers one bout, split, still moving apart, or two bouts throughout, with the days they divide and join, each bout's period and length, and their separation. Under <code>two_periods</code> it reports both component periods, separation, record resolution, persistence, joint-fit support, separation rate and each guard. Both give a final split/not-split verdict.</p>
+<p>By default, two bouts separated by at least 3 h of rest on both sides, the smaller holding at least a fifth of the activity, for <code>splitting_min_days</code> (10). Under <code>two_periods</code>, a record that long, and two peaks further apart than the resolution element above and not harmonics of each other.</p>
 <p><img alt="Example output for detect two circadian components" src="../../gallery/plots/splitting.svg" /></p>
 <p>This example uses simulated data.</p>
 <h2 id="in-python">In Python<a class="headerlink" href="#in-python" title="Permanent link">&para;</a></h2>
@@ -5014,7 +5014,7 @@
 <p>See <a href="../../api/action-reference/#splitting">arguments and defaults</a> and the <a href="../../parameters/config-reference/">settings reference</a>.</p>
 <details class="note">
 <summary>Methods and equation</summary>
-<p>Potential rhythm splitting was assessed from two resolved circadian spectral components, harmonic and persistence guards, and the improvement of a two-component over a one-component cosinor fit.</p>
+<p>A split was called when one daily activity bout was seen dividing into two that settled apart, or two joining, following the bouts through 5-day windows each folded at its own period.</p>
 <p>$$
 \delta P=\frac{P^2}{T}
 $$</p>

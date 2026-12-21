@@ -5823,18 +5823,24 @@ $$</p>
 <p>$$
 \tag{15} R(t)=\left|\frac1N\sum_j e^{i\theta_j(t)}\right|,\qquad A_{ens}(t)\approx\overline{A_j(t)}R(t)
 $$</p>
-<p>Engine: <code>synchrony.py:1-745</code>. The damping decomposition follows Yoo et al. (2004).</p>
+<p>By default (<code>synchrony_rule="noise_corrected"</code>) phases come from a local cosine fit, and the effect of each component's own noise is removed. Noise power is read through the same window at 1.5 times the rhythm's frequency. The R of equation 15 is divided by the share of it that noise leaves, and noise power is subtracted from the amplitudes. <code>synchrony_rule="workbench"</code> uses equation 15 as it stands, with phases from <code>instantaneous_phase_rule</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>(15a) g[j,t] = amplitude[j,t]^2/noise_power[j] - 1; share[j,t] = SQRT(pi*g)/2*EXP(-g/2)*(I0(g/2)+I1(g/2)); R_corrected(t) = MIN(1, R(t)/MEAN(share[j,t])), empty where MEAN(share) &lt; 0.3
+</code></pre></div>
+<p>$$
+\tag{15a} g_j=\frac{A_j^2}{\sigma_j^2}-1,\quad s_j=\frac{\sqrt{\pi g_j}}{2}e^{-g_j/2}\left[I_0!\left(\tfrac{g_j}{2}\right)+I_1!\left(\tfrac{g_j}{2}\right)\right],\quad R_{corr}(t)=\min!\left(1,\frac{R(t)}{\overline{s_j(t)}}\right)
+$$</p>
+<p>Engine: <code>synchrony.py::synchrony</code> and <code>local_cosine.py</code>. The damping decomposition follows Yoo et al. (2004). The damping verdict and the noise correction have no outside reference and were tested on synthetic populations only.</p>
 <h3 id="step-16-map-space-lag-locking-and-period-dispersion">Step 16 — Map space, lag, locking, and period dispersion<a class="headerlink" href="#step-16-map-space-lag-locking-and-period-dispersion" title="Permanent link">&para;</a></h3>
 <p>Spatial phase fits the plane that maximizes residual circular concentration. Pairwise lag and phase-locking value (PLV) use circular phase difference. Period dispersion winds starting phases forward at each component's period to predict loss of coherence.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>(16) spatial_Q(b,c) = ABS(MEAN(EXP(i*(phase-b*x-c*y)))); lag = P*ARG(MEAN(EXP(i*(phase_B-phase_A))))/(2*pi); predicted_phase[i,t] = phase0[i] + 2*pi*t/tau[i]
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>(16) spatial_Q(b,c) = ABS(MEAN(EXP(i*(phase-b*x-c*y)))); lag = P*ARG(MEAN(EXP(i*(phase_B-phase_A))))/(2*pi); predicted_phase[i,t] = phase0[i] + 2*pi*t/tau[i]
 </code></pre></div>
 <p>$$
 \tag{16} Q(b,c)=\left|\frac1N\sum_j e^{i(\theta_j-bx_j-cy_j)}\right|,\quad \ell=\frac{P}{2\pi}\arg\overline{e^{i(\theta_B-\theta_A)}},\quad \theta_i^{pred}(t)=\theta_{i0}+\frac{2\pi t}{\tau_i}
 $$</p>
-<p>Engine: <code>spatial.py:1-479</code>, <code>coupling.py:118-578</code>, and <code>synchrony.py:749-1195</code>. Whole cycles or component traces, not timepoints, form the uncertainty units.</p>
+<p>Engine: <code>spatial.py:1-479</code>, <code>coupling.py:118-578</code>, and <code>synchrony.py::period_dispersion</code>. Whole cycles or component traces, not timepoints, form the uncertainty units.</p>
 <h3 id="step-17-plan-prospective-power">Step 17 — Plan prospective power<a class="headerlink" href="#step-17-plan-prospective-power" title="Permanent link">&para;</a></h3>
 <p>The simulator repeatedly generates data under the declared smallest meaningful effect and runs the real target test. The first recommended size is based on the Wilson lower confidence bound, not the noisier point estimate.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>(17) power_hat = rejections/simulations; wilson_centre = (power_hat + z^2/(2*S))/(1+z^2/S)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>(17) power_hat = rejections/simulations; wilson_centre = (power_hat + z^2/(2*S))/(1+z^2/S)
 </code></pre></div>
 <p>$$
 \tag{17} \widehat\pi=R/S,\qquad c_W=\frac{\widehat\pi+z^2/(2S)}{1+z^2/S}
@@ -5842,7 +5848,7 @@ $$</p>
 <p>Engine: <code>power.py:1-605</code>. Post-hoc observed power is refused following Hoenig and Heisey (2001).</p>
 <h3 id="step-18-predict-entrainment-re-entrainment-and-sleep-pressure">Step 18 — Predict entrainment, re-entrainment, and sleep pressure<a class="headerlink" href="#step-18-predict-entrainment-re-entrainment-and-sleep-pressure" title="Permanent link">&para;</a></h3>
 <p>Phase-response predictions iterate a once-per-cycle phase map; a fixed point is stable only when its response-curve derivative lies between -2 and 0. The two-process model evolves homeostatic pressure with separate wake and sleep time constants and a sinusoidal circadian threshold.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>(18) phase[n+1] = (phase[n] + 24*T/tau + shift(phase[n])) MOD 24; S_wake_next = 1-(1-S)*EXP(-dt/tau_rise); S_sleep_next = S*EXP(-dt/tau_fall)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>(18) phase[n+1] = (phase[n] + 24*T/tau + shift(phase[n])) MOD 24; S_wake_next = 1-(1-S)*EXP(-dt/tau_rise); S_sleep_next = S*EXP(-dt/tau_fall)
 </code></pre></div>
 <p>$$
 \tag{18} \phi_{n+1}=\left[\phi_n+\frac{24T}{\tau}+\Delta(\phi_n)\right]<em rise="rise">{24},\quad S_w(t+\Delta t)=1-[1-S(t)]e^{-\Delta t/\tau</em>
@@ -5990,10 +5996,10 @@ another implementation. See <a href="../../api/figure-options/">figure options a
 <h3 id="validation-evidence">Validation evidence<a class="headerlink" href="#validation-evidence" title="Permanent link">&para;</a></h3>
 <p>The manifest-driven runner dispatches the real registry action. Current independent hand-calculated passes cover a timestamped import, an analytic phase-response curve, and the constant-period Q10 identity. All other user-facing methods are explicitly not externally validated in the distributable evidence matrix, even when their unit and known-answer tests pass.</p>
 <h3 id="verification-commands">Verification commands<a class="headerlink" href="#verification-commands" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">run_validation</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-all</span>
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">check_docs</span><span class="p">.</span><span class="n">py</span>
-<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">tests</span><span class="p">/</span><span class="n">test_validation_cases</span><span class="p">.</span><span class="n">py</span> <span class="n">tests</span><span class="p">/</span><span class="n">test_analysis_explanation</span><span class="p">.</span><span class="n">py</span>
-<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="n">mkdocs</span> <span class="n">build</span> <span class="p">-</span><span class="n">-strict</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">run_validation</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-all</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">check_docs</span><span class="p">.</span><span class="n">py</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">tests</span><span class="p">/</span><span class="n">test_validation_cases</span><span class="p">.</span><span class="n">py</span> <span class="n">tests</span><span class="p">/</span><span class="n">test_analysis_explanation</span><span class="p">.</span><span class="n">py</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="n">mkdocs</span> <span class="n">build</span> <span class="p">-</span><span class="n">-strict</span>
 </code></pre></div>
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <ul>

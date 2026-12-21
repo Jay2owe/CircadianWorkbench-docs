@@ -5003,10 +5003,10 @@
 <h2 id="in-the-app">In the app<a class="headerlink" href="#in-the-app" title="Permanent link">&para;</a></h2>
 <p>Open the recording and select the analysis interval. Choose <strong>Workbench → Track phase and period</strong>, fill in the analysis inputs and select <strong>Run analysis</strong>.</p>
 <h2 id="what-the-analysis-does">What the analysis does<a class="headerlink" href="#what-the-analysis-does" title="Permanent link">&para;</a></h2>
-<p>A band-limited analytic signal is formed with the Hilbert transform. Its angle is unwrapped into phase, its magnitude gives analytic amplitude, and the local phase slope gives instantaneous period after unreliable filter edges are trimmed.</p>
+<p>By default a band-limited analytic signal is formed with the Hilbert transform. Its angle is unwrapped into phase, its magnitude gives analytic amplitude, and the local phase slope gives instantaneous period after unreliable filter edges are trimmed. <code>instantaneous_phase_rule="local_cosine"</code> instead fits a straight line and a cosine around every sample; <code>"pyboat"</code> reads the wavelet ridge as pyBOAT 1.1.1 does.</p>
 <h2 id="read-the-result">Read the result<a class="headerlink" href="#read-the-result" title="Permanent link">&para;</a></h2>
 <p>Time-aligned arrays contain phase, analytic amplitude, and instantaneous period; the summary reports the median period, drift slope, filter band, trimmed edge duration, and diagnostics.</p>
-<p>Phase and its derivative are unstable at low amplitude and near filter edges. The method needs a sufficiently sampled continuous trace and does not replace a global rhythmicity test.</p>
+<p>Phase and its derivative are unstable at low amplitude and near filter edges. On synthetic records with a known phase the local cosine fit was the most accurate near the ends and in noise, and the Hilbert default where the period drifts, wanders or jumps. <code>diagnostics.phase_rule</code> names the rule used. The method needs a sufficiently sampled continuous trace and does not replace a global rhythmicity test.</p>
 <p><img alt="Example output for track phase and period" src="../../gallery/plots/instantaneous-phase.svg" /></p>
 <p>This example uses simulated data.</p>
 <h2 id="in-python">In Python<a class="headerlink" href="#in-python" title="Permanent link">&para;</a></h2>
@@ -5014,7 +5014,7 @@
 <p>See <a href="../../api/action-reference/#instantaneous_phase">arguments and defaults</a> and the <a href="../../parameters/config-reference/">settings reference</a>.</p>
 <details class="note">
 <summary>Methods and equation</summary>
-<p>Instantaneous phase and amplitude were obtained from the band-limited analytic signal; phase was unwrapped, differentiated to obtain instantaneous period, and trimmed by the declared number of edge cycles.</p>
+<p>Under the default rule, instantaneous phase and amplitude were obtained from the band-limited analytic signal; phase was unwrapped, differentiated to obtain instantaneous period, and trimmed by the declared number of edge cycles.</p>
 <p>$$
 z(t)=x(t)+i\mathcal H[x(t)],\qquad P_{\mathrm{inst}}(t)=\frac{2\pi}{d\theta/dt}
 $$</p>

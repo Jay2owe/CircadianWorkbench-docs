@@ -5006,7 +5006,7 @@
 <p>Each trace contributes an initial phase and period. Phase trajectories predicted from period alone are compared with trajectories that preserve the observed starting-phase spread.</p>
 <h2 id="read-the-result">Read the result<a class="headerlink" href="#read-the-result" title="Permanent link">&para;</a></h2>
 <p>The result reports per-trace periods and phases, observed and predicted coherence, period spread, phase spread, decay summaries, cycles, uncertainty, and which source better explains dispersion.</p>
-<p>Each trace needs enough cycles for a period estimate. Period dispersion predicts passive phase spread; it is not direct evidence for or against biological coupling.</p>
+<p>Each trace needs enough cycles for a period estimate. Period dispersion predicts passive phase spread; it is not direct evidence for or against biological coupling. Its observed coherence uses <code>instantaneous_phase_rule</code> with no noise correction, so it can differ slightly from the R of population synchrony.</p>
 <p><img alt="Example output for separate phase and period dispersion" src="../../gallery/plots/period-dispersion.svg" /></p>
 <p>This example uses simulated data.</p>
 <h2 id="in-python">In Python<a class="headerlink" href="#in-python" title="Permanent link">&para;</a></h2>

@@ -3998,6 +3998,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#methods-and-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods and presets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#returns" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5050,6 +5061,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#methods-and-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods and presets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#returns" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5159,7 +5181,7 @@
 
 <p><em>What signal remains after removing noise?</em></p>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
-<p>Use this to suppress noise while retaining the underlying sampled trace. The chosen denoising method acts on valid segments and preserves missing samples.</p>
+<p>Use this to suppress noise while retaining the underlying sampled trace. Singular spectrum analysis rebuilds each uninterrupted stretch from its strongest repeating components. Missing samples stay missing and nothing is joined across a gap. By default each stretch's straight line is set aside first and put back afterwards, so its average level does not use up a component.</p>
 <p>To do this without code, see <a href="../../analyses/denoise/">Denoise a recording in the app</a>.</p>
 <h2 id="quick-example">Quick example<a class="headerlink" href="#quick-example" title="Permanent link">&para;</a></h2>
 <p>Paste this into a Python file or notebook cell. It builds its own practice data, so it runs offline.</p>
@@ -5178,7 +5200,7 @@
 </code></pre></div>
 <p>The noisy trace is reconstructed from its two leading singular-spectrum components, keeping the daily rhythm.</p>
 <h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"denoise"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ssa_window_hours</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span> <span class="n">ssa_components</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"denoise"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ssa_window_hours</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span> <span class="n">ssa_components</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ssa_baseline</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>This analysis is reached through <code>cw.call("denoise", ...)</code>.</p>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
@@ -5224,11 +5246,41 @@
 <td style="text-align: center;">no</td>
 <td><code>2</code></td>
 <td>count</td>
-<td>Leading singular components retained during diagonal reconstruction.</td>
+<td>Leading singular components retained during diagonal reconstruction. A rhythm needs two; with ssa_baseline keep, an average level away from zero takes one more.</td>
+</tr>
+<tr>
+<td><code>ssa_baseline</code></td>
+<td>string</td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>-</td>
+<td>What happens to the average level: line (subtract each uninterrupted segment's straight line first and add it back, so two components hold the rhythm) or keep (decompose the trace as it is, matching pyts and Rssa). Omit to follow the config's ssa_baseline (default line).</td>
 </tr>
 </tbody>
 </table>
-<p>Settings you do not pass keep the installed defaults. This analysis reads these settings: <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>manual_trace_channel</code>, <code>trace_settings</code>, <code>collection_edit_revision</code>, <code>period_hours</code>. Look each one up in the <a href="../../parameters/config-reference/">settings reference</a> for its default, units and allowed values.</p>
+<p>Settings you do not pass keep the installed defaults. This analysis reads these settings: <code>method_compatibility</code>, <code>method_compatibility_overrides</code>, <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>manual_trace_channel</code>, <code>trace_settings</code>, <code>collection_edit_revision</code>, <code>period_hours</code>, <code>ssa_baseline</code>. Look each one up in the <a href="../../parameters/config-reference/">settings reference</a> for its default, units and allowed values.</p>
+<h2 id="methods-and-presets">Methods and presets<a class="headerlink" href="#methods-and-presets" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Choice</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ssa_baseline</code></td>
+<td><code>line</code></td>
+<td>Remove a straight line first, then restore it (default)</td>
+</tr>
+<tr>
+<td><code>ssa_baseline</code></td>
+<td><code>keep</code></td>
+<td>Keep in the trace (matches pyts and Rssa)</td>
+</tr>
+</tbody>
+</table>
 <h2 id="returns">Returns<a class="headerlink" href="#returns" title="Permanent link">&para;</a></h2>
 <p>A <code>Result</code>. <code>result.answer</code> is a one-line summary. Named values are in <code>result.measurements</code>, tables in <code>result.tables</code> and time-aligned arrays in <code>result.series</code>; <code>result.data</code> holds the complete payload and <code>result.warnings</code> lists anything that limits the answer.</p>
 <table>
@@ -5291,8 +5343,8 @@
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"explained_fractions"</span><span class="p">][:</span><span class="mi">2</span><span class="p">])</span>
 </code></pre></div>
 <p>Output:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>11.1
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>[0.9395886414731555]
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>7.9
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>[0.7599453574563401]
 </code></pre></div>
 <h2 id="worked-examples">Worked examples<a class="headerlink" href="#worked-examples" title="Permanent link">&para;</a></h2>
 <p>Keep four components instead of two. More of the original variation is retained, so less is removed as noise.</p>
@@ -5300,7 +5352,7 @@
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">values</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">more</span><span class="o">.</span><span class="n">series</span><span class="p">[</span><span class="s2">"processed"</span><span class="p">]</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))),</span> <span class="mi">1</span><span class="p">))</span>
 </code></pre></div>
 <p>Output:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>7.6
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>7.5
 </code></pre></div>
 <p>Replace the <code>trace</code> entry with <code>{"path": "recording.csv"}</code>. The processed trace can be passed on to any period method.</p>
 <h2 id="visualisation">Visualisation<a class="headerlink" href="#visualisation" title="Permanent link">&para;</a></h2>
@@ -5338,13 +5390,13 @@
 <p><code>figure.save(...)</code> (see Visualisation) writes the SVG beneath <code>root</code> together with <code>&lt;name&gt;.figure.json</code>, <code>figure_data_&lt;name&gt;.csv</code>, <code>statistics_&lt;name&gt;.csv</code> and a <code>plot_&lt;name&gt;_svg.py</code> script that replays the analysis. Without <code>root</code>, files go to <code>.circadian-agent</code> in the working folder. Saving the same figure again is allowed; a name already used by a different figure is refused.</p>
 <h2 id="interpretation">Interpretation<a class="headerlink" href="#interpretation" title="Permanent link">&para;</a></h2>
 <p>The result contains original and processed values, method settings and segment coverage.</p>
-<p>Smoothing can remove brief biological events as well as noise; compare with the original.</p>
+<p>Smoothing can remove brief biological events as well as noise; compare with the original. For a trace already centred on zero, such as a detrended one, set <strong>Average level</strong> to <strong>Keep in the trace</strong> (<code>ssa_baseline="keep"</code>): the default was less accurate there in all 16 simulated conditions, with up to 1.56 times the error. <code>keep</code> also equals the Python package pyts and the R package Rssa to rounding.</p>
 <h2 id="related-functions">Related functions<a class="headerlink" href="#related-functions" title="Permanent link">&para;</a></h2>
 <p><a href="../detrend-python/">Remove a slow trend</a> · <a href="../normalize-python/">Scale a recording</a> · <a href="../../analyses/denoise/">Run it in the app</a> · <a href="../action-reference/#denoise">Action reference</a> · <a href="../function-index/">Function index</a></p>
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <p>Suggested methods wording:</p>
 <blockquote>
-<p>The selected denoiser was applied to valid recording segments and missing data were preserved.</p>
+<p>Each uninterrupted stretch of the recording was denoised by singular spectrum analysis: its least-squares straight line was removed, the leading components of its overlapping windows were kept and averaged back onto the recording, and the line was restored. Missing data were preserved.</p>
 </blockquote>
 
 

@@ -5003,10 +5003,10 @@
 <h2 id="in-the-app">In the app<a class="headerlink" href="#in-the-app" title="Permanent link">&para;</a></h2>
 <p>Choose <strong>Workbench → Measure a dose response</strong>, fill in the analysis inputs and select <strong>Run analysis</strong>.</p>
 <h2 id="what-the-analysis-does">What the analysis does<a class="headerlink" href="#what-the-analysis-does" title="Permanent link">&para;</a></h2>
-<p>A Hill curve is fitted to dose and shift points, while animal-level bootstrap resampling preserves the biological unit when estimating uncertainty.</p>
+<p>A Hill curve is fitted to dose and shift points, while animal-level bootstrap resampling preserves the biological unit when estimating uncertainty. Where the data fix the curve, its maximum, half-maximal dose and slope equal those of the R package drc (<code>LL.3</code>) to within 0.1%.</p>
 <h2 id="read-the-result">Read the result<a class="headerlink" href="#read-the-result" title="Permanent link">&para;</a></h2>
 <p>The result reports fitted maximum response, slope, half-maximal effective dose, confidence intervals, curve coordinates, saturation, circadian-time spread, and withholding reasons.</p>
-<p>At least four dose levels are required. The half-maximal effective dose is withheld outside the tested range, and circadian-time imbalance can confound dose with phase sensitivity.</p>
+<p>At least four dose levels are required. The half-maximal effective dose is withheld outside the tested range, and circadian-time imbalance can confound dose with phase sensitivity. Intervals are widened for the number of animals (<code>dose_interval_rule="expanded"</code>). In simulations a 95% interval then contained the true half-maximal dose 95% of the time with 6 to 12 animals given every dose, 97% with 18 animals given one dose each (slightly too cautious), and only 89% with 4 animals. <code>dose_interval_rule="percentile"</code> gives the limits of version 0.22.0 and earlier: the estimates are the same, but the intervals are 1.1 to 2 times narrower and held the true dose 88% of the time with 6 animals given every dose. If the whole response falls between two neighbouring doses, the slope is not measured: read it as "steep".</p>
 <p><img alt="Example output for measure a dose response" src="../../gallery/plots/dose-response.svg" /></p>
 <p>This example uses simulated data.</p>
 <h2 id="in-python">In Python<a class="headerlink" href="#in-python" title="Permanent link">&para;</a></h2>
@@ -5014,7 +5014,7 @@
 <p>See <a href="../../api/action-reference/#dose_response">arguments and defaults</a> and the <a href="../../parameters/config-reference/">settings reference</a>.</p>
 <details class="note">
 <summary>Methods and equation</summary>
-<p>Dose-dependent phase shifts were fitted with a Hill curve, with uncertainty estimated by resampling independent animals and the half-maximal effective dose withheld when it lay outside the tested range.</p>
+<p>Dose-dependent phase shifts were fitted with a Hill curve, with uncertainty estimated by resampling independent animals (expanded percentile intervals, widened by a Student t factor for the number of animals) and the half-maximal effective dose withheld when it lay outside the tested range.</p>
 <p>$$
 \Delta(d)=M\frac{d^n}{ED_{50}^{\,n}+d^n}
 $$</p>

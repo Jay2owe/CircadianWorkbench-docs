@@ -5159,7 +5159,7 @@
 
 <p><em>How much stimulus does it take to move the clock?</em></p>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
-<p>Use this when phase shifts were measured at several doses delivered at comparable circadian times. A Hill curve is fitted to dose and shift points, while animal-level bootstrap resampling preserves the biological unit when estimating uncertainty.</p>
+<p>Use this when phase shifts were measured at several doses delivered at comparable circadian times. A Hill curve is fitted to dose and shift points, while animal-level bootstrap resampling preserves the biological unit when estimating uncertainty. Where the data fix the curve, its maximum, half-maximal dose and slope equal those of the R package drc (<code>LL.3</code>) to within 0.1%.</p>
 <p>To do this without code, see <a href="../../analyses/dose-response/">Measure a dose response in the app</a>.</p>
 <h2 id="quick-example">Quick example<a class="headerlink" href="#quick-example" title="Permanent link">&para;</a></h2>
 <p>Paste this into a Python file or notebook cell. It builds its own practice data, so it runs offline.</p>
@@ -5217,7 +5217,7 @@
 </tr>
 </tbody>
 </table>
-<p>Settings you do not pass keep the installed defaults. This analysis reads these settings: <code>dose_min_levels</code>, <code>dose_alpha</code>, <code>dose_ct_tolerance_hours</code>, <code>dose_bootstrap</code>. Look each one up in the <a href="../../parameters/config-reference/">settings reference</a> for its default, units and allowed values.</p>
+<p>Settings you do not pass keep the installed defaults. This analysis reads these settings: <code>dose_min_levels</code>, <code>dose_alpha</code>, <code>dose_ct_tolerance_hours</code>, <code>dose_bootstrap</code>, <code>dose_interval_rule</code>. Look each one up in the <a href="../../parameters/config-reference/">settings reference</a> for its default, units and allowed values.</p>
 <h2 id="returns">Returns<a class="headerlink" href="#returns" title="Permanent link">&para;</a></h2>
 <p>A <code>Result</code>. <code>result.answer</code> is a one-line summary. Named values are in <code>result.measurements</code>, tables in <code>result.tables</code> and time-aligned arrays in <code>result.series</code>; <code>result.data</code> holds the complete payload and <code>result.warnings</code> lists anything that limits the answer.</p>
 <table>
@@ -5333,13 +5333,13 @@
 <p><code>figure.save(...)</code> (see Visualisation) writes the SVG beneath <code>root</code> together with <code>&lt;name&gt;.figure.json</code>, <code>figure_data_&lt;name&gt;.csv</code>, <code>statistics_&lt;name&gt;.csv</code> and a <code>plot_&lt;name&gt;_svg.py</code> script that replays the analysis. Without <code>root</code>, files go to <code>.circadian-agent</code> in the working folder. Saving the same figure again is allowed; a name already used by a different figure is refused.</p>
 <h2 id="interpretation">Interpretation<a class="headerlink" href="#interpretation" title="Permanent link">&para;</a></h2>
 <p>The result reports fitted maximum response, slope, half-maximal effective dose, confidence intervals, curve coordinates, saturation, circadian-time spread, and withholding reasons.</p>
-<p>At least four dose levels are required. The half-maximal effective dose is withheld outside the tested range, and circadian-time imbalance can confound dose with phase sensitivity.</p>
+<p>At least four dose levels are required. The half-maximal effective dose is withheld outside the tested range, and circadian-time imbalance can confound dose with phase sensitivity. Intervals are widened for the number of animals (<code>dose_interval_rule="expanded"</code>). In simulations a 95% interval then contained the true half-maximal dose 95% of the time with 6 to 12 animals given every dose, 97% with 18 animals given one dose each (slightly too cautious), and only 89% with 4 animals. <code>dose_interval_rule="percentile"</code> gives the limits of version 0.22.0 and earlier: the estimates are the same, but the intervals are 1.1 to 2 times narrower and held the true dose 88% of the time with 6 animals given every dose. If the whole response falls between two neighbouring doses, the slope is not measured: read it as "steep".</p>
 <h2 id="related-functions">Related functions<a class="headerlink" href="#related-functions" title="Permanent link">&para;</a></h2>
 <p><a href="../phase-response-curve-python/">Fit a phase response curve</a> · <a href="../compare-phase-response-curves-python/">Compare phase response curves</a> · <a href="../phase-angle-python/">Measure phase angle</a> · <a href="../reentrainment-python/">Measure re-entrainment</a> · <a href="../masking-python/">Measure acute masking</a> · <a href="../../analyses/dose-response/">Run it in the app</a> · <a href="../action-reference/#dose_response">Action reference</a> · <a href="../function-index/">Function index</a></p>
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <p>Suggested methods wording:</p>
 <blockquote>
-<p>Dose-dependent phase shifts were fitted with a Hill curve, with uncertainty estimated by resampling independent animals and the half-maximal effective dose withheld when it lay outside the tested range.</p>
+<p>Dose-dependent phase shifts were fitted with a Hill curve, with uncertainty estimated by resampling independent animals (expanded percentile intervals, widened by a Student t factor for the number of animals) and the half-maximal effective dose withheld when it lay outside the tested range.</p>
 </blockquote>
 
 

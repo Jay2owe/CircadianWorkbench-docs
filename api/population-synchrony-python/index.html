@@ -5159,7 +5159,7 @@
 
 <p><em>Did the population damp because cells desynchronised?</em></p>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
-<p>Use this for aligned single-cell or region traces when loss of ensemble amplitude may reflect either cellular damping or desynchronisation. A band-limited Hilbert phase is calculated per trace and combined into the population order parameter. Cell amplitude, ensemble amplitude, and coherence trajectories are compared over time.</p>
+<p>Use this for aligned single-cell or region traces when loss of ensemble amplitude may reflect either cellular damping or desynchronisation. A phase is read for each trace by a local cosine fit and combined into the population order parameter R. Each cell's own noise is measured, and its effect is removed from R and from the amplitudes. Cell amplitude, ensemble amplitude, and coherence trajectories are compared over time. <code>synchrony_rule="workbench"</code> gives the rule used up to 0.22.0: phases from <code>instantaneous_phase_rule</code> and no noise correction.</p>
 <p>To do this without code, see <a href="../../analyses/population-synchrony/">Measure population synchrony in the app</a>.</p>
 <h2 id="quick-example">Quick example<a class="headerlink" href="#quick-example" title="Permanent link">&para;</a></h2>
 <p>Paste this into a Python file or notebook cell. It builds its own practice data, so it runs offline.</p>
@@ -5224,7 +5224,7 @@
 </tr>
 </tbody>
 </table>
-<p>Settings you do not pass keep the installed defaults. This analysis reads these settings: <code>period_min_hours</code>, <code>period_max_hours</code>, <code>instantaneous_band_min_hours</code>, <code>instantaneous_band_max_hours</code>, <code>instantaneous_edge_trim_cycles</code>, <code>period_hours</code>, <code>period_method</code>, <code>period_methods</code>, <code>phase_reference</code>, <code>phase_units</code>, <code>period_detrend</code>, <code>period_detrend_window_hours</code>, <code>period_detrend_polynomial_degree</code>, <code>period_detrend_min_valid_fraction</code>, <code>period_detrend_bandwidth_hours</code>, <code>period_detrend_low_cut_hours</code>, <code>period_detrend_high_cut_hours</code>, <code>period_detrend_filter_order</code>, <code>period_detrend_lowess_fraction</code>, <code>period_detrend_lowess_iterations</code>, <code>period_detrend_asls_smoothness</code>, <code>period_detrend_asls_asymmetry</code>, <code>period_detrend_asls_iterations</code>, <code>period_detrend_end_points</code>, <code>nlls_biodare_components</code>, <code>nlls_biodare_detrend</code>, <code>nlls_biodare_max_components</code>, <code>nlls_biodare_count_threshold</code>, <code>nlls_biodare_count_rule</code>, <code>nlls_biodare_solver</code>, <code>nlls_biodare_halving</code>, <code>nlls_biodare_extra_steps</code>, <code>nlls_biodare_max_halvings</code>, <code>nlls_biodare_cost_tolerance</code>, <code>nlls_biodare_change_threshold</code>, <code>nlls_biodare_stop_run</code>, <code>nlls_biodare_step_cap</code>, <code>nlls_biodare_held_step_cap</code>, <code>nlls_biodare_window_rule</code>, <code>nlls_biodare_held_parameters</code>, <code>nlls_biodare_fft_length</code>, <code>nlls_biodare_time_origin</code>, <code>nlls_biodare_long_components</code>, <code>nlls_biodare_drift_rule</code>, <code>nlls_biodare_full_precision</code>, <code>nlls_biodare_phase_columns</code>, <code>nlls_biodare_gof</code>, <code>nlls_biodare_goodness_of_fit</code>, <code>mesa_model_length</code>, <code>mesa_order_rule</code>, <code>mfourfit_harmonics</code>, <code>mfourfit_step_hours</code>, <code>mfourfit_period_rule</code>, <code>sr_iterations</code>, <code>sr_bandwidth</code>, <code>sr_trim_high_frequency</code>, <code>sr_grid_points</code>, <code>sr_seed</code>, <code>synchrony_min_cells</code>, <code>synchrony_min_contributing</code>, <code>synchrony_alpha</code>. Look each one up in the <a href="../../parameters/config-reference/">settings reference</a> for its default, units and allowed values.</p>
+<p>Settings you do not pass keep the installed defaults. This analysis reads these settings: <code>period_min_hours</code>, <code>period_max_hours</code>, <code>instantaneous_phase_rule</code>, <code>instantaneous_band_min_hours</code>, <code>instantaneous_band_max_hours</code>, <code>instantaneous_edge_trim_cycles</code>, <code>period_hours</code>, <code>period_method</code>, <code>period_methods</code>, <code>phase_reference</code>, <code>phase_units</code>, <code>period_detrend</code>, <code>period_detrend_window_hours</code>, <code>period_detrend_polynomial_degree</code>, <code>period_detrend_min_valid_fraction</code>, <code>period_detrend_bandwidth_hours</code>, <code>period_detrend_low_cut_hours</code>, <code>period_detrend_high_cut_hours</code>, <code>period_detrend_filter_order</code>, <code>period_detrend_lowess_fraction</code>, <code>period_detrend_lowess_iterations</code>, <code>period_detrend_asls_smoothness</code>, <code>period_detrend_asls_asymmetry</code>, <code>period_detrend_asls_iterations</code>, <code>period_detrend_end_points</code>, <code>nlls_biodare_components</code>, <code>nlls_biodare_detrend</code>, <code>nlls_biodare_max_components</code>, <code>nlls_biodare_count_threshold</code>, <code>nlls_biodare_count_rule</code>, <code>nlls_biodare_solver</code>, <code>nlls_biodare_halving</code>, <code>nlls_biodare_extra_steps</code>, <code>nlls_biodare_max_halvings</code>, <code>nlls_biodare_cost_tolerance</code>, <code>nlls_biodare_change_threshold</code>, <code>nlls_biodare_stop_run</code>, <code>nlls_biodare_step_cap</code>, <code>nlls_biodare_held_step_cap</code>, <code>nlls_biodare_window_rule</code>, <code>nlls_biodare_held_parameters</code>, <code>nlls_biodare_fft_length</code>, <code>nlls_biodare_time_origin</code>, <code>nlls_biodare_long_components</code>, <code>nlls_biodare_drift_rule</code>, <code>nlls_biodare_full_precision</code>, <code>nlls_biodare_phase_columns</code>, <code>nlls_biodare_gof</code>, <code>nlls_biodare_goodness_of_fit</code>, <code>mesa_model_length</code>, <code>mesa_order_rule</code>, <code>mfourfit_harmonics</code>, <code>mfourfit_step_hours</code>, <code>mfourfit_period_rule</code>, <code>sr_iterations</code>, <code>sr_bandwidth</code>, <code>sr_trim_high_frequency</code>, <code>sr_grid_points</code>, <code>sr_seed</code>, <code>synchrony_rule</code>, <code>synchrony_min_fall</code>, <code>synchrony_min_cells</code>, <code>synchrony_min_contributing</code>, <code>synchrony_alpha</code>. Look each one up in the <a href="../../parameters/config-reference/">settings reference</a> for its default, units and allowed values.</p>
 <h2 id="returns">Returns<a class="headerlink" href="#returns" title="Permanent link">&para;</a></h2>
 <p>A <code>Result</code>. <code>result.answer</code> is a one-line summary. Named values are in <code>result.measurements</code>, tables in <code>result.tables</code> and time-aligned arrays in <code>result.series</code>; <code>result.data</code> holds the complete payload and <code>result.warnings</code> lists anything that limits the answer.</p>
 <table>
@@ -5244,22 +5244,22 @@
 <tr>
 <td><code>result.measurements["summary.order_parameter_end"].value</code></td>
 <td>dimensionless</td>
-<td><code>0.979</code></td>
+<td><code>0.9791</code></td>
 </tr>
 <tr>
 <td><code>result.measurements["summary.order_parameter_mean"].value</code></td>
 <td>dimensionless</td>
-<td><code>0.979</code></td>
+<td><code>0.9791</code></td>
 </tr>
 <tr>
 <td><code>result.measurements["summary.dispersion_start_hours"].value</code></td>
 <td>hours</td>
-<td><code>0.7829</code></td>
+<td><code>0.7831</code></td>
 </tr>
 <tr>
 <td><code>result.measurements["summary.dispersion_end_hours"].value</code></td>
 <td>hours</td>
-<td><code>0.7871</code></td>
+<td><code>0.7842</code></td>
 </tr>
 <tr>
 <td><code>result.measurements["cell_count"].value</code></td>
@@ -5280,7 +5280,7 @@
 <tr>
 <td><code>result.tables["cells"]</code></td>
 <td>12</td>
-<td><code>label</code>, <code>contributed</code>, <code>status</code>, <code>reason</code>, <code>median_period_hours</code>, <code>period_sd_hours</code>, <code>period_drift_hours_per_day</code>, <code>period_drift_p_value</code></td>
+<td><code>label</code>, <code>contributed</code>, <code>status</code>, <code>reason</code>, <code>median_period_hours</code>, <code>period_sd_hours</code>, <code>period_drift_hours_per_day</code>, <code>period_drift_p_value</code>, <code>noise_power</code></td>
 </tr>
 <tr>
 <td><code>result.tables["summary"]</code></td>
@@ -5356,9 +5356,9 @@
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>  verdict                                          criterion
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>0    None  neither limb decayed by more than the scatter ...
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    label  contributed  median_period_hours
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>0  cell 1         True            23.495556
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>1  cell 2         True            23.496120
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>2  cell 3         True            23.488000
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>0  cell 1         True            23.505497
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>1  cell 2         True            23.494801
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>2  cell 3         True            23.495805
 </code></pre></div>
 <h2 id="worked-examples">Worked examples<a class="headerlink" href="#worked-examples" title="Permanent link">&para;</a></h2>
 <p>Spread the cell phases by about 5 hours instead of 1. The order parameter falls.</p>
@@ -5404,7 +5404,7 @@
 <p><code>figure.save(...)</code> (see Visualisation) writes the SVG beneath <code>root</code> together with <code>&lt;name&gt;.figure.json</code>, <code>figure_data_&lt;name&gt;.csv</code>, <code>statistics_&lt;name&gt;.csv</code> and a <code>plot_&lt;name&gt;_svg.py</code> script that replays the analysis. Without <code>root</code>, files go to <code>.circadian-agent</code> in the working folder. Saving the same figure again is allowed; a name already used by a different figure is refused.</p>
 <h2 id="interpretation">Interpretation<a class="headerlink" href="#interpretation" title="Permanent link">&para;</a></h2>
 <p>The result contains coherence through time, contributing-cell count, cell and ensemble amplitudes, damping rates, decomposition, significance, diagnostics, and a biological interpretation.</p>
-<p>At least the configured number of cells and contributors per timepoint are required. Low-amplitude Hilbert phase and shared technical artifacts can distort apparent synchrony.</p>
+<p>At least the configured number of cells and contributors per timepoint are required. Shared technical artifacts can distort apparent synchrony. The noise correction is less accurate than the older rule for cells fading in slowly varying (red) noise, and slightly less accurate for R when cells drift apart and fade together in noisy traces. The damping verdict and the noise correction were tested on synthetic populations only: no outside package checks them. The verdict names a fall only if it is at least 5% (<code>synchrony_min_fall</code>); no synthetic population had a planted fall between about 1% and 19%, so its behaviour near that cut-off is untested. Phases here can differ slightly from <code>instantaneous_phase</code>, which uses the Hilbert transform by default; <code>method_note</code> says which were used. R is taken over the cells present at each time, whereas pyBOAT divides by every cell, so a cell whose record has ended lowers pyBOAT's R.</p>
 <h2 id="related-functions">Related functions<a class="headerlink" href="#related-functions" title="Permanent link">&para;</a></h2>
 <p><a href="../channel-comparison-python/">Compare measurement channels</a> · <a href="../peak-aligned-profile-python/">Align a signal to its peak</a> · <a href="../phase-map-python/">Map phase across space</a> · <a href="../coupling-python/">Measure pairwise coupling</a> · <a href="../period-dispersion-python/">Separate phase and period dispersion</a> · <a href="../../analyses/population-synchrony/">Run it in the app</a> · <a href="../action-reference/#synchrony">Action reference</a> · <a href="../function-index/">Function index</a></p>
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
