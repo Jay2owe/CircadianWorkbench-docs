@@ -5258,12 +5258,12 @@
 <tr>
 <td><code>result.tables["measures"]</code></td>
 <td>1</td>
-<td><code>measure</code>, <code>circular</code>, <code>n_pairs</code>, <code>mean_before</code>, <code>mean_after</code>, <code>difference</code>, <code>ci_low</code>, <code>ci_high</code>, <code>test</code>, <code>statistic</code>, <code>df</code>, <code>p_raw</code>, <code>p_adjusted</code>, <code>effect_size</code>, <code>effect_size_name</code>, <code>unpaired_ci_low</code>, <code>unpaired_ci_high</code>, <code>pairing_narrowed</code>, <code>resultant_length</code>, <code>note</code></td>
+<td><code>measure</code>, <code>circular</code>, <code>n_pairs</code>, <code>mean_before</code>, <code>mean_after</code>, <code>difference</code>, <code>ci_low</code>, <code>ci_high</code>, <code>test</code>, <code>statistic</code>, <code>df</code>, <code>p_raw</code>, <code>p_adjusted</code>, <code>effect_size</code>, <code>effect_size_name</code>, <code>unpaired_ci_low</code>, <code>unpaired_ci_high</code>, <code>pairing_narrowed</code>, <code>resultant_length</code>, <code>note</code>, <code>drift_removal</code></td>
 </tr>
 <tr>
 <td><code>result.tables["subjects"]</code></td>
 <td>1</td>
-<td><code>period_hours</code></td>
+<td><code>period_hours</code>, <code>drift_removal</code></td>
 </tr>
 </tbody>
 </table>
@@ -5276,7 +5276,7 @@
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">measurements</span><span class="p">[</span><span class="s2">"n_subjects"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
 </code></pre></div>
 <p>Output:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>['measure', 'circular', 'n_pairs', 'mean_before', 'mean_after', 'difference', 'ci_low', 'ci_high', 'test', 'statistic', 'df', 'p_raw', 'p_adjusted', 'effect_size', 'effect_size_name', 'unpaired_ci_low', 'unpaired_ci_high', 'pairing_narrowed', 'resultant_length', 'note']
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>['measure', 'circular', 'n_pairs', 'mean_before', 'mean_after', 'difference', 'ci_low', 'ci_high', 'test', 'statistic', 'df', 'p_raw', 'p_adjusted', 'effect_size', 'effect_size_name', 'unpaired_ci_low', 'unpaired_ci_high', 'pairing_narrowed', 'resultant_length', 'note', 'drift_removal']
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>6
 </code></pre></div>
 <h2 id="worked-examples">Worked examples<a class="headerlink" href="#worked-examples" title="Permanent link">&para;</a></h2>

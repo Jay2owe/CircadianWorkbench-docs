@@ -5270,7 +5270,7 @@
 <tr>
 <td><code>result.tables["fit"]</code></td>
 <td>1</td>
-<td><code>mesor</code>, <code>amplitude</code>, <code>acrophase_hours</code>, <code>r_squared</code>, <code>f_statistic</code>, <code>p_value</code></td>
+<td><code>mesor</code>, <code>amplitude</code>, <code>acrophase_hours</code>, <code>r_squared</code>, <code>f_statistic</code>, <code>p_value</code>, <code>drift_removal</code></td>
 </tr>
 </tbody>
 </table>
@@ -5288,8 +5288,10 @@
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>acrophase_hours 5.949
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>r_squared 0.885
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>p_value 0.0
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    mesor  amplitude  acrophase_hours  r_squared  f_statistic  p_value
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>0  49.989     12.327            5.949      0.885      635.751      0.0
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    mesor  amplitude  acrophase_hours  ...  f_statistic  p_value  drift_removal
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>0  49.989     12.327            5.949  ...      635.751      0.0           none
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>[1 rows x 7 columns]
 </code></pre></div>
 <h2 id="worked-examples">Worked examples<a class="headerlink" href="#worked-examples" title="Permanent link">&para;</a></h2>
 <p>The cosinor fits a fixed period. Fitting 23.5 h to a 24 h rhythm lowers r²; choose the period from a period estimate or the light cycle, not by trying values.</p>

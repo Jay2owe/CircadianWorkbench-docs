@@ -7967,7 +7967,7 @@
 <td style="text-align: center;">no</td>
 <td><code>null</code></td>
 <td>-</td>
-<td>Cycle settings: period_h (default config.period_hours), time_origin_h, min_r2, whole_trace_periods (records of channel, region and period_h), window_region, cut_windows, min_samples, min_amplitude, phase_wrap_tolerance_h, min_cycles, minimum_fit_points, alpha and window_options (onset and cutting settings).</td>
+<td>Cycle settings: period_h (default config.period_hours), time_origin_h, min_r2 (default config.cycle_fit_min_r2), fit_rule (default config.cycle_fit_rule), fit_alpha (default config.cycle_fit_alpha; when that is null, alpha), phase_clock (default config.cycle_phase_clock), ct_zero_hours, zt_period_hours and zt_zero_hours (default the config's), whole_trace_periods (records of channel, region and period_h; in circadian time each trace's CT period), window_region, cut_windows, min_samples, min_amplitude, phase_wrap_tolerance_h, min_cycles, minimum_fit_points, alpha (this analysis's significance level, default 0.05: damping intervals and, unless fit_alpha is set, the per-cycle F-test) and window_options (onset and cutting settings).</td>
 </tr>
 </tbody>
 </table>
@@ -9528,7 +9528,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="detrend"><code>detrend</code><a class="headerlink" href="#detrend" title="Permanent link">&para;</a></h2>
 <p>Baseline subtract, smooth, optionally exclude transients, and fit damping.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"detrend"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">detrend_method</span><span class="o">=</span><span class="s1">'running_mean'</span><span class="p">,</span> <span class="n">end_points</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">window_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">polynomial_degree</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">min_valid_fraction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bandwidth_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">low_cut_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">high_cut_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">filter_order</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lowess_fraction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lowess_iterations</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">asls_smoothness</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">asls_asymmetry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">asls_iterations</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">detrend_edge</span><span class="o">=</span><span class="s1">'truncate'</span><span class="p">,</span> <span class="n">detrend_output</span><span class="o">=</span><span class="s1">'difference'</span><span class="p">,</span> <span class="n">smooth_window_hours</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">exclude_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"detrend"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">detrend_method</span><span class="o">=</span><span class="s1">'running_mean'</span><span class="p">,</span> <span class="n">end_points</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">window_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">polynomial_degree</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">min_valid_fraction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bandwidth_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">low_cut_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">high_cut_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">filter_order</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lowess_fraction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lowess_iterations</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">asls_smoothness</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">asls_asymmetry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">asls_iterations</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">detrend_edge</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">detrend_output</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">smooth_window_hours</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">exclude_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9674,17 +9674,17 @@
 <td><code>detrend_edge</code></td>
 <td>string</td>
 <td style="text-align: center;">no</td>
-<td><code>"truncate"</code></td>
-<td>-</td>
-<td>What window methods give the first and last half-window: truncate (left empty) or fill (running mean and moving median repeat the end samples beyond the record; kernel and amp_baseline average only the samples inside it).</td>
+<td><code>null</code></td>
+<td>named choice or label</td>
+<td>What window methods give the first and last half-window: truncate (left empty) or fill (running mean and moving median repeat the end samples beyond the record; kernel and amp_baseline average only the samples inside it). Omit to follow config.period_detrend_edge.</td>
 </tr>
 <tr>
 <td><code>detrend_output</code></td>
 <td>string</td>
 <td style="text-align: center;">no</td>
-<td><code>"difference"</code></td>
-<td>-</td>
-<td>difference (detrended signal in the trace's units) or relative_to_mean (divided by the mean of the trace's finite raw samples, a dF/F; a trace whose mean is not above zero returns NaN).</td>
+<td><code>null</code></td>
+<td>named choice or label</td>
+<td>difference (detrended signal in the trace's units) or relative_to_mean (divided by the mean of the trace's finite raw samples, a dF/F; a trace whose mean is not above zero returns NaN). Omit to follow config.period_detrend_output.</td>
 </tr>
 <tr>
 <td><code>smooth_window_hours</code></td>

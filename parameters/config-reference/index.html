@@ -5239,7 +5239,7 @@
 
 
 <h1 id="complete-configuration-reference">Complete configuration reference<a class="headerlink" href="#complete-configuration-reference" title="Permanent link">&para;</a></h1>
-<p>All 261 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
+<p>All 273 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
 <p>A partial <code>config</code> or <code>settings</code> object may contain only the keys you change. Configurable registered actions store the complete resolved settings in <code>provenance.effective_config</code>, alongside the changed-settings summary; actions without configuration use <code>None</code>. Explicit action arguments and ordered preprocessing remain distinct from that settings mapping. Defaults come from the installed package, never saved run history. See <a href="../">settings precedence and compatibility loading</a>.</p>
 <h2 id="recording-and-trace-corrections">Recording and trace corrections<a class="headerlink" href="#recording-and-trace-corrections" title="Permanent link">&para;</a></h2>
 <table>
@@ -5730,10 +5730,10 @@
 <td><code>period_detrend</code></td>
 <td>str</td>
 <td><code>"none"</code></td>
-<td><code>amp_baseline</code>, <code>asymmetric_least_squares</code>, <code>biodare_amp_baseline</code>, <code>biodare_baseline</code>, <code>first_difference</code>, <code>frequency</code>, <code>hodrick_prescott</code>, <code>kernel</code>, <code>linear</code>, <code>lowess</code>, <code>moving_median</code>, <code>none</code>, <code>polynomial</code>, <code>robust_linear</code>, <code>running_mean</code>, <code>savitzky_golay</code>; aliases: <code>robust</code> → <code>robust_linear</code>, <code>huber</code> → <code>robust_linear</code>, <code>first-difference</code> → <code>first_difference</code>, <code>difference</code> → <code>first_difference</code>, <code>diff</code> → <code>first_difference</code>, <code>cubic</code> → <code>polynomial</code>, <code>bicubic</code> → <code>polynomial</code>, <code>poly3</code> → <code>polynomial</code>, <code>poly6</code> → <code>polynomial</code>, <code>degree6</code> → <code>polynomial</code>, <code>baseline</code> → <code>biodare_baseline</code>, <code>moving_average</code> → <code>running_mean</code>, <code>running_median</code> → <code>moving_median</code>, <code>median</code> → <code>moving_median</code>, <code>loess</code> → <code>lowess</code>, <code>savitzky-golay</code> → <code>savitzky_golay</code>, <code>savgol</code> → <code>savitzky_golay</code>, <code>amp&amp;baseline</code> → <code>biodare_amp_baseline</code>, <code>biodare-baseline</code> → <code>biodare_baseline</code>, <code>biodare_amp&amp;baseline</code> → <code>biodare_amp_baseline</code>, <code>biodare-amp&amp;baseline</code> → <code>biodare_amp_baseline</code>, <code>asymmetric-least-squares</code> → <code>asymmetric_least_squares</code>, <code>asls</code> → <code>asymmetric_least_squares</code>, <code>als</code> → <code>asymmetric_least_squares</code>, <code>hp</code> → <code>hodrick_prescott</code></td>
+<td><code>none</code>, <code>running_mean</code>, <code>linear</code>, <code>moving_median</code>, <code>robust_linear</code>, <code>polynomial</code>, <code>lowess</code>, <code>kernel</code>, <code>savitzky_golay</code>, <code>hodrick_prescott</code>, <code>frequency</code>, <code>asymmetric_least_squares</code>, <code>amp_baseline</code>, <code>biodare_baseline</code>, <code>biodare_amp_baseline</code>, <code>first_difference</code>; aliases: <code>robust</code> → <code>robust_linear</code>, <code>huber</code> → <code>robust_linear</code>, <code>first-difference</code> → <code>first_difference</code>, <code>difference</code> → <code>first_difference</code>, <code>diff</code> → <code>first_difference</code>, <code>cubic</code> → <code>polynomial</code>, <code>bicubic</code> → <code>polynomial</code>, <code>poly3</code> → <code>polynomial</code>, <code>poly6</code> → <code>polynomial</code>, <code>degree6</code> → <code>polynomial</code>, <code>baseline</code> → <code>biodare_baseline</code>, <code>moving_average</code> → <code>running_mean</code>, <code>running_median</code> → <code>moving_median</code>, <code>median</code> → <code>moving_median</code>, <code>loess</code> → <code>lowess</code>, <code>savitzky-golay</code> → <code>savitzky_golay</code>, <code>savgol</code> → <code>savitzky_golay</code>, <code>amp&amp;baseline</code> → <code>biodare_amp_baseline</code>, <code>biodare-baseline</code> → <code>biodare_baseline</code>, <code>biodare_amp&amp;baseline</code> → <code>biodare_amp_baseline</code>, <code>biodare-amp&amp;baseline</code> → <code>biodare_amp_baseline</code>, <code>asymmetric-least-squares</code> → <code>asymmetric_least_squares</code>, <code>asls</code> → <code>asymmetric_least_squares</code>, <code>als</code> → <code>asymmetric_least_squares</code>, <code>hp</code> → <code>hodrick_prescott</code></td>
 <td>named choice or label</td>
 <td></td>
-<td>Baseline-removal method applied before extended period estimation.</td>
+<td>Drift (baseline) removal applied before period estimation only: none (default) leaves the recorded values as they are; running_mean with a 24 h window is the most common choice in bioluminescence and imaging papers; linear is BioDare2's default. The actogram, profile and dashboard periodograms always use the recorded values.</td>
 </tr>
 <tr>
 <td><code>period_detrend_window_hours</code></td>
@@ -5851,6 +5851,42 @@
 <td>named choice or label</td>
 <td></td>
 <td>End points added before BioDare-style local-fit detrending: forecast (checked 30-hour forecast with fallbacks, default) or biodare (unchecked forward-only 12-hour forecast, closest to BioDare2).</td>
+</tr>
+<tr>
+<td><code>period_detrend_edge</code></td>
+<td>str</td>
+<td><code>"truncate"</code></td>
+<td><code>truncate</code>, <code>fill</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>What window detrending gives the first and last half-window: truncate (left empty, default) or fill (running mean and moving median repeat the end samples beyond the record; kernel and amp_baseline average only the samples inside the window).</td>
+</tr>
+<tr>
+<td><code>period_detrend_output</code></td>
+<td>str</td>
+<td><code>"difference"</code></td>
+<td><code>difference</code>, <code>relative_to_mean</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Units of the detrended trace: difference (the trace's own, default) or relative_to_mean (divided by the mean of the trace's finite raw samples, a dF/F; a trace whose mean is not above zero becomes missing).</td>
+</tr>
+<tr>
+<td><code>detrend_scope</code></td>
+<td>str</td>
+<td><code>"period_estimation"</code></td>
+<td><code>period_estimation</code>, <code>all_rhythm_outputs</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Which results the drift removal (period_detrend) reaches: period_estimation (default) applies it before period estimation only; all_rhythm_outputs also applies the same detrend, once, to the main view's Lomb-Scargle, chi-square and F periodograms, FFT, autocorrelation, wavelet and cosinor. The actogram, activity profile, onsets, bouts and nonparametric measures always use the recorded values.</td>
+</tr>
+<tr>
+<td><code>batch_period_defaults</code></td>
+<td>str</td>
+<td><code>"workbench"</code></td>
+<td><code>workbench</code>, <code>workbench_0_25</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Band and bin batch period analysis uses when none is given: workbench (the config's period band and the traces' frame interval, default) or workbench_0_25 (the 16-32 h band and 30-minute bin of Workbench 0.25.0 and earlier).</td>
 </tr>
 <tr>
 <td><code>nlls_biodare_components</code></td>
@@ -6227,6 +6263,15 @@
 <td>named choice or label</td>
 <td></td>
 <td>Time zero of the fit; file uses an elapsed-hour file's own time column (BioDare's axis) or midnight of the first day for dated recordings; the fit depends on it.</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_gap_rule</code></td>
+<td>str</td>
+<td><code>"preset"</code></td>
+<td><code>preset</code>, <code>zero_fill</code>, <code>interpolate</code>, <code>biodare</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>How FFT-NLLS finds its starting periods when the recording pauses (a step over 1.5x the usual step): preset (default) is zero_fill, or biodare when nlls_biodare_long_components is biodare; zero_fill transforms the samples at their true times; interpolate fills the pause with straight lines; biodare spreads the samples evenly over the span, as BioDare2 does. Evenly spaced recordings are fitted the same under every rule.</td>
 </tr>
 </tbody>
 </table>
@@ -7584,6 +7629,69 @@
 <td>named choice or label</td>
 <td></td>
 <td>When channel comparison calls two channels' periods the same: drift (default; the lag between them does not drift, by the same slope test that decides locked) or resolution (closer than one Fourier spacing P^2/T, the rule through 0.23.0, which lets periods differ by up to that spacing and the lag slide by most of a cycle).</td>
+</tr>
+<tr>
+<td><code>cycle_fit_min_r2</code></td>
+<td>float</td>
+<td><code>0.1</code></td>
+<td>—</td>
+<td>fraction of variance</td>
+<td>≥ 0; ≤ 1</td>
+<td>Cycle windows, cycle_fit_rule min_r2: the R-squared a cycle's own cosinor fit needs before its peak is reported (status fit); below it the cycle is a weak fit and its peak is withheld. 0.1 is the default carried over from Auto-Organotypic.</td>
+</tr>
+<tr>
+<td><code>cycle_fit_rule</code></td>
+<td>str</td>
+<td><code>"f_test"</code></td>
+<td><code>min_r2</code>, <code>f_test</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Cycle windows: how a cycle's own cosinor fit is believed before its peak is reported. f_test (default): the cosinor's zero-amplitude F-test on that cycle's samples, p below cycle_fit_alpha; unlike a fixed R-squared it asks for less of the variance when a cycle holds more samples, so its false-accept rate on noise stays at about alpha at any sampling rate. min_r2 (the rule through 0.26.0): R-squared at least cycle_fit_min_r2. Both read the cycle's samples as given, not the smoothed trace the cycles are cut from. Every row reports r_squared and p_value either way.</td>
+</tr>
+<tr>
+<td><code>cycle_fit_alpha</code></td>
+<td>float or null</td>
+<td><code>null</code></td>
+<td>—</td>
+<td>probability</td>
+<td>≥ 1e-12; ≤ 0.5</td>
+<td>Cycle windows, cycle_fit_rule f_test: the significance level a cycle's zero-amplitude F-test p-value must fall below. null (default) follows the cycle analysis's own alpha, 0.05 unless the call sets it (the cosinor convention); a number here overrides it.</td>
+</tr>
+<tr>
+<td><code>cycle_phase_clock</code></td>
+<td>str</td>
+<td><code>"circadian_time"</code></td>
+<td><code>circadian_time</code>, <code>zeitgeber_time</code>, <code>last_whole_day</code>, <code>recording_zero</code>, <code>cycle_start</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>Cycle windows: the clock each cycle's peak is read on. circadian_time (default): circadian time, column peak_ct in CT h, where 24 CT h are one free-running period: hours from the recording's hour zero (CT0) modulo the trace's own whole-trace period (ct_period_h, the configured period when the trace has none), scaled to 24, so a steady rhythm reads one CT at any period. zeitgeber_time: zeitgeber time, column peak_zt in ZT h, real hours since ZT0 (zt_zero_hours) modulo zt_period_hours. In plain hours (column phase_h): last_whole_day, hours from the last whole 24 h of the recording's clock before the cycle (the default through 0.26.0; at a period other than 24 h a steady rhythm's peak steps by 24 minus the period each cycle); recording_zero, hours from the recording's hour zero modulo the period; cycle_start, hours from the cycle's own start (its onset).</td>
+</tr>
+<tr>
+<td><code>ct_zero_hours</code></td>
+<td>float</td>
+<td><code>0.0</code></td>
+<td>—</td>
+<td>hours</td>
+<td>≥ -100000; ≤ 100000</td>
+<td>Cycle windows, circadian time: hours from the recording's hour zero to CT0. 0 (default) puts CT0 at recording start; set it to anchor CT elsewhere, for instance so that a measured activity onset falls at CT12. Outputs say CT0 = recording start + this many hours.</td>
+</tr>
+<tr>
+<td><code>zt_period_hours</code></td>
+<td>float</td>
+<td><code>24.0</code></td>
+<td>—</td>
+<td>hours</td>
+<td>≥ 0.01; ≤ 10000</td>
+<td>Cycle windows, zeitgeber time: the length of one zeitgeber cycle in hours (24 for a 24 h light-dark day, or a T-cycle's length). Peaks read in ZT h run from 0 up to this.</td>
+</tr>
+<tr>
+<td><code>zt_zero_hours</code></td>
+<td>float</td>
+<td><code>0.0</code></td>
+<td>—</td>
+<td>hours</td>
+<td>≥ -100000; ≤ 100000</td>
+<td>Cycle windows, zeitgeber time: hours from the recording's hour zero to ZT0 (lights on, say). A negative value puts ZT0 before the recording started.</td>
 </tr>
 <tr>
 <td><code>period_dispersion_min_cycles</code></td>

@@ -5299,6 +5299,8 @@ estimator then receives the same detrended series.</p>
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">)</span><span class="o">.</span><span class="n">estimate_period</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"lomb"</span><span class="p">)</span>
 </code></pre></div>
 <p>For the BioDare-style methods, <code>period_detrend_end_points</code> sets <code>end_points</code>.
+<code>period_detrend_edge</code> and <code>period_detrend_output</code> set <code>detrend_edge</code> and
+<code>detrend_output</code>, so period estimation can fill the ends or work on a dF/F.
 The corresponding <code>period_detrend_*</code> settings are listed in the
 <a href="../../parameters/config-reference/">complete configuration reference</a>.</p>
 <h2 id="choosing-safely">Choosing safely<a class="headerlink" href="#choosing-safely" title="Permanent link">&para;</a></h2>
