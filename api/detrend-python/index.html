@@ -5202,10 +5202,10 @@
 </code></pre></div>
 <p>After removing a 24 hour running mean the trace is centred on zero and the rising baseline is gone.</p>
 <h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>recording.detrend(method: str = 'running_mean', *, window_hours: float = 24.0, polynomial_degree: int = 3, min_valid_fraction: float = 0.5, bandwidth_hours: float | None = None, low_cut_hours: float = 45.0, high_cut_hours: float = 4.0, filter_order: int = 2, lowess_fraction: float | None = None, lowess_iterations: int = 3, asls_smoothness: float = 1000000.0, asls_asymmetry: float = 0.01, asls_iterations: int = 10, end_points: str = 'forecast', smooth_window_hours: float = 0.0, exclude_hours: float | None = None, settings: Mapping[str, Any] | None = None) -&gt; ProcessedResult
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>recording.detrend(method: str = 'running_mean', *, window_hours: float | None = None, polynomial_degree: int | None = None, min_valid_fraction: float | None = None, bandwidth_hours: float | None = None, low_cut_hours: float | None = None, high_cut_hours: float | None = None, filter_order: int | None = None, lowess_fraction: float | None = None, lowess_iterations: int | None = None, asls_smoothness: float | None = None, asls_asymmetry: float | None = None, asls_iterations: int | None = None, end_points: str | None = None, edge: str = 'truncate', output: str = 'difference', smooth_window_hours: float = 0.0, exclude_hours: float | None = None, settings: Mapping[str, Any] | None = None) -&gt; ProcessedResult
 </code></pre></div>
 <p><code>recording</code> comes from <code>cw.open(path)</code>, <code>cw.trace(hours, values)</code> or <code>cw.demo_data()</code>. Arguments after <code>*</code> must be given by name. The method sends the same request as this registered action call, whose <code>config</code> is the method's <code>settings</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"detrend"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">detrend_method</span><span class="o">=</span><span class="s1">'running_mean'</span><span class="p">,</span> <span class="n">end_points</span><span class="o">=</span><span class="s1">'forecast'</span><span class="p">,</span> <span class="n">window_hours</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span> <span class="n">polynomial_degree</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">min_valid_fraction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">bandwidth_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">low_cut_hours</span><span class="o">=</span><span class="mf">45.0</span><span class="p">,</span> <span class="n">high_cut_hours</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">filter_order</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">lowess_fraction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lowess_iterations</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">asls_smoothness</span><span class="o">=</span><span class="mf">1000000.0</span><span class="p">,</span> <span class="n">asls_asymmetry</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">asls_iterations</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">smooth_window_hours</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">exclude_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"detrend"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">detrend_method</span><span class="o">=</span><span class="s1">'running_mean'</span><span class="p">,</span> <span class="n">end_points</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">window_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">polynomial_degree</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">min_valid_fraction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bandwidth_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">low_cut_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">high_cut_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">filter_order</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lowess_fraction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lowess_iterations</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">asls_smoothness</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">asls_asymmetry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">asls_iterations</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">detrend_edge</span><span class="o">=</span><span class="s1">'truncate'</span><span class="p">,</span> <span class="n">detrend_output</span><span class="o">=</span><span class="s1">'difference'</span><span class="p">,</span> <span class="n">smooth_window_hours</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">exclude_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
 <table>
@@ -5248,33 +5248,33 @@
 <td><code>end_points</code></td>
 <td>string</td>
 <td style="text-align: center;">no</td>
-<td><code>"forecast"</code></td>
+<td><code>null</code></td>
 <td>named choice or label</td>
-<td>How biodare_baseline and biodare_amp_baseline extend each end by 10 hourly points: forecast (checked 30-hour forecast, falling back to 15 hours, then a straight line) or biodare (unchecked forward-only 12-hour forecast, closest to BioDare2's numbers).</td>
+<td>How biodare_baseline and biodare_amp_baseline extend each end by 10 hourly points: forecast (checked 30-hour forecast, falling back to 15 hours, then a straight line) or biodare (unchecked forward-only 12-hour forecast, closest to BioDare2's numbers). Omit to follow config.period_detrend_end_points.</td>
 </tr>
 <tr>
 <td><code>window_hours</code></td>
 <td>float</td>
 <td style="text-align: center;">no</td>
-<td><code>24.0</code></td>
+<td><code>null</code></td>
 <td>hours</td>
-<td>Baseline window.</td>
+<td>Baseline window. Omit to follow config.period_detrend_window_hours.</td>
 </tr>
 <tr>
 <td><code>polynomial_degree</code></td>
 <td>integer</td>
 <td style="text-align: center;">no</td>
-<td><code>3</code></td>
+<td><code>null</code></td>
 <td>count</td>
-<td>Polynomial baseline degree; poly6/degree6 force 6 and cubic/poly3/bicubic force 3.</td>
+<td>Polynomial baseline degree; poly6/degree6 force 6 and cubic/poly3/bicubic force 3. Omit to follow config.period_detrend_polynomial_degree.</td>
 </tr>
 <tr>
 <td><code>min_valid_fraction</code></td>
 <td>float</td>
 <td style="text-align: center;">no</td>
-<td><code>0.5</code></td>
+<td><code>null</code></td>
 <td>dimensionless</td>
-<td>Minimum finite share of a local smoothing window.</td>
+<td>Minimum finite share of a local smoothing window. Omit to follow config.period_detrend_min_valid_fraction.</td>
 </tr>
 <tr>
 <td><code>bandwidth_hours</code></td>
@@ -5282,31 +5282,31 @@
 <td style="text-align: center;">no</td>
 <td><code>null</code></td>
 <td>hours</td>
-<td>Gaussian kernel standard deviation; omitted uses one quarter of window_hours.</td>
+<td>Gaussian kernel standard deviation; omitted uses one quarter of window_hours. Omit to follow config.period_detrend_bandwidth_hours; null there keeps the rule above.</td>
 </tr>
 <tr>
 <td><code>low_cut_hours</code></td>
 <td>float</td>
 <td style="text-align: center;">no</td>
-<td><code>45.0</code></td>
+<td><code>null</code></td>
 <td>hours</td>
-<td>Longest period retained by frequency detrending.</td>
+<td>Longest period retained by frequency detrending. Omit to follow config.period_detrend_low_cut_hours.</td>
 </tr>
 <tr>
 <td><code>high_cut_hours</code></td>
 <td>float</td>
 <td style="text-align: center;">no</td>
-<td><code>4.0</code></td>
+<td><code>null</code></td>
 <td>hours</td>
-<td>Shortest period retained by frequency detrending.</td>
+<td>Shortest period retained by frequency detrending. Omit to follow config.period_detrend_high_cut_hours.</td>
 </tr>
 <tr>
 <td><code>filter_order</code></td>
 <td>integer</td>
 <td style="text-align: center;">no</td>
-<td><code>2</code></td>
+<td><code>null</code></td>
 <td>count</td>
-<td>Butterworth frequency-filter order.</td>
+<td>Butterworth frequency-filter order. Omit to follow config.period_detrend_filter_order.</td>
 </tr>
 <tr>
 <td><code>lowess_fraction</code></td>
@@ -5314,39 +5314,55 @@
 <td style="text-align: center;">no</td>
 <td><code>null</code></td>
 <td>dimensionless</td>
-<td>Fraction of finite samples in each LOWESS local fit; omitted derives it from window_hours.</td>
+<td>Fraction of finite samples in each LOWESS local fit; omitted derives it from window_hours. Omit to follow config.period_detrend_lowess_fraction; null there keeps the rule above.</td>
 </tr>
 <tr>
 <td><code>lowess_iterations</code></td>
 <td>integer</td>
 <td style="text-align: center;">no</td>
-<td><code>3</code></td>
+<td><code>null</code></td>
 <td>count</td>
-<td>LOWESS robust residual-reweighting passes after the initial local fit; 0 disables reweighting.</td>
+<td>LOWESS robust residual-reweighting passes after the initial local fit; 0 disables reweighting. Omit to follow config.period_detrend_lowess_iterations.</td>
 </tr>
 <tr>
 <td><code>asls_smoothness</code></td>
 <td>float</td>
 <td style="text-align: center;">no</td>
-<td><code>1000000.0</code></td>
+<td><code>null</code></td>
 <td>dimensionless</td>
-<td>Positive second-difference penalty for asymmetric least squares; larger is smoother.</td>
+<td>Positive second-difference penalty for asymmetric least squares; larger is smoother. Omit to follow config.period_detrend_asls_smoothness.</td>
 </tr>
 <tr>
 <td><code>asls_asymmetry</code></td>
 <td>float</td>
 <td style="text-align: center;">no</td>
-<td><code>0.01</code></td>
+<td><code>null</code></td>
 <td>dimensionless</td>
-<td>Weight in (0, 0.5) for points above the asymmetric baseline; smaller excludes positive peaks more strongly.</td>
+<td>Weight in (0, 0.5) for points above the asymmetric baseline; smaller excludes positive peaks more strongly. Omit to follow config.period_detrend_asls_asymmetry.</td>
 </tr>
 <tr>
 <td><code>asls_iterations</code></td>
 <td>integer</td>
 <td style="text-align: center;">no</td>
-<td><code>10</code></td>
+<td><code>null</code></td>
 <td>count</td>
-<td>Asymmetric least-squares reweighting passes, from 1 to 100.</td>
+<td>Asymmetric least-squares reweighting passes, from 1 to 100. Omit to follow config.period_detrend_asls_iterations.</td>
+</tr>
+<tr>
+<td><code>detrend_edge</code></td>
+<td>string</td>
+<td style="text-align: center;">no</td>
+<td><code>"truncate"</code></td>
+<td>-</td>
+<td>What window methods give the first and last half-window: truncate (left empty) or fill (running mean and moving median repeat the end samples beyond the record; kernel and amp_baseline average only the samples inside it).</td>
+</tr>
+<tr>
+<td><code>detrend_output</code></td>
+<td>string</td>
+<td style="text-align: center;">no</td>
+<td><code>"difference"</code></td>
+<td>-</td>
+<td>difference (detrended signal in the trace's units) or relative_to_mean (divided by the mean of the trace's finite raw samples, a dF/F; a trace whose mean is not above zero returns NaN).</td>
 </tr>
 <tr>
 <td><code>smooth_window_hours</code></td>
@@ -5366,7 +5382,7 @@
 </tr>
 </tbody>
 </table>
-<p>Settings you do not pass keep the installed defaults. This analysis reads these settings: <code>method_compatibility</code>, <code>method_compatibility_overrides</code>, <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>manual_trace_channel</code>, <code>trace_settings</code>, <code>collection_edit_revision</code>, <code>period_hours</code>, <code>period_min_hours</code>, <code>period_max_hours</code>, <code>damped_fit_rule</code>. Look each one up in the <a href="../../parameters/config-reference/">settings reference</a> for its default, units and allowed values.</p>
+<p>Settings you do not pass keep the installed defaults. This analysis reads these settings: <code>method_compatibility</code>, <code>method_compatibility_overrides</code>, <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>manual_trace_channel</code>, <code>trace_settings</code>, <code>collection_edit_revision</code>, <code>period_hours</code>, <code>period_min_hours</code>, <code>period_max_hours</code>, <code>damped_fit_rule</code>, <code>period_detrend_window_hours</code>, <code>period_detrend_polynomial_degree</code>, <code>period_detrend_min_valid_fraction</code>, <code>period_detrend_bandwidth_hours</code>, <code>period_detrend_low_cut_hours</code>, <code>period_detrend_high_cut_hours</code>, <code>period_detrend_filter_order</code>, <code>period_detrend_lowess_fraction</code>, <code>period_detrend_lowess_iterations</code>, <code>period_detrend_asls_smoothness</code>, <code>period_detrend_asls_asymmetry</code>, <code>period_detrend_asls_iterations</code>, <code>period_detrend_end_points</code>. Look each one up in the <a href="../../parameters/config-reference/">settings reference</a> for its default, units and allowed values.</p>
 <h2 id="methods-and-presets">Methods and presets<a class="headerlink" href="#methods-and-presets" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -5466,6 +5482,26 @@
 <td><code>end_points</code></td>
 <td><code>biodare</code></td>
 <td>BioDare-compatible</td>
+</tr>
+<tr>
+<td><code>detrend_edge</code></td>
+<td><code>truncate</code></td>
+<td>Truncate</td>
+</tr>
+<tr>
+<td><code>detrend_edge</code></td>
+<td><code>fill</code></td>
+<td>Fill</td>
+</tr>
+<tr>
+<td><code>detrend_output</code></td>
+<td><code>difference</code></td>
+<td>Difference</td>
+</tr>
+<tr>
+<td><code>detrend_output</code></td>
+<td><code>relative_to_mean</code></td>
+<td>Relative to mean</td>
 </tr>
 </tbody>
 </table>

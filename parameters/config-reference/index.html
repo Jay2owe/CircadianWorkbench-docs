@@ -5239,7 +5239,7 @@
 
 
 <h1 id="complete-configuration-reference">Complete configuration reference<a class="headerlink" href="#complete-configuration-reference" title="Permanent link">&para;</a></h1>
-<p>All 259 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
+<p>All 261 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
 <p>A partial <code>config</code> or <code>settings</code> object may contain only the keys you change. Configurable registered actions store the complete resolved settings in <code>provenance.effective_config</code>, alongside the changed-settings summary; actions without configuration use <code>None</code>. Explicit action arguments and ordered preprocessing remain distinct from that settings mapping. Defaults come from the installed package, never saved run history. See <a href="../">settings precedence and compatibility loading</a>.</p>
 <h2 id="recording-and-trace-corrections">Recording and trace corrections<a class="headerlink" href="#recording-and-trace-corrections" title="Permanent link">&para;</a></h2>
 <table>
@@ -5402,7 +5402,7 @@
 <td>—</td>
 <td>minutes</td>
 <td>≥ 1; ≤ 180</td>
-<td>Width of the regular analysis grid in minutes.</td>
+<td>Width of the regular analysis grid in minutes. An imaging recording left without it uses its own frame interval.</td>
 </tr>
 <tr>
 <td><code>double_plot</code></td>
@@ -6592,6 +6592,15 @@
 <td>Maximum absolute fitted phase shift classified as a response-curve dead zone.</td>
 </tr>
 <tr>
+<td><code>prc_shift_rule</code></td>
+<td>str</td>
+<td><code>"cycles"</code></td>
+<td><code>clocklab</code>, <code>cycles</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>How each animal's phase shift and stimulus circadian time are read off its onsets: cycles (default; the before and after onset lines fitted against cycle number, so a day with two onsets or none does not break them, and compared at the stimulus, in circadian hours) or clocklab (ClockLab's two lines through each calendar day's onset, compared half a day after phase_shift_day, or at the start of fit2 when that is blank, in clock hours; the rule through 0.25.0).</td>
+</tr>
+<tr>
 <td><code>prc_comparison_alpha</code></td>
 <td>float</td>
 <td><code>0.05</code></td>
@@ -7106,6 +7115,15 @@
 <td>dimensionless</td>
 <td>≥ 1e-06; ≤ 0.5</td>
 <td>Significance threshold for compensation; smaller values require stronger evidence.</td>
+</tr>
+<tr>
+<td><code>compensation_interval_rule</code></td>
+<td>str</td>
+<td><code>"bootstrap"</code></td>
+<td><code>bootstrap</code>, <code>log_t</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>How the Q10 interval is made: bootstrap (default; two temperatures: the ratio of the mean rates with a bootstrap over units; three or more: regression of log rate on temperature, clustered on the unit) or log_t (a t interval on log rate: the mean of each unit's own slope when every unit label appears at every temperature, otherwise the unclustered regression; at two temperatures the Q10 itself then comes from log rate rather than the ratio of mean rates).</td>
 </tr>
 </tbody>
 </table>

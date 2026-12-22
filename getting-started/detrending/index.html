@@ -5228,6 +5228,16 @@ bundle retains the exact plotted values and standalone producer.</p>
 <td>How <code>biodare_baseline</code> and <code>biodare_amp_baseline</code> extend each end of the record; see below.</td>
 </tr>
 <tr>
+<td><code>detrend_edge</code></td>
+<td style="text-align: right;"><code>"truncate"</code></td>
+<td>What <code>running_mean</code>, <code>moving_median</code>, <code>kernel</code> and <code>amp_baseline</code> give the first and last half-window: <code>"truncate"</code> leaves them empty; <code>"fill"</code> repeats the end samples beyond the record (running mean and moving median) or averages only the samples inside the window (kernel and <code>amp_baseline</code>). The Python call names it <code>edge</code>.</td>
+</tr>
+<tr>
+<td><code>detrend_output</code></td>
+<td style="text-align: right;"><code>"difference"</code></td>
+<td><code>"difference"</code> keeps the trace's units; <code>"relative_to_mean"</code> divides the detrended trace by the mean of the trace's finite raw samples, a dF/F. A trace whose mean is not above zero returns missing values. The Python call names it <code>output</code>.</td>
+</tr>
+<tr>
 <td><code>smooth_window_hours</code></td>
 <td style="text-align: right;"><code>0.0</code></td>
 <td>Optional centred smoothing after detrending; zero disables it.</td>

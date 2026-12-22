@@ -5052,7 +5052,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="cwtracehours-sequencefloat-values-sequencefloat-name-str-trace-value_label-str-activity-value_unit-str-settings-mappingstr-any-none-none-tracecaller"><code>cw.trace(hours: 'Sequence[float]', values: 'Sequence[float]', *, name: 'str' = 'trace', value_label: 'str' = 'Activity', value_unit: 'str' = '', settings: 'Mapping[str, Any] | None' = None) -&gt; 'TraceCaller'</code><a class="headerlink" href="#cwtracehours-sequencefloat-values-sequencefloat-name-str-trace-value_label-str-activity-value_unit-str-settings-mappingstr-any-none-none-tracecaller" title="Permanent link">&para;</a></h2>
+<h2 id="cwtracehours-sequencefloat-values-sequencefloat-name-str-trace-value_label-str-activity-value_unit-str-settings-mappingstr-any-none-none-frame_interval_minutes-float-none-none-imaging-bool-false-tracecaller"><code>cw.trace(hours: 'Sequence[float]', values: 'Sequence[float]', *, name: 'str' = 'trace', value_label: 'str' = 'Activity', value_unit: 'str' = '', settings: 'Mapping[str, Any] | None' = None, frame_interval_minutes: 'float | None' = None, imaging: 'bool' = False) -&gt; 'TraceCaller'</code><a class="headerlink" href="#cwtracehours-sequencefloat-values-sequencefloat-name-str-trace-value_label-str-activity-value_unit-str-settings-mappingstr-any-none-none-frame_interval_minutes-float-none-none-imaging-bool-false-tracecaller" title="Permanent link">&para;</a></h2>
 <p>Bind friendly calls to one elapsed-time numeric trace.</p>
 <table>
 <thead>
@@ -5100,6 +5100,18 @@
 <td><code>null</code></td>
 <td>Partial scientific settings. Omitted or None values use the shared installed defaults; invalid fresh values are rejected. Run describe_config for names, meanings, units, bounds and choices. Explicitly load old saved mappings with load_saved_settings to report compatibility conversions. Units: -.</td>
 </tr>
+<tr>
+<td><code>frame_interval_minutes</code></td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>Frame interval from the acquisition metadata, in minutes; marks the data as imaging, whose default bin is this interval.</td>
+</tr>
+<tr>
+<td><code>imaging</code></td>
+<td style="text-align: center;">no</td>
+<td><code>false</code></td>
+<td>Imaging data whose metadata gave no frame interval; the default bin is then the median step between samples.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="cwpopulationhours-sequencefloat-traces-mappingstr-sequencefloat-settings-mappingstr-any-none-none-populationcaller"><code>cw.population(hours: 'Sequence[float]', traces: 'Mapping[str, Sequence[float]]', *, settings: 'Mapping[str, Any] | None' = None) -&gt; 'PopulationCaller'</code><a class="headerlink" href="#cwpopulationhours-sequencefloat-traces-mappingstr-sequencefloat-settings-mappingstr-any-none-none-populationcaller" title="Permanent link">&para;</a></h2>
@@ -5134,8 +5146,8 @@
 </tr>
 </tbody>
 </table>
-<h2 id="cwchannelshours-sequencefloat-values-mappingstr-sequencefloat-name-str-recording-settings-mappingstr-any-none-none-channelcaller"><code>cw.channels(hours: 'Sequence[float]', values: 'Mapping[str, Sequence[float]]', *, name: 'str' = 'recording', settings: 'Mapping[str, Any] | None' = None) -&gt; 'ChannelCaller'</code><a class="headerlink" href="#cwchannelshours-sequencefloat-values-mappingstr-sequencefloat-name-str-recording-settings-mappingstr-any-none-none-channelcaller" title="Permanent link">&para;</a></h2>
-<p>Bind analyses to several measurements from one subject.</p>
+<h2 id="cwchannelshours-sequencefloat-values-mappingstr-sequencefloat-name-str-recording-settings-mappingstr-any-none-none-frame_interval_minutes-float-none-none-imaging-bool-false-channelcaller"><code>cw.channels(hours: 'Sequence[float]', values: 'Mapping[str, Sequence[float]]', *, name: 'str' = 'recording', settings: 'Mapping[str, Any] | None' = None, frame_interval_minutes: 'float | None' = None, imaging: 'bool' = False) -&gt; 'ChannelCaller'</code><a class="headerlink" href="#cwchannelshours-sequencefloat-values-mappingstr-sequencefloat-name-str-recording-settings-mappingstr-any-none-none-frame_interval_minutes-float-none-none-imaging-bool-false-channelcaller" title="Permanent link">&para;</a></h2>
+<p>Bind analyses to several measurements from one subject (imaging: as :func:<code>trace</code>).</p>
 <table>
 <thead>
 <tr>
@@ -5170,9 +5182,21 @@
 <td><code>null</code></td>
 <td>Partial scientific settings. Omitted or None values use the shared installed defaults; invalid fresh values are rejected. Run describe_config for names, meanings, units, bounds and choices. Explicitly load old saved mappings with load_saved_settings to report compatibility conversions. Units: -.</td>
 </tr>
+<tr>
+<td><code>frame_interval_minutes</code></td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>Frame interval from the acquisition metadata, in minutes; marks the data as imaging, whose default bin is this interval.</td>
+</tr>
+<tr>
+<td><code>imaging</code></td>
+<td style="text-align: center;">no</td>
+<td><code>false</code></td>
+<td>Imaging data whose metadata gave no frame interval; the default bin is then the median step between samples.</td>
+</tr>
 </tbody>
 </table>
-<h2 id="cwphasesvalues-any-period_hours-float-240-settings-mappingstr-any-none-none-phasecaller"><code>cw.phases(values: 'Any', *, period_hours: 'float' = 24.0, settings: 'Mapping[str, Any] | None' = None) -&gt; 'PhaseCaller'</code><a class="headerlink" href="#cwphasesvalues-any-period_hours-float-240-settings-mappingstr-any-none-none-phasecaller" title="Permanent link">&para;</a></h2>
+<h2 id="cwphasesvalues-any-period_hours-float-none-none-settings-mappingstr-any-none-none-phasecaller"><code>cw.phases(values: 'Any', *, period_hours: 'float | None' = None, settings: 'Mapping[str, Any] | None' = None) -&gt; 'PhaseCaller'</code><a class="headerlink" href="#cwphasesvalues-any-period_hours-float-none-none-settings-mappingstr-any-none-none-phasecaller" title="Permanent link">&para;</a></h2>
 <p>Bind circular phase comparison to labelled phase values.</p>
 <table>
 <thead>
@@ -5193,7 +5217,7 @@
 <tr>
 <td><code>period_hours</code></td>
 <td style="text-align: center;">no</td>
-<td><code>24.0</code></td>
+<td><code>null</code></td>
 <td>The cycle the phases live on. Omit to use the config's period_hours (24 h by default). A free-running cohort should pass its own tau, so that 'one cycle' means one of the animals' cycles rather than one solar day. <code>splitting</code> uses it for a second purpose that is the same idea: the period the resolution element P**2/T is worked out at, which sets how far apart two components must be before that record can show them to differ. Units: hours.</td>
 </tr>
 <tr>
@@ -5459,7 +5483,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="recordingcallerdetrendself-method-str-running_mean-window_hours-float-240-polynomial_degree-int-3-min_valid_fraction-float-05-bandwidth_hours-float-none-none-low_cut_hours-float-450-high_cut_hours-float-40-filter_order-int-2-lowess_fraction-float-none-none-lowess_iterations-int-3-asls_smoothness-float-10000000-asls_asymmetry-float-001-asls_iterations-int-10-end_points-str-forecast-smooth_window_hours-float-00-exclude_hours-float-none-none-settings-mappingstr-any-none-none-processedresult"><code>RecordingCaller.detrend(self, method: 'str' = 'running_mean', *, window_hours: 'float' = 24.0, polynomial_degree: 'int' = 3, min_valid_fraction: 'float' = 0.5, bandwidth_hours: 'float | None' = None, low_cut_hours: 'float' = 45.0, high_cut_hours: 'float' = 4.0, filter_order: 'int' = 2, lowess_fraction: 'float | None' = None, lowess_iterations: 'int' = 3, asls_smoothness: 'float' = 1000000.0, asls_asymmetry: 'float' = 0.01, asls_iterations: 'int' = 10, end_points: 'str' = 'forecast', smooth_window_hours: 'float' = 0.0, exclude_hours: 'float | None' = None, settings: 'Mapping[str, Any] | None' = None) -&gt; 'ProcessedResult'</code><a class="headerlink" href="#recordingcallerdetrendself-method-str-running_mean-window_hours-float-240-polynomial_degree-int-3-min_valid_fraction-float-05-bandwidth_hours-float-none-none-low_cut_hours-float-450-high_cut_hours-float-40-filter_order-int-2-lowess_fraction-float-none-none-lowess_iterations-int-3-asls_smoothness-float-10000000-asls_asymmetry-float-001-asls_iterations-int-10-end_points-str-forecast-smooth_window_hours-float-00-exclude_hours-float-none-none-settings-mappingstr-any-none-none-processedresult" title="Permanent link">&para;</a></h2>
+<h2 id="recordingcallerdetrendself-method-str-running_mean-window_hours-float-none-none-polynomial_degree-int-none-none-min_valid_fraction-float-none-none-bandwidth_hours-float-none-none-low_cut_hours-float-none-none-high_cut_hours-float-none-none-filter_order-int-none-none-lowess_fraction-float-none-none-lowess_iterations-int-none-none-asls_smoothness-float-none-none-asls_asymmetry-float-none-none-asls_iterations-int-none-none-end_points-str-none-none-edge-str-truncate-output-str-difference-smooth_window_hours-float-00-exclude_hours-float-none-none-settings-mappingstr-any-none-none-processedresult"><code>RecordingCaller.detrend(self, method: 'str' = 'running_mean', *, window_hours: 'float | None' = None, polynomial_degree: 'int | None' = None, min_valid_fraction: 'float | None' = None, bandwidth_hours: 'float | None' = None, low_cut_hours: 'float | None' = None, high_cut_hours: 'float | None' = None, filter_order: 'int | None' = None, lowess_fraction: 'float | None' = None, lowess_iterations: 'int | None' = None, asls_smoothness: 'float | None' = None, asls_asymmetry: 'float | None' = None, asls_iterations: 'int | None' = None, end_points: 'str | None' = None, edge: 'str' = 'truncate', output: 'str' = 'difference', smooth_window_hours: 'float' = 0.0, exclude_hours: 'float | None' = None, settings: 'Mapping[str, Any] | None' = None) -&gt; 'ProcessedResult'</code><a class="headerlink" href="#recordingcallerdetrendself-method-str-running_mean-window_hours-float-none-none-polynomial_degree-int-none-none-min_valid_fraction-float-none-none-bandwidth_hours-float-none-none-low_cut_hours-float-none-none-high_cut_hours-float-none-none-filter_order-int-none-none-lowess_fraction-float-none-none-lowess_iterations-int-none-none-asls_smoothness-float-none-none-asls_asymmetry-float-none-none-asls_iterations-int-none-none-end_points-str-none-none-edge-str-truncate-output-str-difference-smooth_window_hours-float-00-exclude_hours-float-none-none-settings-mappingstr-any-none-none-processedresult" title="Permanent link">&para;</a></h2>
 <p>Baseline subtract, smooth, optionally exclude transients, and fit damping.</p>
 <p>Registered action: <a href="../action-reference/#detrend"><code>detrend</code></a>.</p>
 <table>
@@ -5481,80 +5505,92 @@
 <tr>
 <td><code>window_hours</code></td>
 <td style="text-align: center;">no</td>
-<td><code>24.0</code></td>
-<td>Baseline window. Units: hours.</td>
+<td><code>null</code></td>
+<td>Baseline window. Omit to follow config.period_detrend_window_hours. Units: hours.</td>
 </tr>
 <tr>
 <td><code>polynomial_degree</code></td>
 <td style="text-align: center;">no</td>
-<td><code>3</code></td>
-<td>Polynomial baseline degree; poly6/degree6 force 6 and cubic/poly3/bicubic force 3. Units: count.</td>
+<td><code>null</code></td>
+<td>Polynomial baseline degree; poly6/degree6 force 6 and cubic/poly3/bicubic force 3. Omit to follow config.period_detrend_polynomial_degree. Units: count.</td>
 </tr>
 <tr>
 <td><code>min_valid_fraction</code></td>
 <td style="text-align: center;">no</td>
-<td><code>0.5</code></td>
-<td>Minimum finite share of a local smoothing window. Units: dimensionless.</td>
+<td><code>null</code></td>
+<td>Minimum finite share of a local smoothing window. Omit to follow config.period_detrend_min_valid_fraction. Units: dimensionless.</td>
 </tr>
 <tr>
 <td><code>bandwidth_hours</code></td>
 <td style="text-align: center;">no</td>
 <td><code>null</code></td>
-<td>Gaussian kernel standard deviation; omitted uses one quarter of window_hours. Units: hours.</td>
+<td>Gaussian kernel standard deviation; omitted uses one quarter of window_hours. Omit to follow config.period_detrend_bandwidth_hours; null there keeps the rule above. Units: hours.</td>
 </tr>
 <tr>
 <td><code>low_cut_hours</code></td>
 <td style="text-align: center;">no</td>
-<td><code>45.0</code></td>
-<td>Longest period retained by frequency detrending. Units: hours.</td>
+<td><code>null</code></td>
+<td>Longest period retained by frequency detrending. Omit to follow config.period_detrend_low_cut_hours. Units: hours.</td>
 </tr>
 <tr>
 <td><code>high_cut_hours</code></td>
 <td style="text-align: center;">no</td>
-<td><code>4.0</code></td>
-<td>Shortest period retained by frequency detrending. Units: hours.</td>
+<td><code>null</code></td>
+<td>Shortest period retained by frequency detrending. Omit to follow config.period_detrend_high_cut_hours. Units: hours.</td>
 </tr>
 <tr>
 <td><code>filter_order</code></td>
 <td style="text-align: center;">no</td>
-<td><code>2</code></td>
-<td>Butterworth frequency-filter order. Units: count.</td>
+<td><code>null</code></td>
+<td>Butterworth frequency-filter order. Omit to follow config.period_detrend_filter_order. Units: count.</td>
 </tr>
 <tr>
 <td><code>lowess_fraction</code></td>
 <td style="text-align: center;">no</td>
 <td><code>null</code></td>
-<td>Fraction of finite samples in each LOWESS local fit; omitted derives it from window_hours. Units: dimensionless.</td>
+<td>Fraction of finite samples in each LOWESS local fit; omitted derives it from window_hours. Omit to follow config.period_detrend_lowess_fraction; null there keeps the rule above. Units: dimensionless.</td>
 </tr>
 <tr>
 <td><code>lowess_iterations</code></td>
 <td style="text-align: center;">no</td>
-<td><code>3</code></td>
-<td>LOWESS robust residual-reweighting passes after the initial local fit; 0 disables reweighting. Units: count.</td>
+<td><code>null</code></td>
+<td>LOWESS robust residual-reweighting passes after the initial local fit; 0 disables reweighting. Omit to follow config.period_detrend_lowess_iterations. Units: count.</td>
 </tr>
 <tr>
 <td><code>asls_smoothness</code></td>
 <td style="text-align: center;">no</td>
-<td><code>1000000.0</code></td>
-<td>Positive second-difference penalty for asymmetric least squares; larger is smoother. Units: dimensionless.</td>
+<td><code>null</code></td>
+<td>Positive second-difference penalty for asymmetric least squares; larger is smoother. Omit to follow config.period_detrend_asls_smoothness. Units: dimensionless.</td>
 </tr>
 <tr>
 <td><code>asls_asymmetry</code></td>
 <td style="text-align: center;">no</td>
-<td><code>0.01</code></td>
-<td>Weight in (0, 0.5) for points above the asymmetric baseline; smaller excludes positive peaks more strongly. Units: dimensionless.</td>
+<td><code>null</code></td>
+<td>Weight in (0, 0.5) for points above the asymmetric baseline; smaller excludes positive peaks more strongly. Omit to follow config.period_detrend_asls_asymmetry. Units: dimensionless.</td>
 </tr>
 <tr>
 <td><code>asls_iterations</code></td>
 <td style="text-align: center;">no</td>
-<td><code>10</code></td>
-<td>Asymmetric least-squares reweighting passes, from 1 to 100. Units: count.</td>
+<td><code>null</code></td>
+<td>Asymmetric least-squares reweighting passes, from 1 to 100. Omit to follow config.period_detrend_asls_iterations. Units: count.</td>
 </tr>
 <tr>
 <td><code>end_points</code></td>
 <td style="text-align: center;">no</td>
-<td><code>"forecast"</code></td>
-<td>How biodare_baseline and biodare_amp_baseline extend each end by 10 hourly points: forecast (checked 30-hour forecast, falling back to 15 hours, then a straight line) or biodare (unchecked forward-only 12-hour forecast, closest to BioDare2's numbers). Units: named choice or label.</td>
+<td><code>null</code></td>
+<td>How biodare_baseline and biodare_amp_baseline extend each end by 10 hourly points: forecast (checked 30-hour forecast, falling back to 15 hours, then a straight line) or biodare (unchecked forward-only 12-hour forecast, closest to BioDare2's numbers). Omit to follow config.period_detrend_end_points. Units: named choice or label.</td>
+</tr>
+<tr>
+<td><code>edge</code></td>
+<td style="text-align: center;">no</td>
+<td><code>"truncate"</code></td>
+<td>What window methods give the first and last half-window: truncate (left empty) or fill (running mean and moving median repeat the end samples beyond the record; kernel and amp_baseline average only the samples inside it). Units: -.</td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td style="text-align: center;">no</td>
+<td><code>"difference"</code></td>
+<td>difference (detrended signal in the trace's units) or relative_to_mean (divided by the mean of the trace's finite raw samples, a dF/F; a trace whose mean is not above zero returns NaN). Units: -.</td>
 </tr>
 <tr>
 <td><code>smooth_window_hours</code></td>

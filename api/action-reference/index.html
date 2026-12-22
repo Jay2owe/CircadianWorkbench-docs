@@ -4563,6 +4563,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#cycle_windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cycle_windows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#noise_corrected_amplitude" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        noise_corrected_amplitude
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#group_trace_summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        group_trace_summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#benchmark_cases" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6141,6 +6174,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#cycle_windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cycle_windows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#noise_corrected_amplitude" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        noise_corrected_amplitude
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#group_trace_summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        group_trace_summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#benchmark_cases" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7099,7 +7165,7 @@
 
 
 <h1 id="complete-action-reference">Complete action reference<a class="headerlink" href="#complete-action-reference" title="Permanent link">&para;</a></h1>
-<p>This page is generated from the live registry and documents all 89 callable actions. The signature and parameter tables are therefore the contract enforced by the runner, not a parallel handwritten list.</p>
+<p>This page is generated from the live registry and documents all 92 callable actions. The signature and parameter tables are therefore the contract enforced by the runner, not a parallel handwritten list.</p>
 <p>All successful actions return data, warnings, provenance, and an equivalent replay script. File-writing actions place files under <code>root</code>; source recordings remain read-only.</p>
 <h2 id="nested_comparison"><code>nested_comparison</code><a class="headerlink" href="#nested_comparison" title="Permanent link">&para;</a></h2>
 <p>Compare explicit biological samples across conditions, retaining cells but accounting for shared animals and optional slices.</p>
@@ -7531,7 +7597,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="rhythm_pair_timing"><code>rhythm_pair_timing</code><a class="headerlink" href="#rhythm_pair_timing" title="Permanent link">&para;</a></h2>
 <p>Compare uncertainty-supported detected rhythms through signed, gap-preserving analytic timing.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"rhythm_pair_timing"</span><span class="p">,</span> <span class="n">timing_reference</span><span class="p">,</span> <span class="n">timing_target</span><span class="p">,</span> <span class="n">timing_settings</span><span class="o">=</span><span class="p">{})</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"rhythm_pair_timing"</span><span class="p">,</span> <span class="n">timing_reference</span><span class="p">,</span> <span class="n">timing_target</span><span class="p">,</span> <span class="n">timing_settings</span><span class="o">=</span><span class="p">{},</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -7569,8 +7635,17 @@
 <td>-</td>
 <td>Explicit phase definition, period equivalence and band fractions, minimum observations/cycles, edge trim, confidence, practical drift/scatter margins and descriptive label tolerance. See api/rhythm-pair-timing.md; no fixed-day defaults or implicit rhythm refits.</td>
 </tr>
+<tr>
+<td><code>config</code></td>
+<td>object</td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>-</td>
+<td>Partial scientific settings. Omitted or None values use the shared installed defaults; invalid fresh values are rejected. Run describe_config for names, meanings, units, bounds and choices. Explicitly load old saved mappings with load_saved_settings to report compatibility conversions.</td>
+</tr>
 </tbody>
 </table>
+<p>Config: <a href="../../parameters/config-reference/">all keys and defaults</a>.</p>
 <p>Result access: <code>declared</code>.</p>
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="rhythm_window_comparison"><code>rhythm_window_comparison</code><a class="headerlink" href="#rhythm_window_comparison" title="Permanent link">&para;</a></h2>
@@ -7846,9 +7921,150 @@
 </table>
 <p>Result access: <code>declared</code>.</p>
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
+<h2 id="cycle_windows"><code>cycle_windows</code><a class="headerlink" href="#cycle_windows" title="Permanent link">&para;</a></h2>
+<p>Cut each trace into whole cycles from its first onset, fit each cycle and measure damping across them.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"cycle_windows"</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">cycle_traces</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cycle_options</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th style="text-align: center;">Required</th>
+<th>Default</th>
+<th>Units</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hours</code></td>
+<td>array</td>
+<td style="text-align: center;">yes</td>
+<td>—</td>
+<td>hours</td>
+<td>The shared time grid the traces are sampled on, in hours from the start of the recording.</td>
+</tr>
+<tr>
+<td><code>cycle_traces</code></td>
+<td>object</td>
+<td style="text-align: center;">yes</td>
+<td>—</td>
+<td>input measurement units</td>
+<td>Traces to cut into cycles: channel -&gt; region -&gt; values, each sampled at hours (which start at zero). Cycles are cut once from the first channel's window region and read on every trace.</td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>object</td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>-</td>
+<td>Partial scientific settings. Omitted or None values use the shared installed defaults; invalid fresh values are rejected. Run describe_config for names, meanings, units, bounds and choices. Explicitly load old saved mappings with load_saved_settings to report compatibility conversions.</td>
+</tr>
+<tr>
+<td><code>cycle_options</code></td>
+<td>object</td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>-</td>
+<td>Cycle settings: period_h (default config.period_hours), time_origin_h, min_r2, whole_trace_periods (records of channel, region and period_h), window_region, cut_windows, min_samples, min_amplitude, phase_wrap_tolerance_h, min_cycles, minimum_fit_points, alpha and window_options (onset and cutting settings).</td>
+</tr>
+</tbody>
+</table>
+<p>Config: <a href="../../parameters/config-reference/">all keys and defaults</a>.</p>
+<p>Result access: <code>declared</code>.</p>
+<p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
+<h2 id="noise_corrected_amplitude"><code>noise_corrected_amplitude</code><a class="headerlink" href="#noise_corrected_amplitude" title="Permanent link">&para;</a></h2>
+<p>Amplitude about a running mean with the frame-to-frame noise variance removed.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"noise_corrected_amplitude"</span><span class="p">,</span> <span class="n">trace_values</span><span class="p">,</span> <span class="n">amplitude_window_samples</span><span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th style="text-align: center;">Required</th>
+<th>Default</th>
+<th>Units</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>trace_values</code></td>
+<td>array</td>
+<td style="text-align: center;">yes</td>
+<td>—</td>
+<td>input measurement units</td>
+<td>Signed trace values aligned to hours; null and non-finite values remain unavailable.</td>
+</tr>
+<tr>
+<td><code>amplitude_window_samples</code></td>
+<td>integer</td>
+<td style="text-align: center;">yes</td>
+<td>—</td>
+<td>samples</td>
+<td>Running-mean window in samples, used exactly as given; half a window is dropped from each end before measuring.</td>
+</tr>
+</tbody>
+</table>
+<p>Result access: <code>declared</code>.</p>
+<p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
+<h2 id="group_trace_summary"><code>group_trace_summary</code><a class="headerlink" href="#group_trace_summary" title="Permanent link">&para;</a></h2>
+<p>Average and spread across recordings at every time point.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"group_trace_summary"</span><span class="p">,</span> <span class="n">recording_matrix</span><span class="p">,</span> <span class="n">averaging_method</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">trim_fraction</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">spread_method</span><span class="o">=</span><span class="s1">'sd'</span><span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th style="text-align: center;">Required</th>
+<th>Default</th>
+<th>Units</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>recording_matrix</code></td>
+<td>array</td>
+<td style="text-align: center;">yes</td>
+<td>—</td>
+<td>input measurement units</td>
+<td>Recording-by-time matrix on a shared time grid; null and non-finite values are missing.</td>
+</tr>
+<tr>
+<td><code>averaging_method</code></td>
+<td>string</td>
+<td style="text-align: center;">no</td>
+<td><code>"mean"</code></td>
+<td>-</td>
+<td>mean, median or trimmed_mean at every time point.</td>
+</tr>
+<tr>
+<td><code>trim_fraction</code></td>
+<td>float</td>
+<td style="text-align: center;">no</td>
+<td><code>0.1</code></td>
+<td>-</td>
+<td>Share of the recordings present at a time point dropped from each end for trimmed_mean.</td>
+</tr>
+<tr>
+<td><code>spread_method</code></td>
+<td>string</td>
+<td style="text-align: center;">no</td>
+<td><code>"sd"</code></td>
+<td>-</td>
+<td>sd (ddof 1) or sem; NaN where fewer than two recordings are present.</td>
+</tr>
+</tbody>
+</table>
+<p>Result access: <code>declared</code>.</p>
+<p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="benchmark_cases"><code>benchmark_cases</code><a class="headerlink" href="#benchmark_cases" title="Permanent link">&para;</a></h2>
 <p>Generate reproducible known-truth rhythm, negative and insufficient-data benchmark cases.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"benchmark_cases"</span><span class="p">,</span> <span class="n">design</span><span class="p">,</span> <span class="n">profiles</span><span class="p">,</span> <span class="n">partition</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"benchmark_cases"</span><span class="p">,</span> <span class="n">design</span><span class="p">,</span> <span class="n">profiles</span><span class="p">,</span> <span class="n">partition</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -7900,14 +8116,14 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="normalization_methods"><code>normalization_methods</code><a class="headerlink" href="#normalization_methods" title="Permanent link">&para;</a></h2>
 <p>Every value-normalisation method, formula, alias and requirement.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"normalization_methods"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"normalization_methods"</span><span class="p">)</span>
 </code></pre></div>
 <p>This action has no parameters.</p>
 <p>Result access: <code>raw</code>.</p>
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="normalize"><code>normalize</code><a class="headerlink" href="#normalize" title="Permanent link">&para;</a></h2>
 <p>Normalise one selected trace with an explicit, reproducible method.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"normalize"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalization_method</span><span class="o">=</span><span class="s1">'minmax'</span><span class="p">,</span> <span class="n">target_min</span><span class="o">=-</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">target_max</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">reference_value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reference_start_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reference_end_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reference_statistic</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">standard_deviation_ddof</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">detrended</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">envelope_floor_fraction</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"normalize"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalization_method</span><span class="o">=</span><span class="s1">'minmax'</span><span class="p">,</span> <span class="n">target_min</span><span class="o">=-</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">target_max</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">reference_value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reference_start_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reference_end_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reference_statistic</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">standard_deviation_ddof</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">detrended</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">envelope_floor_fraction</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8024,7 +8240,7 @@
 <p>Figure views: <code>processed_trace</code>.</p>
 <h2 id="load_recording"><code>load_recording</code><a class="headerlink" href="#load_recording" title="Permanent link">&para;</a></h2>
 <p>Import a recording and return metadata.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"load_recording"</span><span class="p">,</span> <span class="n">recording</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"load_recording"</span><span class="p">,</span> <span class="n">recording</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8052,14 +8268,14 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="list_output"><code>list_output</code><a class="headerlink" href="#list_output" title="Permanent link">&para;</a></h2>
 <p>List files written under the output root.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"list_output"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"list_output"</span><span class="p">)</span>
 </code></pre></div>
 <p>This action has no parameters.</p>
 <p>Result access: <code>raw</code>.</p>
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="set_group_colours"><code>set_group_colours</code><a class="headerlink" href="#set_group_colours" title="Permanent link">&para;</a></h2>
 <p>Fix the colour a named group is drawn in, overriding the house cycle.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"set_group_colours"</span><span class="p">,</span> <span class="n">colours</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"set_group_colours"</span><span class="p">,</span> <span class="n">colours</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8087,7 +8303,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="summary"><code>summary</code><a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
 <p>Headline read on one recording: period, rhythm, quality, metrics.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"summary"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"summary"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8124,7 +8340,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="analyze"><code>analyze</code><a class="headerlink" href="#analyze" title="Permanent link">&para;</a></h2>
 <p>Full analysis with selectable sections.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"analyze"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sections</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"analyze"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sections</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8169,7 +8385,7 @@
 <p>Figure views: <code>activity_profile</code>, <code>periodograms</code>, <code>daily_timing</code>, <code>onset_interval_serial</code>, <code>fft_spectrum</code>, <code>autocorrelation</code>, <code>bout_lengths</code>, <code>interbout_serial</code>, <code>time_series</code>, <code>wavelet</code>, <code>actogram</code>, <code>period_methods</code>.</p>
 <h2 id="quality"><code>quality</code><a class="headerlink" href="#quality" title="Permanent link">&para;</a></h2>
 <p>Data-quality metrics for the selected window.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"quality"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"quality"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8206,7 +8422,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="rhythm"><code>rhythm</code><a class="headerlink" href="#rhythm" title="Permanent link">&para;</a></h2>
 <p>Rhythmic/arrhythmic verdict for the configured periodogram.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"rhythm"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"rhythm"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8243,7 +8459,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="periodograms"><code>periodograms</code><a class="headerlink" href="#periodograms" title="Permanent link">&para;</a></h2>
 <p>Lomb-Scargle, chi-square and F periodograms.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"periodograms"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"periodograms"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8280,7 +8496,7 @@
 <p>Figure views: <code>periodograms</code>.</p>
 <h2 id="daily_measures"><code>daily_measures</code><a class="headerlink" href="#daily_measures" title="Permanent link">&para;</a></h2>
 <p>Daily onset, offset, alpha and phase markers.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"daily_measures"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"daily_measures"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8317,7 +8533,7 @@
 <p>Figure views: <code>daily_timing</code>.</p>
 <h2 id="onset_fits"><code>onset_fits</code><a class="headerlink" href="#onset_fits" title="Permanent link">&para;</a></h2>
 <p>Regression fits through daily onsets and offsets.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"onset_fits"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"onset_fits"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8354,7 +8570,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="profile"><code>profile</code><a class="headerlink" href="#profile" title="Permanent link">&para;</a></h2>
 <p>Folded average-day activity profile.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"profile"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"profile"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8391,7 +8607,7 @@
 <p>Figure views: <code>activity_profile</code>.</p>
 <h2 id="peak_aligned_profile"><code>peak_aligned_profile</code><a class="headerlink" href="#peak_aligned_profile" title="Permanent link">&para;</a></h2>
 <p>Align an average-cycle profile to a participant morning or evening peak.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"peak_aligned_profile"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">peak_period</span><span class="o">=</span><span class="n">peak_period</span><span class="p">,</span> <span class="n">anchor_amplitude</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">peak_options</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"peak_aligned_profile"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">peak_period</span><span class="o">=</span><span class="n">peak_period</span><span class="p">,</span> <span class="n">anchor_amplitude</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">peak_options</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8452,7 +8668,7 @@
 <p>Figure views: <code>peak_aligned_profile</code>.</p>
 <h2 id="cosinor"><code>cosinor</code><a class="headerlink" href="#cosinor" title="Permanent link">&para;</a></h2>
 <p>Cosinor fit at the configured period.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"cosinor"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"cosinor"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8489,14 +8705,14 @@
 <p>Figure views: <code>cosinor</code>.</p>
 <h2 id="period_methods"><code>period_methods</code><a class="headerlink" href="#period_methods" title="Permanent link">&para;</a></h2>
 <p>Which period methods are available, and what each one can report.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"period_methods"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"period_methods"</span><span class="p">)</span>
 </code></pre></div>
 <p>This action has no parameters.</p>
 <p>Result access: <code>raw</code>.</p>
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="estimate_period"><code>estimate_period</code><a class="headerlink" href="#estimate_period" title="Permanent link">&para;</a></h2>
 <p>Period, phase and amplitude by one named method.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"estimate_period"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"estimate_period"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8541,7 +8757,7 @@
 <p>Figure views: <code>period_methods</code>.</p>
 <h2 id="compare_periods"><code>compare_periods</code><a class="headerlink" href="#compare_periods" title="Permanent link">&para;</a></h2>
 <p>Run several period methods over one record and return one comparison table.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"compare_periods"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"compare_periods"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8586,7 +8802,7 @@
 <p>Figure views: <code>compare_periods</code>, <code>fft_nlls_components</code>, <code>mesa_spectrum</code>.</p>
 <h2 id="rhythmicity"><code>rhythmicity</code><a class="headerlink" href="#rhythmicity" title="Permanent link">&para;</a></h2>
 <p>JTK / eJTK rhythmicity test across sparsely sampled series, corrected together.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"rhythmicity"</span><span class="p">,</span> <span class="n">recordings</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rhythmicity_method</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"rhythmicity"</span><span class="p">,</span> <span class="n">recordings</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rhythmicity_method</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8631,7 +8847,7 @@
 <p>Figure views: <code>rhythmicity</code>.</p>
 <h2 id="nonparametric"><code>nonparametric</code><a class="headerlink" href="#nonparametric" title="Permanent link">&para;</a></h2>
 <p>IS, IV, RA, L5 and M10 metrics.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"nonparametric"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"nonparametric"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8668,7 +8884,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="bouts"><code>bouts</code><a class="headerlink" href="#bouts" title="Permanent link">&para;</a></h2>
 <p>Activity bout detection and summary statistics.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"bouts"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"bouts"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8705,7 +8921,7 @@
 <p>Figure views: <code>bout_lengths</code>, <code>interbout_serial</code>.</p>
 <h2 id="fft"><code>fft</code><a class="headerlink" href="#fft" title="Permanent link">&para;</a></h2>
 <p>FFT amplitude or power spectrum.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"fft"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"fft"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8742,7 +8958,7 @@
 <p>Figure views: <code>fft_spectrum</code>.</p>
 <h2 id="autocorrelation"><code>autocorrelation</code><a class="headerlink" href="#autocorrelation" title="Permanent link">&para;</a></h2>
 <p>Autocorrelation function and best period.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"autocorrelation"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"autocorrelation"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8779,7 +8995,7 @@
 <p>Figure views: <code>autocorrelation</code>.</p>
 <h2 id="wavelet_spectrum"><code>wavelet_spectrum</code><a class="headerlink" href="#wavelet_spectrum" title="Permanent link">&para;</a></h2>
 <p>Full numeric Morlet spectrum with phase, amplitude, averages, simulated significance and edge/gap masks.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"wavelet_spectrum"</span><span class="p">,</span> <span class="n">wavelet_values</span><span class="p">,</span> <span class="n">wavelet_hours</span><span class="p">,</span> <span class="n">wavelet_options</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"wavelet_spectrum"</span><span class="p">,</span> <span class="n">wavelet_values</span><span class="p">,</span> <span class="n">wavelet_hours</span><span class="p">,</span> <span class="n">wavelet_options</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8823,7 +9039,7 @@
 <p>Figure views: <code>wavelet</code>, <code>wavelet_average</code>, <code>wavelet_phase</code>, <code>wavelet_amplitude</code>.</p>
 <h2 id="wavelet_coherence"><code>wavelet_coherence</code><a class="headerlink" href="#wavelet_coherence" title="Permanent link">&para;</a></h2>
 <p>Cross-wavelet power, smoothed coherence and phase differences of two numeric traces.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"wavelet_coherence"</span><span class="p">,</span> <span class="n">wavelet_values</span><span class="p">,</span> <span class="n">wavelet_values_b</span><span class="p">,</span> <span class="n">wavelet_hours</span><span class="p">,</span> <span class="n">wavelet_options</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"wavelet_coherence"</span><span class="p">,</span> <span class="n">wavelet_values</span><span class="p">,</span> <span class="n">wavelet_values_b</span><span class="p">,</span> <span class="n">wavelet_hours</span><span class="p">,</span> <span class="n">wavelet_options</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8875,7 +9091,7 @@
 <p>Figure views: <code>cross_wavelet</code>, <code>wavelet_coherence</code>, <code>wavelet_phase_difference</code>, <code>cross_wavelet_average</code>, <code>wavelet_coherence_average</code>.</p>
 <h2 id="wavelet_reconstruct"><code>wavelet_reconstruct</code><a class="headerlink" href="#wavelet_reconstruct" title="Permanent link">&para;</a></h2>
 <p>Reconstruct a completed wavelet result by period, significance, ridge and edge selection.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"wavelet_reconstruct"</span><span class="p">,</span> <span class="n">wavelet_result</span><span class="p">,</span> <span class="n">wavelet_selection</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"wavelet_reconstruct"</span><span class="p">,</span> <span class="n">wavelet_result</span><span class="p">,</span> <span class="n">wavelet_selection</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8911,7 +9127,7 @@
 <p>Figure views: <code>wavelet_reconstruction</code>, <code>wavelet_components</code>.</p>
 <h2 id="wavelet_phases"><code>wavelet_phases</code><a class="headerlink" href="#wavelet_phases" title="Permanent link">&para;</a></h2>
 <p>Extract selected-period phases and phase differences from a completed spectrum.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"wavelet_phases"</span><span class="p">,</span> <span class="n">wavelet_result</span><span class="p">,</span> <span class="n">wavelet_selection</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"wavelet_phases"</span><span class="p">,</span> <span class="n">wavelet_result</span><span class="p">,</span> <span class="n">wavelet_selection</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8947,7 +9163,7 @@
 <p>Figure views: <code>selected_wavelet_phases</code>.</p>
 <h2 id="wavelet"><code>wavelet</code><a class="headerlink" href="#wavelet" title="Permanent link">&para;</a></h2>
 <p>Continuous wavelet transform power and ridge.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"wavelet"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"wavelet"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -8984,7 +9200,7 @@
 <p>Figure views: <code>wavelet</code>.</p>
 <h2 id="actogram"><code>actogram</code><a class="headerlink" href="#actogram" title="Permanent link">&para;</a></h2>
 <p>Actogram matrix and display levels (the numbers behind the plot).</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"actogram"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"actogram"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9021,7 +9237,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="time_series"><code>time_series</code><a class="headerlink" href="#time_series" title="Permanent link">&para;</a></h2>
 <p>Binned time series for every measurement channel.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"time_series"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"time_series"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9058,7 +9274,7 @@
 <p>Figure views: <code>time_series</code>.</p>
 <h2 id="select_frame"><code>select_frame</code><a class="headerlink" href="#select_frame" title="Permanent link">&para;</a></h2>
 <p>Selected sample window as records, with truncation metadata.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"select_frame"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"select_frame"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9103,7 +9319,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="methods_paragraph"><code>methods_paragraph</code><a class="headerlink" href="#methods_paragraph" title="Permanent link">&para;</a></h2>
 <p>Publication-ready Methods paragraph for the actual analysis.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"methods_paragraph"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"methods_paragraph"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9140,7 +9356,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="analysis_script"><code>analysis_script</code><a class="headerlink" href="#analysis_script" title="Permanent link">&para;</a></h2>
 <p>Generate (but do not save) a runnable Python script that reproduces this analysis.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"analysis_script"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"analysis_script"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9177,7 +9393,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="write_analysis_script"><code>write_analysis_script</code><a class="headerlink" href="#write_analysis_script" title="Permanent link">&para;</a></h2>
 <p>Write the replay script under root/scripts.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"write_analysis_script"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"write_analysis_script"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9214,7 +9430,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="render_actogram"><code>render_actogram</code><a class="headerlink" href="#render_actogram" title="Permanent link">&para;</a></h2>
 <p>Render actogram SVG under root/figures.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"render_actogram"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">individual_layers</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"render_actogram"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">individual_layers</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9267,7 +9483,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="render_figures"><code>render_figures</code><a class="headerlink" href="#render_figures" title="Permanent link">&para;</a></h2>
 <p>Render the full figure set under root/figures.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"render_figures"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">interface_state</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"render_figures"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">interface_state</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9312,7 +9528,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="detrend"><code>detrend</code><a class="headerlink" href="#detrend" title="Permanent link">&para;</a></h2>
 <p>Baseline subtract, smooth, optionally exclude transients, and fit damping.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"detrend"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">detrend_method</span><span class="o">=</span><span class="s1">'running_mean'</span><span class="p">,</span> <span class="n">end_points</span><span class="o">=</span><span class="s1">'forecast'</span><span class="p">,</span> <span class="n">window_hours</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span> <span class="n">polynomial_degree</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">min_valid_fraction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">bandwidth_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">low_cut_hours</span><span class="o">=</span><span class="mf">45.0</span><span class="p">,</span> <span class="n">high_cut_hours</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">filter_order</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">lowess_fraction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lowess_iterations</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">asls_smoothness</span><span class="o">=</span><span class="mf">1000000.0</span><span class="p">,</span> <span class="n">asls_asymmetry</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">asls_iterations</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">smooth_window_hours</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">exclude_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"detrend"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">detrend_method</span><span class="o">=</span><span class="s1">'running_mean'</span><span class="p">,</span> <span class="n">end_points</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">window_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">polynomial_degree</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">min_valid_fraction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bandwidth_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">low_cut_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">high_cut_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">filter_order</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lowess_fraction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lowess_iterations</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">asls_smoothness</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">asls_asymmetry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">asls_iterations</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">detrend_edge</span><span class="o">=</span><span class="s1">'truncate'</span><span class="p">,</span> <span class="n">detrend_output</span><span class="o">=</span><span class="s1">'difference'</span><span class="p">,</span> <span class="n">smooth_window_hours</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">exclude_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9354,33 +9570,33 @@
 <td><code>end_points</code></td>
 <td>string</td>
 <td style="text-align: center;">no</td>
-<td><code>"forecast"</code></td>
+<td><code>null</code></td>
 <td>named choice or label</td>
-<td>How biodare_baseline and biodare_amp_baseline extend each end by 10 hourly points: forecast (checked 30-hour forecast, falling back to 15 hours, then a straight line) or biodare (unchecked forward-only 12-hour forecast, closest to BioDare2's numbers).</td>
+<td>How biodare_baseline and biodare_amp_baseline extend each end by 10 hourly points: forecast (checked 30-hour forecast, falling back to 15 hours, then a straight line) or biodare (unchecked forward-only 12-hour forecast, closest to BioDare2's numbers). Omit to follow config.period_detrend_end_points.</td>
 </tr>
 <tr>
 <td><code>window_hours</code></td>
 <td>float</td>
 <td style="text-align: center;">no</td>
-<td><code>24.0</code></td>
+<td><code>null</code></td>
 <td>hours</td>
-<td>Baseline window.</td>
+<td>Baseline window. Omit to follow config.period_detrend_window_hours.</td>
 </tr>
 <tr>
 <td><code>polynomial_degree</code></td>
 <td>integer</td>
 <td style="text-align: center;">no</td>
-<td><code>3</code></td>
+<td><code>null</code></td>
 <td>count</td>
-<td>Polynomial baseline degree; poly6/degree6 force 6 and cubic/poly3/bicubic force 3.</td>
+<td>Polynomial baseline degree; poly6/degree6 force 6 and cubic/poly3/bicubic force 3. Omit to follow config.period_detrend_polynomial_degree.</td>
 </tr>
 <tr>
 <td><code>min_valid_fraction</code></td>
 <td>float</td>
 <td style="text-align: center;">no</td>
-<td><code>0.5</code></td>
+<td><code>null</code></td>
 <td>dimensionless</td>
-<td>Minimum finite share of a local smoothing window.</td>
+<td>Minimum finite share of a local smoothing window. Omit to follow config.period_detrend_min_valid_fraction.</td>
 </tr>
 <tr>
 <td><code>bandwidth_hours</code></td>
@@ -9388,31 +9604,31 @@
 <td style="text-align: center;">no</td>
 <td><code>null</code></td>
 <td>hours</td>
-<td>Gaussian kernel standard deviation; omitted uses one quarter of window_hours.</td>
+<td>Gaussian kernel standard deviation; omitted uses one quarter of window_hours. Omit to follow config.period_detrend_bandwidth_hours; null there keeps the rule above.</td>
 </tr>
 <tr>
 <td><code>low_cut_hours</code></td>
 <td>float</td>
 <td style="text-align: center;">no</td>
-<td><code>45.0</code></td>
+<td><code>null</code></td>
 <td>hours</td>
-<td>Longest period retained by frequency detrending.</td>
+<td>Longest period retained by frequency detrending. Omit to follow config.period_detrend_low_cut_hours.</td>
 </tr>
 <tr>
 <td><code>high_cut_hours</code></td>
 <td>float</td>
 <td style="text-align: center;">no</td>
-<td><code>4.0</code></td>
+<td><code>null</code></td>
 <td>hours</td>
-<td>Shortest period retained by frequency detrending.</td>
+<td>Shortest period retained by frequency detrending. Omit to follow config.period_detrend_high_cut_hours.</td>
 </tr>
 <tr>
 <td><code>filter_order</code></td>
 <td>integer</td>
 <td style="text-align: center;">no</td>
-<td><code>2</code></td>
+<td><code>null</code></td>
 <td>count</td>
-<td>Butterworth frequency-filter order.</td>
+<td>Butterworth frequency-filter order. Omit to follow config.period_detrend_filter_order.</td>
 </tr>
 <tr>
 <td><code>lowess_fraction</code></td>
@@ -9420,39 +9636,55 @@
 <td style="text-align: center;">no</td>
 <td><code>null</code></td>
 <td>dimensionless</td>
-<td>Fraction of finite samples in each LOWESS local fit; omitted derives it from window_hours.</td>
+<td>Fraction of finite samples in each LOWESS local fit; omitted derives it from window_hours. Omit to follow config.period_detrend_lowess_fraction; null there keeps the rule above.</td>
 </tr>
 <tr>
 <td><code>lowess_iterations</code></td>
 <td>integer</td>
 <td style="text-align: center;">no</td>
-<td><code>3</code></td>
+<td><code>null</code></td>
 <td>count</td>
-<td>LOWESS robust residual-reweighting passes after the initial local fit; 0 disables reweighting.</td>
+<td>LOWESS robust residual-reweighting passes after the initial local fit; 0 disables reweighting. Omit to follow config.period_detrend_lowess_iterations.</td>
 </tr>
 <tr>
 <td><code>asls_smoothness</code></td>
 <td>float</td>
 <td style="text-align: center;">no</td>
-<td><code>1000000.0</code></td>
+<td><code>null</code></td>
 <td>dimensionless</td>
-<td>Positive second-difference penalty for asymmetric least squares; larger is smoother.</td>
+<td>Positive second-difference penalty for asymmetric least squares; larger is smoother. Omit to follow config.period_detrend_asls_smoothness.</td>
 </tr>
 <tr>
 <td><code>asls_asymmetry</code></td>
 <td>float</td>
 <td style="text-align: center;">no</td>
-<td><code>0.01</code></td>
+<td><code>null</code></td>
 <td>dimensionless</td>
-<td>Weight in (0, 0.5) for points above the asymmetric baseline; smaller excludes positive peaks more strongly.</td>
+<td>Weight in (0, 0.5) for points above the asymmetric baseline; smaller excludes positive peaks more strongly. Omit to follow config.period_detrend_asls_asymmetry.</td>
 </tr>
 <tr>
 <td><code>asls_iterations</code></td>
 <td>integer</td>
 <td style="text-align: center;">no</td>
-<td><code>10</code></td>
+<td><code>null</code></td>
 <td>count</td>
-<td>Asymmetric least-squares reweighting passes, from 1 to 100.</td>
+<td>Asymmetric least-squares reweighting passes, from 1 to 100. Omit to follow config.period_detrend_asls_iterations.</td>
+</tr>
+<tr>
+<td><code>detrend_edge</code></td>
+<td>string</td>
+<td style="text-align: center;">no</td>
+<td><code>"truncate"</code></td>
+<td>-</td>
+<td>What window methods give the first and last half-window: truncate (left empty) or fill (running mean and moving median repeat the end samples beyond the record; kernel and amp_baseline average only the samples inside it).</td>
+</tr>
+<tr>
+<td><code>detrend_output</code></td>
+<td>string</td>
+<td style="text-align: center;">no</td>
+<td><code>"difference"</code></td>
+<td>-</td>
+<td>difference (detrended signal in the trace's units) or relative_to_mean (divided by the mean of the trace's finite raw samples, a dF/F; a trace whose mean is not above zero returns NaN).</td>
 </tr>
 <tr>
 <td><code>smooth_window_hours</code></td>
@@ -9477,7 +9709,7 @@
 <p>Figure views: <code>processed_trace</code>.</p>
 <h2 id="denoise"><code>denoise</code><a class="headerlink" href="#denoise" title="Permanent link">&para;</a></h2>
 <p>Reconstruct leading singular spectrum components without filling gaps.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"denoise"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ssa_window_hours</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span> <span class="n">ssa_components</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ssa_baseline</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"denoise"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ssa_window_hours</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span> <span class="n">ssa_components</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ssa_baseline</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9538,7 +9770,7 @@
 <p>Figure views: <code>denoise</code>.</p>
 <h2 id="damped_fit"><code>damped_fit</code><a class="headerlink" href="#damped_fit" title="Permanent link">&para;</a></h2>
 <p>Fit damping jointly with a fixed or score-selected polynomial baseline.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"damped_fit"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fit_baseline_degree</span><span class="o">=</span><span class="s1">'2'</span><span class="p">,</span> <span class="n">fit_max_degree</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fit_model_selection</span><span class="o">=</span><span class="s1">'bic'</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"damped_fit"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fit_baseline_degree</span><span class="o">=</span><span class="s1">'2'</span><span class="p">,</span> <span class="n">fit_max_degree</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fit_model_selection</span><span class="o">=</span><span class="s1">'bic'</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9599,7 +9831,7 @@
 <p>Figure views: <code>damped_fit</code>.</p>
 <h2 id="group_profile"><code>group_profile</code><a class="headerlink" href="#group_profile" title="Permanent link">&para;</a></h2>
 <p>Pool recordings into a mean +/- SEM group trace.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"group_profile"</span><span class="p">,</span> <span class="n">recordings</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="s1">'own_mean'</span><span class="p">,</span> <span class="n">time_axis</span><span class="o">=</span><span class="s1">'clock_time'</span><span class="p">,</span> <span class="n">pool_order</span><span class="o">=</span><span class="s1">'profile_then_pool'</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">within_recording_reducer</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">detrended</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"group_profile"</span><span class="p">,</span> <span class="n">recordings</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="s1">'own_mean'</span><span class="p">,</span> <span class="n">time_axis</span><span class="o">=</span><span class="s1">'clock_time'</span><span class="p">,</span> <span class="n">pool_order</span><span class="o">=</span><span class="s1">'profile_then_pool'</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">within_recording_reducer</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">detrended</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9684,7 +9916,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="phase_response_curve"><code>phase_response_curve</code><a class="headerlink" href="#phase_response_curve" title="Permanent link">&para;</a></h2>
 <p>Circadian time of a stimulus, per-animal shift, the cohort PRC and its type.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"phase_response_curve"</span><span class="p">,</span> <span class="n">animals</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"phase_response_curve"</span><span class="p">,</span> <span class="n">animals</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9721,7 +9953,7 @@
 <p>Figure views: <code>phase_response_curve</code>.</p>
 <h2 id="compare_phase_response_curves"><code>compare_phase_response_curves</code><a class="headerlink" href="#compare_phase_response_curves" title="Permanent link">&para;</a></h2>
 <p>Fit two cohorts' phase response curves with one model and test each difference.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"compare_phase_response_curves"</span><span class="p">,</span> <span class="n">shift_cohorts</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'animal'</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"compare_phase_response_curves"</span><span class="p">,</span> <span class="n">shift_cohorts</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'animal'</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9766,7 +9998,7 @@
 <p>Figure views: <code>compare_phase_response_curves</code>.</p>
 <h2 id="instantaneous_phase"><code>instantaneous_phase</code><a class="headerlink" href="#instantaneous_phase" title="Permanent link">&para;</a></h2>
 <p>Phase at every sample, instantaneous period and amplitude envelope over time.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"instantaneous_phase"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"instantaneous_phase"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9803,7 +10035,7 @@
 <p>Figure views: <code>instantaneous_phase</code>.</p>
 <h2 id="phase_comparison"><code>phase_comparison</code><a class="headerlink" href="#phase_comparison" title="Permanent link">&para;</a></h2>
 <p>Circular summary and between-group test for phase.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"phase_comparison"</span><span class="p">,</span> <span class="n">phases</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">period_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"phase_comparison"</span><span class="p">,</span> <span class="n">phases</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">period_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9848,7 +10080,7 @@
 <p>Figure views: <code>phase_comparison</code>.</p>
 <h2 id="phase_summary"><code>phase_summary</code><a class="headerlink" href="#phase_summary" title="Permanent link">&para;</a></h2>
 <p>Circular mean, concentration and Rayleigh test for one set of phases.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"phase_summary"</span><span class="p">,</span> <span class="n">phase_values</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">period_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"phase_summary"</span><span class="p">,</span> <span class="n">phase_values</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">period_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9901,7 +10133,7 @@
 <p>Figure views: <code>phase_summary</code>.</p>
 <h2 id="synchrony"><code>synchrony</code><a class="headerlink" href="#synchrony" title="Permanent link">&para;</a></h2>
 <p>Kuramoto coherence over single cells, and whether damping is desynchrony or amplitude loss.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"synchrony"</span><span class="p">,</span> <span class="n">traces</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"synchrony"</span><span class="p">,</span> <span class="n">traces</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9946,7 +10178,7 @@
 <p>Figure views: <code>synchrony</code>.</p>
 <h2 id="period_dispersion"><code>period_dispersion</code><a class="headerlink" href="#period_dispersion" title="Permanent link">&para;</a></h2>
 <p>Whether a population lost coherence because its cells' periods diverged or because their phases were displaced.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"period_dispersion"</span><span class="p">,</span> <span class="n">traces</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"period_dispersion"</span><span class="p">,</span> <span class="n">traces</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -9991,7 +10223,7 @@
 <p>Figure views: <code>period_dispersion</code>.</p>
 <h2 id="phase_angle"><code>phase_angle</code><a class="headerlink" href="#phase_angle" title="Permanent link">&para;</a></h2>
 <p>How far the animal's daily marker sits from the light transition, and whether that angle held.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"phase_angle"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">cohorts</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"phase_angle"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">cohorts</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10044,7 +10276,7 @@
 <p>Figure views: <code>phase_angle</code>.</p>
 <h2 id="reentrainment"><code>reentrainment</code><a class="headerlink" href="#reentrainment" title="Permanent link">&para;</a></h2>
 <p>How many cycles the animal took to catch up with a shifted schedule, and at what rate.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"reentrainment"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">shift_day</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"reentrainment"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">shift_day</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10089,7 +10321,7 @@
 <p>Figure views: <code>reentrainment</code>.</p>
 <h2 id="masking"><code>masking</code><a class="headerlink" href="#masking" title="Permanent link">&para;</a></h2>
 <p>Whether a light pulse changed activity while it was on, which is not the same finding as a phase shift.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"masking"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">pulse_start</span><span class="p">,</span> <span class="n">pulse_hours</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"masking"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">pulse_start</span><span class="p">,</span> <span class="n">pulse_hours</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10142,7 +10374,7 @@
 <p>Figure views: <code>masking</code>.</p>
 <h2 id="sleep"><code>sleep</code><a class="headerlink" href="#sleep" title="Permanent link">&para;</a></h2>
 <p>Sleep scored as sustained immobility, split by light and dark, with bouts and fragmentation.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"sleep"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"sleep"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10179,7 +10411,7 @@
 <p>Figure views: <code>sleep</code>.</p>
 <h2 id="food_anticipation"><code>food_anticipation</code><a class="headerlink" href="#food_anticipation" title="Permanent link">&para;</a></h2>
 <p>Whether the animal became active before a declared mealtime, and whether that anticipation survived a fast.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"food_anticipation"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"food_anticipation"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10216,7 +10448,7 @@
 <p>Figure views: <code>food_anticipation</code>.</p>
 <h2 id="two_process_fit"><code>two_process_fit</code><a class="headerlink" href="#two_process_fit" title="Permanent link">&para;</a></h2>
 <p>Fit the two-process model of sleep regulation to a scored record, and report which of its parameters the record does not separate.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"two_process_fit"</span><span class="p">,</span> <span class="n">sleep_result</span><span class="p">,</span> <span class="n">period_hours</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span> <span class="n">acrophase_hours</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"two_process_fit"</span><span class="p">,</span> <span class="n">sleep_result</span><span class="p">,</span> <span class="n">period_hours</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span> <span class="n">acrophase_hours</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10269,7 +10501,7 @@
 <p>Figure views: <code>two_process_fit</code>.</p>
 <h2 id="two_process_predict"><code>two_process_predict</code><a class="headerlink" href="#two_process_predict" title="Permanent link">&para;</a></h2>
 <p>Run the fitted sleep model forward under a proposed cycle length, once per parameter set the record cannot rule out.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"two_process_predict"</span><span class="p">,</span> <span class="n">fit</span><span class="p">,</span> <span class="n">schedule</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-72-1" name="__codelineno-72-1" href="#__codelineno-72-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"two_process_predict"</span><span class="p">,</span> <span class="n">fit</span><span class="p">,</span> <span class="n">schedule</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10314,7 +10546,7 @@
 <p>Figure views: <code>two_process_predict</code>.</p>
 <h2 id="entrainment_range"><code>entrainment_range</code><a class="headerlink" href="#entrainment_range" title="Permanent link">&para;</a></h2>
 <p>Which zeitgeber periods a measured phase response curve predicts this animal can entrain to, and the phase angle it would sit at.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"entrainment_range"</span><span class="p">,</span> <span class="n">curve</span><span class="p">,</span> <span class="n">tau_hours</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"entrainment_range"</span><span class="p">,</span> <span class="n">curve</span><span class="p">,</span> <span class="n">tau_hours</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10359,7 +10591,7 @@
 <p>Figure views: <code>entrainment_range</code>.</p>
 <h2 id="predicted_reentrainment"><code>predicted_reentrainment</code><a class="headerlink" href="#predicted_reentrainment" title="Permanent link">&para;</a></h2>
 <p>How many cycles the same curve predicts a schedule shift will take, and the transient on the way.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"predicted_reentrainment"</span><span class="p">,</span> <span class="n">curve</span><span class="p">,</span> <span class="n">tau_hours</span><span class="p">,</span> <span class="n">shift_hours</span><span class="p">,</span> <span class="n">t_hours</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"predicted_reentrainment"</span><span class="p">,</span> <span class="n">curve</span><span class="p">,</span> <span class="n">tau_hours</span><span class="p">,</span> <span class="n">shift_hours</span><span class="p">,</span> <span class="n">t_hours</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10420,7 +10652,7 @@
 <p>Figure views: <code>predicted_reentrainment</code>.</p>
 <h2 id="paired_measures"><code>paired_measures</code><a class="headerlink" href="#paired_measures" title="Permanent link">&para;</a></h2>
 <p>The same subjects measured in two epochs: what moved, by how much, and whether pairing bought any precision.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-72-1" name="__codelineno-72-1" href="#__codelineno-72-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"paired_measures"</span><span class="p">,</span> <span class="n">epochs</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">circular_measures</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-75-1" name="__codelineno-75-1" href="#__codelineno-75-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"paired_measures"</span><span class="p">,</span> <span class="n">epochs</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">circular_measures</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10465,7 +10697,7 @@
 <p>Figure views: <code>paired_measures</code>.</p>
 <h2 id="longitudinal_measures"><code>longitudinal_measures</code><a class="headerlink" href="#longitudinal_measures" title="Permanent link">&para;</a></h2>
 <p>The same subjects measured at three or more ordered visits: the omnibus across visits, the linear trend along them, and the pairs.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"longitudinal_measures"</span><span class="p">,</span> <span class="n">epochs</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">circular_measures</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-76-1" name="__codelineno-76-1" href="#__codelineno-76-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"longitudinal_measures"</span><span class="p">,</span> <span class="n">epochs</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">circular_measures</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10518,7 +10750,7 @@
 <p>Figure views: <code>longitudinal_measures</code>.</p>
 <h2 id="channel_comparison"><code>channel_comparison</code><a class="headerlink" href="#channel_comparison" title="Permanent link">&para;</a></h2>
 <p>The lag between two measurement channels of one subject, with each channel's own period so the lag is not misread as a phase angle.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"channel_comparison"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">channels</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-77-1" name="__codelineno-77-1" href="#__codelineno-77-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"channel_comparison"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">channels</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10563,7 +10795,7 @@
 <p>Figure views: <code>channel_comparison</code>.</p>
 <h2 id="splitting"><code>splitting</code><a class="headerlink" href="#splitting" title="Permanent link">&para;</a></h2>
 <p>Two circadian components running at once, or the reason the record carries one.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-75-1" name="__codelineno-75-1" href="#__codelineno-75-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"splitting"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">period_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"splitting"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">period_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10608,7 +10840,7 @@
 <p>Figure views: <code>splitting</code>.</p>
 <h2 id="ultradian"><code>ultradian</code><a class="headerlink" href="#ultradian" title="Permanent link">&para;</a></h2>
 <p>The strongest component faster than a day, and how large it is beside the daily one.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-76-1" name="__codelineno-76-1" href="#__codelineno-76-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"ultradian"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-79-1" name="__codelineno-79-1" href="#__codelineno-79-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"ultradian"</span><span class="p">,</span> <span class="n">recording</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10645,7 +10877,7 @@
 <p>Figure views: <code>ultradian</code>.</p>
 <h2 id="dose_response"><code>dose_response</code><a class="headerlink" href="#dose_response" title="Permanent link">&para;</a></h2>
 <p>Phase shift against stimulus dose at one circadian time: the half-maximal dose, the saturating maximum, and what was withheld.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-77-1" name="__codelineno-77-1" href="#__codelineno-77-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"dose_response"</span><span class="p">,</span> <span class="n">dose_points</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dose_unit</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"dose_response"</span><span class="p">,</span> <span class="n">dose_points</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dose_unit</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10690,7 +10922,7 @@
 <p>Figure views: <code>dose_response</code>.</p>
 <h2 id="temperature_compensation"><code>temperature_compensation</code><a class="headerlink" href="#temperature_compensation" title="Permanent link">&para;</a></h2>
 <p>Q10 for the period across a temperature series, and whether the clock is compensated.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"temperature_compensation"</span><span class="p">,</span> <span class="n">temperature_points</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-81-1" name="__codelineno-81-1" href="#__codelineno-81-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"temperature_compensation"</span><span class="p">,</span> <span class="n">temperature_points</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10727,7 +10959,7 @@
 <p>Figure views: <code>temperature_compensation</code>.</p>
 <h2 id="phase_map"><code>phase_map</code><a class="headerlink" href="#phase_map" title="Permanent link">&para;</a></h2>
 <p>Phase against position across regions: whether there is a wave, and which way and how fast it travels.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-79-1" name="__codelineno-79-1" href="#__codelineno-79-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"phase_map"</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">period_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">position_units</span><span class="o">=</span><span class="s1">'um'</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-82-1" name="__codelineno-82-1" href="#__codelineno-82-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"phase_map"</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">period_hours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">position_units</span><span class="o">=</span><span class="s1">'um'</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10780,7 +11012,7 @@
 <p>Figure views: <code>phase_map</code>.</p>
 <h2 id="coupling"><code>coupling</code><a class="headerlink" href="#coupling" title="Permanent link">&para;</a></h2>
 <p>How far one named trace leads another, whether that lag is a number, and whether it held.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"coupling"</span><span class="p">,</span> <span class="n">series_a</span><span class="p">,</span> <span class="n">series_b</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-83-1" name="__codelineno-83-1" href="#__codelineno-83-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"coupling"</span><span class="p">,</span> <span class="n">series_a</span><span class="p">,</span> <span class="n">series_b</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10833,7 +11065,7 @@
 <p>Figure views: <code>coupling</code>.</p>
 <h2 id="sample_size"><code>sample_size</code><a class="headerlink" href="#sample_size" title="Permanent link">&para;</a></h2>
 <p>How many units a difference needs, or what power a given n has, by simulating the test that will actually be run.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-81-1" name="__codelineno-81-1" href="#__codelineno-81-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"sample_size"</span><span class="p">,</span> <span class="n">question</span><span class="o">=</span><span class="s1">'phase_difference'</span><span class="p">,</span> <span class="n">difference</span><span class="o">=</span><span class="n">difference</span><span class="p">,</span> <span class="n">resultant_length</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n_per_group</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">target_power</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-84-1" name="__codelineno-84-1" href="#__codelineno-84-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"sample_size"</span><span class="p">,</span> <span class="n">question</span><span class="o">=</span><span class="s1">'phase_difference'</span><span class="p">,</span> <span class="n">difference</span><span class="o">=</span><span class="n">difference</span><span class="p">,</span> <span class="n">resultant_length</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n_per_group</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">target_power</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10902,7 +11134,7 @@
 <p>Figure views: <code>sample_size</code>.</p>
 <h2 id="compare_rhythms"><code>compare_rhythms</code><a class="headerlink" href="#compare_rhythms" title="Permanent link">&para;</a></h2>
 <p>Fit one cosinor to two groups and test which rhythm parameter differs.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-82-1" name="__codelineno-82-1" href="#__codelineno-82-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"compare_rhythms"</span><span class="p">,</span> <span class="n">groups</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'subject'</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-85-1" name="__codelineno-85-1" href="#__codelineno-85-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"compare_rhythms"</span><span class="p">,</span> <span class="n">groups</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'subject'</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -10947,7 +11179,7 @@
 <p>Figure views: <code>compare_rhythms</code>.</p>
 <h2 id="group_comparison"><code>group_comparison</code><a class="headerlink" href="#group_comparison" title="Permanent link">&para;</a></h2>
 <p>Two-way mixed RM ANOVA with pointwise post-hoc across groups.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-83-1" name="__codelineno-83-1" href="#__codelineno-83-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"group_comparison"</span><span class="p">,</span> <span class="n">groups</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">correction</span><span class="o">=</span><span class="s1">'sidak'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'subject'</span><span class="p">,</span> <span class="n">sphericity</span><span class="o">=</span><span class="s1">'greenhouse_geisser'</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-86-1" name="__codelineno-86-1" href="#__codelineno-86-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"group_comparison"</span><span class="p">,</span> <span class="n">groups</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">correction</span><span class="o">=</span><span class="s1">'sidak'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'subject'</span><span class="p">,</span> <span class="n">sphericity</span><span class="o">=</span><span class="s1">'greenhouse_geisser'</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -11016,7 +11248,7 @@
 <p>Figure views: <code>group_comparison</code>.</p>
 <h2 id="render_group_figure"><code>render_group_figure</code><a class="headerlink" href="#render_group_figure" title="Permanent link">&para;</a></h2>
 <p>Render the group overlay and optional significance bar to SVG.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-84-1" name="__codelineno-84-1" href="#__codelineno-84-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"render_group_figure"</span><span class="p">,</span> <span class="n">groups</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="s1">'own_mean'</span><span class="p">,</span> <span class="n">time_axis</span><span class="o">=</span><span class="s1">'clock_time'</span><span class="p">,</span> <span class="n">pool_order</span><span class="o">=</span><span class="s1">'profile_then_pool'</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">within_recording_reducer</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">detrended</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">correction</span><span class="o">=</span><span class="s1">'sidak'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'subject'</span><span class="p">,</span> <span class="n">sphericity</span><span class="o">=</span><span class="s1">'greenhouse_geisser'</span><span class="p">,</span> <span class="n">statistics</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figure_options</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-87-1" name="__codelineno-87-1" href="#__codelineno-87-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"render_group_figure"</span><span class="p">,</span> <span class="n">groups</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="s1">'own_mean'</span><span class="p">,</span> <span class="n">time_axis</span><span class="o">=</span><span class="s1">'clock_time'</span><span class="p">,</span> <span class="n">pool_order</span><span class="o">=</span><span class="s1">'profile_then_pool'</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">within_recording_reducer</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">detrended</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">correction</span><span class="o">=</span><span class="s1">'sidak'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'subject'</span><span class="p">,</span> <span class="n">sphericity</span><span class="o">=</span><span class="s1">'greenhouse_geisser'</span><span class="p">,</span> <span class="n">statistics</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figure_options</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -11149,7 +11381,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="diagnosis_groups"><code>diagnosis_groups</code><a class="headerlink" href="#diagnosis_groups" title="Permanent link">&para;</a></h2>
 <p>Resolve cohort metadata into diagnosis-labelled recording groups.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-85-1" name="__codelineno-85-1" href="#__codelineno-85-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"diagnosis_groups"</span><span class="p">,</span> <span class="n">cohort</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-88-1" name="__codelineno-88-1" href="#__codelineno-88-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"diagnosis_groups"</span><span class="p">,</span> <span class="n">cohort</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -11177,7 +11409,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="study_report"><code>study_report</code><a class="headerlink" href="#study_report" title="Permanent link">&para;</a></h2>
 <p>One document for a whole study: the named analyses run on every recording of a cohort, the scalar table they produce, the group and paired comparisons, and every recording's checksum.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-86-1" name="__codelineno-86-1" href="#__codelineno-86-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"study_report"</span><span class="p">,</span> <span class="n">cohort</span><span class="p">,</span> <span class="n">analyses</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">epoch_column</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-89-1" name="__codelineno-89-1" href="#__codelineno-89-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"study_report"</span><span class="p">,</span> <span class="n">cohort</span><span class="p">,</span> <span class="n">analyses</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">epoch_column</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -11230,7 +11462,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="render_diagnosis_profile"><code>render_diagnosis_profile</code><a class="headerlink" href="#render_diagnosis_profile" title="Permanent link">&para;</a></h2>
 <p>Render a diagnosis-condition average activity profile overlay from cohort metadata.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-87-1" name="__codelineno-87-1" href="#__codelineno-87-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"render_diagnosis_profile"</span><span class="p">,</span> <span class="n">cohort</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="s1">'own_mean'</span><span class="p">,</span> <span class="n">time_axis</span><span class="o">=</span><span class="s1">'clock_time'</span><span class="p">,</span> <span class="n">pool_order</span><span class="o">=</span><span class="s1">'profile_then_pool'</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">within_recording_reducer</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">detrended</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">correction</span><span class="o">=</span><span class="s1">'sidak'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'subject'</span><span class="p">,</span> <span class="n">sphericity</span><span class="o">=</span><span class="s1">'greenhouse_geisser'</span><span class="p">,</span> <span class="n">statistics</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figure_options</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-90-1" name="__codelineno-90-1" href="#__codelineno-90-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"render_diagnosis_profile"</span><span class="p">,</span> <span class="n">cohort</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="s1">'own_mean'</span><span class="p">,</span> <span class="n">time_axis</span><span class="o">=</span><span class="s1">'clock_time'</span><span class="p">,</span> <span class="n">pool_order</span><span class="o">=</span><span class="s1">'profile_then_pool'</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">within_recording_reducer</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span> <span class="n">detrended</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">correction</span><span class="o">=</span><span class="s1">'sidak'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'subject'</span><span class="p">,</span> <span class="n">sphericity</span><span class="o">=</span><span class="s1">'greenhouse_geisser'</span><span class="p">,</span> <span class="n">statistics</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figure_options</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -11363,7 +11595,7 @@
 <p>Figure views: No Result.plot adapter; use the declared result or the separate export action.</p>
 <h2 id="clear_output"><code>clear_output</code><a class="headerlink" href="#clear_output" title="Permanent link">&para;</a></h2>
 <p>Delete generated files under the output root after confirmation.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-88-1" name="__codelineno-88-1" href="#__codelineno-88-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"clear_output"</span><span class="p">,</span> <span class="n">confirm</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-91-1" name="__codelineno-91-1" href="#__codelineno-91-1"></a><span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"clear_output"</span><span class="p">,</span> <span class="n">confirm</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
