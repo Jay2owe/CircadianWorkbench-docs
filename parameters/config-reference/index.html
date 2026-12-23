@@ -5239,7 +5239,7 @@
 
 
 <h1 id="complete-configuration-reference">Complete configuration reference<a class="headerlink" href="#complete-configuration-reference" title="Permanent link">&para;</a></h1>
-<p>All 273 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
+<p>All 274 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
 <p>A partial <code>config</code> or <code>settings</code> object may contain only the keys you change. Configurable registered actions store the complete resolved settings in <code>provenance.effective_config</code>, alongside the changed-settings summary; actions without configuration use <code>None</code>. Explicit action arguments and ordered preprocessing remain distinct from that settings mapping. Defaults come from the installed package, never saved run history. See <a href="../">settings precedence and compatibility loading</a>.</p>
 <h2 id="recording-and-trace-corrections">Recording and trace corrections<a class="headerlink" href="#recording-and-trace-corrections" title="Permanent link">&para;</a></h2>
 <table>
@@ -6155,6 +6155,15 @@
 <td>named choice or label</td>
 <td></td>
 <td>commons_svd solves each step by BioDare's SVD pseudo-inverse of J-transpose-J; least_squares uses NumPy least squares on J (faster, not BioDare-exact).</td>
+</tr>
+<tr>
+<td><code>nlls_biodare_solver_engine</code></td>
+<td>str</td>
+<td><code>"auto"</code></td>
+<td><code>auto</code>, <code>python</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>How the commons_svd step solve runs: auto uses the compiled copy when numba is installed (pip install circadian-workbench[fast]) and Python otherwise; python always uses Python. Both give bit-identical results; each fit reports the engine it ran on as step_solver_engine.</td>
 </tr>
 <tr>
 <td><code>nlls_biodare_halving</code></td>
