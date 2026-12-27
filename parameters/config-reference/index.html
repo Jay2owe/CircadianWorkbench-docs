@@ -4707,6 +4707,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rhythm-against-slow-drift" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rhythm against slow drift
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#circular-and-instantaneous-analyses" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5112,6 +5123,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rhythm-against-slow-drift" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rhythm against slow drift
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#circular-and-instantaneous-analyses" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5239,7 +5261,7 @@
 
 
 <h1 id="complete-configuration-reference">Complete configuration reference<a class="headerlink" href="#complete-configuration-reference" title="Permanent link">&para;</a></h1>
-<p>All 274 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
+<p>All 285 live configuration keys are listed here with their installed defaults and allowed values. This page is generated from Workbench's <code>arguments.CONFIG_ARGUMENTS</code> through <code>describe_config</code>, the same definitions used by the scientific normaliser.</p>
 <p>A partial <code>config</code> or <code>settings</code> object may contain only the keys you change. Configurable registered actions store the complete resolved settings in <code>provenance.effective_config</code>, alongside the changed-settings summary; actions without configuration use <code>None</code>. Explicit action arguments and ordered preprocessing remain distinct from that settings mapping. Defaults come from the installed package, never saved run history. See <a href="../">settings precedence and compatibility loading</a>.</p>
 <h2 id="recording-and-trace-corrections">Recording and trace corrections<a class="headerlink" href="#recording-and-trace-corrections" title="Permanent link">&para;</a></h2>
 <table>
@@ -5358,6 +5380,15 @@
 <td>dated intervals</td>
 <td></td>
 <td>Intervals treated as unavailable without altering the source recording.</td>
+</tr>
+<tr>
+<td><code>timepoints</code></td>
+<td>dict or null</td>
+<td><code>null</code></td>
+<td>—</td>
+<td>hours and minutes, by field</td>
+<td></td>
+<td>Which readings are analysed, as an object; <code>null</code> uses every sample. every_hours (required) is the spacing; first is the first timepoint (a date and time, or hours on an elapsed-time trace; default the first sample in the interval); method is nearest (default: keep the one real sample closest to each timepoint, within tolerance_minutes, default half the median sample step) or average (mean of the samples in window_minutes centred on each timepoint, default every_hours). A timepoint without a sample stays blank; nothing is interpolated. bin_minutes is raised to at least the spacing.</td>
 </tr>
 <tr>
 <td><code>analysis_channel</code></td>
@@ -6450,6 +6481,112 @@
 <td>count</td>
 <td>≥ 10; ≤ 100000</td>
 <td>Seeded shuffles (jtk_seed) of each series used for RAIN's permutation null under rain_rule workbench.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rhythm-against-slow-drift">Rhythm against slow drift<a class="headerlink" href="#rhythm-against-slow-drift" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Allowed values</th>
+<th>Units</th>
+<th>Constraints</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>drift_rule</code></td>
+<td>str</td>
+<td><code>"recording"</code></td>
+<td><code>recording</code>, <code>redfit</code></td>
+<td>named choice or label</td>
+<td></td>
+<td>How the drift rhythm test describes a trace without a rhythm: recording (default; noise passed through the promoter, RNA and reporter steps plus camera noise, learned from all series of the call together) or redfit (REDFIT's first-order memory, spectrum and noise curve, Schulz and Mudelsee 2002, one series at a time; a memory estimate of 1 or more counts as no memory, as REDFIT does).</td>
+</tr>
+<tr>
+<td><code>drift_period_min_hours</code></td>
+<td>float</td>
+<td><code>18.0</code></td>
+<td>—</td>
+<td>hours</td>
+<td>≥ 0.1; ≤ 1000</td>
+<td>Shortest period the drift rhythm test looks for. Units: hours.</td>
+</tr>
+<tr>
+<td><code>drift_period_max_hours</code></td>
+<td>float</td>
+<td><code>30.0</code></td>
+<td>—</td>
+<td>hours</td>
+<td>≥ 0.1; ≤ 1000</td>
+<td>Longest period the drift rhythm test looks for. Units: hours.</td>
+</tr>
+<tr>
+<td><code>drift_block_hours</code></td>
+<td>float</td>
+<td><code>2.0</code></td>
+<td>—</td>
+<td>hours</td>
+<td>≥ 0; ≤ 24</td>
+<td>Frames are averaged into blocks this long before the drift rhythm test, so fast wiggles do not decide the drift; 0 uses every frame. Not used by drift_rule redfit. Units: hours.</td>
+</tr>
+<tr>
+<td><code>drift_spike_limit</code></td>
+<td>float</td>
+<td><code>6.0</code></td>
+<td>—</td>
+<td>dimensionless</td>
+<td>≥ 0; ≤ 1000</td>
+<td>A frame this many robust standard deviations from the middle of its four neighbours is replaced by it before the drift rhythm test; 0 keeps every frame. Not used by drift_rule redfit.</td>
+</tr>
+<tr>
+<td><code>drift_draws</code></td>
+<td>int</td>
+<td><code>1999</code></td>
+<td>—</td>
+<td>count</td>
+<td>≥ 99; ≤ 100000</td>
+<td>Simulated drifting traces each series is compared with (at least this many); the smallest p-value is about 1 over this number. jtk_seed fixes the draws.</td>
+</tr>
+<tr>
+<td><code>drift_slow_hours</code></td>
+<td>list</td>
+<td><code>[1.5,2.2,3.2,4.5,6.5,9.5,14.0,21.0,30.0]</code></td>
+<td>—</td>
+<td>hours</td>
+<td>≥ 0.01; ≤ 1000</td>
+<td>Reporter memory times the drift rhythm test tries. Units: hours.</td>
+</tr>
+<tr>
+<td><code>drift_fast_hours</code></td>
+<td>list</td>
+<td><code>[0.05,1.4,2.8,4.2]</code></td>
+<td>—</td>
+<td>hours</td>
+<td>≥ 0.01; ≤ 1000</td>
+<td>RNA memory times the drift rhythm test tries; each must be below the reporter's. Units: hours.</td>
+</tr>
+<tr>
+<td><code>drift_burst_hours</code></td>
+<td>list</td>
+<td><code>[0.0,1.2,2.4,3.8]</code></td>
+<td>—</td>
+<td>hours</td>
+<td>≥ 0; ≤ 1000</td>
+<td>Promoter on-off memory times the drift rhythm test tries; each must be below the RNA's, and 0 leaves the step out. Units: hours.</td>
+</tr>
+<tr>
+<td><code>drift_noise_shares</code></td>
+<td>list</td>
+<td><code>[0.001,0.02,0.1,0.4,0.98]</code></td>
+<td>—</td>
+<td>dimensionless</td>
+<td>≥ 0.0001; ≤ 0.9999</td>
+<td>Shares of a trace's variance that are independent camera noise, tried by the drift rhythm test.</td>
 </tr>
 </tbody>
 </table>

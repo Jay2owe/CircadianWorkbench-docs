@@ -5052,7 +5052,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="cwtracehours-sequencefloat-values-sequencefloat-name-str-trace-value_label-str-activity-value_unit-str-settings-mappingstr-any-none-none-frame_interval_minutes-float-none-none-imaging-bool-false-tracecaller"><code>cw.trace(hours: 'Sequence[float]', values: 'Sequence[float]', *, name: 'str' = 'trace', value_label: 'str' = 'Activity', value_unit: 'str' = '', settings: 'Mapping[str, Any] | None' = None, frame_interval_minutes: 'float | None' = None, imaging: 'bool' = False) -&gt; 'TraceCaller'</code><a class="headerlink" href="#cwtracehours-sequencefloat-values-sequencefloat-name-str-trace-value_label-str-activity-value_unit-str-settings-mappingstr-any-none-none-frame_interval_minutes-float-none-none-imaging-bool-false-tracecaller" title="Permanent link">&para;</a></h2>
+<h2 id="cwtracehours-sequencefloat-values-sequencefloat-name-str-trace-value_label-str-activity-value_unit-str-settings-mappingstr-any-none-none-frame_interval_minutes-float-none-none-imaging-bool-false-frame_numbers-sequenceint-none-none-tracecaller"><code>cw.trace(hours: 'Sequence[float]', values: 'Sequence[float]', *, name: 'str' = 'trace', value_label: 'str' = 'Activity', value_unit: 'str' = '', settings: 'Mapping[str, Any] | None' = None, frame_interval_minutes: 'float | None' = None, imaging: 'bool' = False, frame_numbers: 'Sequence[int] | None' = None) -&gt; 'TraceCaller'</code><a class="headerlink" href="#cwtracehours-sequencefloat-values-sequencefloat-name-str-trace-value_label-str-activity-value_unit-str-settings-mappingstr-any-none-none-frame_interval_minutes-float-none-none-imaging-bool-false-frame_numbers-sequenceint-none-none-tracecaller" title="Permanent link">&para;</a></h2>
 <p>Bind friendly calls to one elapsed-time numeric trace.</p>
 <table>
 <thead>
@@ -5111,6 +5111,12 @@
 <td style="text-align: center;">no</td>
 <td><code>false</code></td>
 <td>Imaging data whose metadata gave no frame interval; the default bin is then the median step between samples.</td>
+</tr>
+<tr>
+<td><code>frame_numbers</code></td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>The acquisition's own number of each value, whole and increasing; used to match traces by frame.</td>
 </tr>
 </tbody>
 </table>
@@ -5999,6 +6005,69 @@
 </tr>
 </tbody>
 </table>
+<h2 id="recordingcallerpick_timepointsself-every_hours-float-start-any-none-end-any-none-first-any-none-tolerance_minutes-float-none-none-method-str-nearest-window_minutes-float-none-none-settings-mappingstr-any-none-none-timepointresult"><code>RecordingCaller.pick_timepoints(self, every_hours: 'float', *, start: 'Any' = None, end: 'Any' = None, first: 'Any' = None, tolerance_minutes: 'float | None' = None, method: 'str' = 'nearest', window_minutes: 'float | None' = None, settings: 'Mapping[str, Any] | None' = None) -&gt; "'TimepointResult'"</code><a class="headerlink" href="#recordingcallerpick_timepointsself-every_hours-float-start-any-none-end-any-none-first-any-none-tolerance_minutes-float-none-none-method-str-nearest-window_minutes-float-none-none-settings-mappingstr-any-none-none-timepointresult" title="Permanent link">&para;</a></h2>
+<p>Analyse one real sample every <code>every_hours</code>; the answer runs every analysis on those samples.</p>
+<p>Registered action: <a href="../action-reference/#pick_timepoints"><code>pick_timepoints</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th style="text-align: center;">Required</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>every_hours</code></td>
+<td style="text-align: center;">yes</td>
+<td>—</td>
+<td>Which readings to keep: every_hours, and optionally first, tolerance_minutes, method (nearest or average) and window_minutes. See config.timepoints. Units: -.</td>
+</tr>
+<tr>
+<td><code>start</code></td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>Inclusive start of the analysis interval; <code>null</code> starts at the first sample. Units: ISO date or datetime.</td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>Inclusive end of the analysis interval; <code>null</code> ends at the last sample. Units: ISO date or datetime.</td>
+</tr>
+<tr>
+<td><code>first</code></td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>Which readings to keep: every_hours, and optionally first, tolerance_minutes, method (nearest or average) and window_minutes. See config.timepoints. Units: -.</td>
+</tr>
+<tr>
+<td><code>tolerance_minutes</code></td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>Which readings to keep: every_hours, and optionally first, tolerance_minutes, method (nearest or average) and window_minutes. See config.timepoints. Units: -.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td style="text-align: center;">no</td>
+<td><code>"nearest"</code></td>
+<td>Which readings to keep: every_hours, and optionally first, tolerance_minutes, method (nearest or average) and window_minutes. See config.timepoints. Units: -.</td>
+</tr>
+<tr>
+<td><code>window_minutes</code></td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>Which readings to keep: every_hours, and optionally first, tolerance_minutes, method (nearest or average) and window_minutes. See config.timepoints. Units: -.</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>Partial scientific settings. Omitted or None values use the shared installed defaults; invalid fresh values are rejected. Run describe_config for names, meanings, units, bounds and choices. Explicitly load old saved mappings with load_saved_settings to report compatibility conversions. Units: -.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="recordingcallerprofileself-settings-mappingstr-any-none-none-result"><code>RecordingCaller.profile(self, *, settings: 'Mapping[str, Any] | None' = None) -&gt; 'Result'</code><a class="headerlink" href="#recordingcallerprofileself-settings-mappingstr-any-none-none-result" title="Permanent link">&para;</a></h2>
 <p>Folded average-day activity profile.</p>
 <p>Registered action: <a href="../action-reference/#profile"><code>profile</code></a>.</p>
@@ -6174,6 +6243,39 @@
 </tr>
 </tbody>
 </table>
+<h2 id="recordingcallersuggest_segmentself-min_present-float-08-max_pause_hours-float-60-settings-mappingstr-any-none-none-result"><code>RecordingCaller.suggest_segment(self, *, min_present: 'float' = 0.8, max_pause_hours: 'float' = 6.0, settings: 'Mapping[str, Any] | None' = None) -&gt; 'Result'</code><a class="headerlink" href="#recordingcallersuggest_segmentself-min_present-float-08-max_pause_hours-float-60-settings-mappingstr-any-none-none-result" title="Permanent link">&para;</a></h2>
+<p>Suggest a start and end. Pass them to <code>pick_timepoints</code> or <code>settings</code> to use them.</p>
+<p>Registered action: <a href="../action-reference/#suggest_segment"><code>suggest_segment</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th style="text-align: center;">Required</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>min_present</code></td>
+<td style="text-align: center;">no</td>
+<td><code>0.8</code></td>
+<td>Smallest share of expected frames a suggested segment must hold. Units: fraction.</td>
+</tr>
+<tr>
+<td><code>max_pause_hours</code></td>
+<td style="text-align: center;">no</td>
+<td><code>6.0</code></td>
+<td>A suggested segment never crosses a pause between frames longer than this. Units: hours.</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>Partial scientific settings. Omitted or None values use the shared installed defaults; invalid fresh values are rejected. Run describe_config for names, meanings, units, bounds and choices. Explicitly load old saved mappings with load_saved_settings to report compatibility conversions. Units: -.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="recordingcallersummaryself-settings-mappingstr-any-none-none-result"><code>RecordingCaller.summary(self, *, settings: 'Mapping[str, Any] | None' = None) -&gt; 'Result'</code><a class="headerlink" href="#recordingcallersummaryself-settings-mappingstr-any-none-none-result" title="Permanent link">&para;</a></h2>
 <p>Headline read on one recording: period, rhythm, quality, metrics.</p>
 <p>Registered action: <a href="../action-reference/#summary"><code>summary</code></a>.</p>
@@ -6212,7 +6314,7 @@
 <td><code>method</code></td>
 <td style="text-align: center;">no</td>
 <td><code>null</code></td>
-<td>jtk for classic JTK_CYCLE, ejtk for the permutation null (default) or rain for RAIN's rise-then-fall test (Thaben and Westermark 2014). eJTK is the one to use; classic JTK is kept for comparability with published work and is known to be anti-conservative. All three are for sparsely sampled, omics-like data -- a densely sampled record is binned down to jtk_max_points before any of them sees it. Units: -.</td>
+<td>jtk for classic JTK_CYCLE, ejtk for the permutation null (default), rain for RAIN's rise-then-fall test (Thaben and Westermark 2014) or drift for densely sampled reporter traces: is there a rhythm beyond the slow wandering of a long-lived reporter? Give drift all cells of one recording together. Among the other three eJTK is the one to use; classic JTK is kept for comparability with published work and is known to be anti-conservative. Those three are for sparsely sampled, omics-like data -- a densely sampled record is binned down to jtk_max_points before any of the three sees it. Units: -.</td>
 </tr>
 <tr>
 <td><code>settings</code></td>
@@ -6235,6 +6337,33 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>settings</code></td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>Partial scientific settings. Omitted or None values use the shared installed defaults; invalid fresh values are rejected. Run describe_config for names, meanings, units, bounds and choices. Explicitly load old saved mappings with load_saved_settings to report compatibility conversions. Units: -.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="recordingcallertrace_eventsself-event_options-mappingstr-any-none-none-settings-mappingstr-any-none-none-result"><code>RecordingCaller.trace_events(self, *, event_options: 'Mapping[str, Any] | None' = None, settings: 'Mapping[str, Any] | None' = None) -&gt; 'Result'</code><a class="headerlink" href="#recordingcallertrace_eventsself-event_options-mappingstr-any-none-none-settings-mappingstr-any-none-none-result" title="Permanent link">&para;</a></h2>
+<p>List every onset, offset and peak with its time and nearest frame, or why it is refused.</p>
+<p>Registered action: <a href="../action-reference/#trace_events"><code>trace_events</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th style="text-align: center;">Required</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>event_options</code></td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>Event detection settings; omitted ones take their default. method (auto; smooth: midpoint crossings of the smoothed trace; activity: daily activity markers), period_hours (the tested rhythm's), peak_method (highest or cosine), spike_filter_frames (5), peak_smoothing_hours (2), peak_search_fraction (0.5) and trough_search_fraction (0.75) of a period, midpoint_fraction (0.5), max_gap_hours (3), frame_tolerance_minutes (half a step), uncertain_minutes (30; events less certain than this are marked), ambiguous_fraction (0.4; matched events further apart than this share of a period give a warning). Units: -.</td>
+</tr>
 <tr>
 <td><code>settings</code></td>
 <td style="text-align: center;">no</td>

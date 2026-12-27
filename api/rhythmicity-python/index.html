@@ -5265,11 +5265,11 @@
 <td style="text-align: center;">no</td>
 <td><code>null</code></td>
 <td>-</td>
-<td>jtk for classic JTK_CYCLE, ejtk for the permutation null (default) or rain for RAIN's rise-then-fall test (Thaben and Westermark 2014). eJTK is the one to use; classic JTK is kept for comparability with published work and is known to be anti-conservative. All three are for sparsely sampled, omics-like data -- a densely sampled record is binned down to jtk_max_points before any of them sees it.</td>
+<td>jtk for classic JTK_CYCLE, ejtk for the permutation null (default), rain for RAIN's rise-then-fall test (Thaben and Westermark 2014) or drift for densely sampled reporter traces: is there a rhythm beyond the slow wandering of a long-lived reporter? Give drift all cells of one recording together. Among the other three eJTK is the one to use; classic JTK is kept for comparability with published work and is known to be anti-conservative. Those three are for sparsely sampled, omics-like data -- a densely sampled record is binned down to jtk_max_points before any of the three sees it.</td>
 </tr>
 </tbody>
 </table>
-<p>Settings you do not pass keep the installed defaults. This analysis reads these settings: <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>manual_trace_channel</code>, <code>trace_settings</code>, <code>collection_edit_revision</code>, <code>jtk_periods</code>, <code>jtk_rule</code>, <code>ejtk_rule</code>, <code>ejtk_asymmetries</code>, <code>jtk_asymmetries</code>, <code>jtk_phase_step_hours</code>, <code>ejtk_permutations</code>, <code>jtk_correction</code>, <code>jtk_alpha</code>, <code>jtk_seed</code>, <code>jtk_max_points</code>, <code>rain_method</code>, <code>rain_period_hours</code>, <code>rain_period_delta_hours</code>, <code>rain_peak_border</code>, <code>rain_rule</code>, <code>rain_permutations</code>. Look each one up in the <a href="../../parameters/config-reference/">settings reference</a> for its default, units and allowed values.</p>
+<p>Settings you do not pass keep the installed defaults. This analysis reads these settings: <code>start</code>, <code>end</code>, <code>exclusions</code>, <code>timepoints</code>, <code>analysis_channel</code>, <code>bin_minutes</code>, <code>manual_trace_channel</code>, <code>trace_settings</code>, <code>collection_edit_revision</code>, <code>jtk_periods</code>, <code>jtk_rule</code>, <code>ejtk_rule</code>, <code>ejtk_asymmetries</code>, <code>jtk_asymmetries</code>, <code>jtk_phase_step_hours</code>, <code>ejtk_permutations</code>, <code>jtk_correction</code>, <code>jtk_alpha</code>, <code>jtk_seed</code>, <code>jtk_max_points</code>, <code>rain_method</code>, <code>rain_period_hours</code>, <code>rain_period_delta_hours</code>, <code>rain_peak_border</code>, <code>rain_rule</code>, <code>rain_permutations</code>, <code>drift_rule</code>, <code>drift_period_min_hours</code>, <code>drift_period_max_hours</code>, <code>drift_block_hours</code>, <code>drift_spike_limit</code>, <code>drift_draws</code>, <code>drift_slow_hours</code>, <code>drift_fast_hours</code>, <code>drift_burst_hours</code>, <code>drift_noise_shares</code>. Look each one up in the <a href="../../parameters/config-reference/">settings reference</a> for its default, units and allowed values.</p>
 <h2 id="methods-and-presets">Methods and presets<a class="headerlink" href="#methods-and-presets" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -5294,6 +5294,11 @@
 <td><code>rhythmicity_method</code></td>
 <td><code>rain</code></td>
 <td>Rain</td>
+</tr>
+<tr>
+<td><code>rhythmicity_method</code></td>
+<td><code>drift</code></td>
+<td>Drift</td>
 </tr>
 </tbody>
 </table>
