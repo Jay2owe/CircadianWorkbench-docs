@@ -1,6 +1,6 @@
 {
-  "version": "0.26.5",
-  "source_commit": "a1e0923c3fff77da7362bc2b87ef4c306cc766ef",
+  "version": "0.26.6",
+  "source_commit": "9fdcae9b08294f8b0b824e8b0a9c2a29f55f65c0",
   "files": {
     "404.html": "1629551620d49ac174a0cfff0ceb7b112c16517abf4b866d6bfcdde7f5e15a5b",
     "analyses/channel-comparison/index.html": "1d63c2e6fb6178ab858e0dc1536527f5608a4307b6d5fa6cb8f9539186a69866",
