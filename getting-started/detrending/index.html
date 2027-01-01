@@ -554,6 +554,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#look-at-the-baseline-before-trusting-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Look at the baseline before trusting it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#controls-shared-by-several-methods" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4958,6 +4969,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#look-at-the-baseline-before-trusting-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Look at the baseline before trusting it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#controls-shared-by-several-methods" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5152,6 +5174,26 @@ bundle retains the exact plotted values and standalone producer.</p>
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">asls_iterations</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">)</span>
 </code></pre></div>
+<h2 id="look-at-the-baseline-before-trusting-it">Look at the baseline before trusting it<a class="headerlink" href="#look-at-the-baseline-before-trusting-it" title="Permanent link">&para;</a></h2>
+<p><code>plot("baseline_fit")</code> draws the measured trace with the removed baseline over it, and
+the trace after removal underneath. To judge several methods on the same samples, give
+them together; each entry is a method name, or an object with its own options and label:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">circadian_workbench</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cw</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">hours</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span> <span class="o">*</span> <span class="mi">24</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">values</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">-</span> <span class="mf">0.4</span> <span class="o">*</span> <span class="n">hours</span> <span class="o">+</span> <span class="mi">20</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">hours</span> <span class="o">/</span> <span class="mi">24</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">trace</span> <span class="o">=</span> <span class="n">cw</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">hours</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">value_label</span><span class="o">=</span><span class="s2">"Total light"</span><span class="p">,</span> <span class="n">value_unit</span><span class="o">=</span><span class="s2">"photons"</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">trace</span><span class="o">.</span><span class="n">detrend</span><span class="p">(</span><span class="s2">"robust_linear"</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"baseline_fit"</span><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">compared</span> <span class="o">=</span> <span class="n">trace</span><span class="o">.</span><span class="n">compare_detrending</span><span class="p">(</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="p">[</span><span class="s2">"robust_linear"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"running_mean"</span><span class="p">,</span> <span class="s2">"options"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"window_hours"</span><span class="p">:</span> <span class="mi">48</span><span class="p">}}]</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="p">)</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">compared</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">compared</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"methods"</span><span class="p">][[</span><span class="s2">"label"</span><span class="p">,</span> <span class="s2">"empty_start_hours"</span><span class="p">,</span> <span class="s2">"empty_end_hours"</span><span class="p">]])</span>
+</code></pre></div>
+<p>The comparison ranks nothing. The methods share axis limits, so the size of what is
+left can be compared by eye; the table says how many hours each one leaves empty.</p>
 <h2 id="controls-shared-by-several-methods">Controls shared by several methods<a class="headerlink" href="#controls-shared-by-several-methods" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -5281,7 +5323,7 @@ record's overall straight-line trend and add a forecast of the rhythm on top.</p
   range for <code>biodare_baseline</code> on hourly traces and 1.7 % on half-hourly ones,
   and 3.9 % and 3.3 % for <code>biodare_amp_baseline</code>.</li>
 </ul>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">result</span> <span class="o">=</span> <span class="n">trace</span><span class="o">.</span><span class="n">detrend</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"biodare_baseline"</span><span class="p">,</span> <span class="n">end_points</span><span class="o">=</span><span class="s2">"biodare"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">result</span> <span class="o">=</span> <span class="n">trace</span><span class="o">.</span><span class="n">detrend</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"biodare_baseline"</span><span class="p">,</span> <span class="n">end_points</span><span class="o">=</span><span class="s2">"biodare"</span><span class="p">)</span>
 </code></pre></div>
 <p>The result reports which forecast each end used in <code>end_point_orders</code>.</p>
 <p>In the window, both methods are listed in the <strong>Filter / detrend trace</strong> dialog
@@ -5290,13 +5332,13 @@ with the same two choices.</p>
 <h2 id="use-a-detrender-during-period-estimation">Use a detrender during period estimation<a class="headerlink" href="#use-a-detrender-during-period-estimation" title="Permanent link">&para;</a></h2>
 <p>Set <code>period_detrend</code> to any method or alias above. Every requested period
 estimator then receives the same detrended series.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">period</span> <span class="o">=</span> <span class="n">cw</span><span class="o">.</span><span class="n">open</span><span class="p">(</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="s2">"mouse01.awd"</span><span class="p">,</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">settings</span><span class="o">=</span><span class="p">{</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        <span class="s2">"period_detrend"</span><span class="p">:</span> <span class="s2">"moving_median"</span><span class="p">,</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        <span class="s2">"period_detrend_window_hours"</span><span class="p">:</span> <span class="mi">48</span><span class="p">,</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="p">},</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">)</span><span class="o">.</span><span class="n">estimate_period</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"lomb"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">period</span> <span class="o">=</span> <span class="n">cw</span><span class="o">.</span><span class="n">open</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="s2">"mouse01.awd"</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">settings</span><span class="o">=</span><span class="p">{</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        <span class="s2">"period_detrend"</span><span class="p">:</span> <span class="s2">"moving_median"</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        <span class="s2">"period_detrend_window_hours"</span><span class="p">:</span> <span class="mi">48</span><span class="p">,</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="p">},</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">)</span><span class="o">.</span><span class="n">estimate_period</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"lomb"</span><span class="p">)</span>
 </code></pre></div>
 <p>For the BioDare-style methods, <code>period_detrend_end_points</code> sets <code>end_points</code>.
 <code>period_detrend_edge</code> and <code>period_detrend_output</code> set <code>detrend_edge</code> and

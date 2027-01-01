@@ -5411,16 +5411,16 @@
 <h2 id="interpretation">Interpretation<a class="headerlink" href="#interpretation" title="Permanent link">&para;</a></h2>
 <p>Each series returns its best period, its phase (the time of the peak, as in MetaCycle; a negative tau means the inverted template matched best, and the phase is still the peak), Kendall tau-b effect size, raw p value, corrected q value, rhythmic verdict, and the tested template grid.</p>
 <p>All records must share a time grid. Dense recordings are reduced to at most <code>jtk_max_points</code>; classic JTK_CYCLE is retained for comparison with published work but is anti-conservative relative to empirical JTK_CYCLE.</p>
-<p>With few permutations the smallest reachable p value is about 1/(permutations + 1); the result warns when that floor makes significance impossible after correction.</p>
+<p>With few permutations the smallest reachable p value is about 1/(permutations + 1); the result warns when that floor keeps a single series from being significant after correction.</p>
 <h2 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h2>
-<p>Too few permutations can make every series non-significant, whatever the data.</p>
+<p>With too few permutations a single rhythmic series cannot be significant, whatever the data.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">few</span> <span class="o">=</span> <span class="n">cw</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"rhythmicity"</span><span class="p">,</span> <span class="n">recordings</span><span class="o">=</span><span class="n">recordings</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="p">{</span><span class="s2">"ejtk_permutations"</span><span class="p">:</span> <span class="mi">20</span><span class="p">})</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">few</span><span class="o">.</span><span class="n">measurements</span><span class="p">[</span><span class="s2">"significant"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">few</span><span class="o">.</span><span class="n">warnings</span><span class="p">[</span><span class="mi">0</span><span class="p">][:</span><span class="mi">160</span><span class="p">])</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">few</span><span class="o">.</span><span class="n">warnings</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 </code></pre></div>
 <p>Output:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>0
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>ejtk: 20 permutations cannot report a p-value below 0.048, but correcting across 3 series needs about 0.017 before anything can reach q &lt; 0.05. Nothing here can
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>ejtk: 20 permutations cannot report a p-value below 0.048, but correcting across 3 series needs about 0.017 before a single series can reach q &lt; 0.05. Series can pass only when at least 3 of them reach that smallest p-value together, so fewer rhythmic series than that would be missed. Raise ejtk_permutations to at least 60.
 </code></pre></div>
 <p>Raise <code>ejtk_permutations</code> (the warning names the minimum) or test fewer series.</p>
 <h2 id="related-functions">Related functions<a class="headerlink" href="#related-functions" title="Permanent link">&para;</a></h2>

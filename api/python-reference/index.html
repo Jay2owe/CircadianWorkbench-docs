@@ -5435,6 +5435,33 @@
 </tr>
 </tbody>
 </table>
+<h2 id="recordingcallercompare_detrendingself-methods-sequencestr-mappingstr-any-settings-mappingstr-any-none-none-result"><code>RecordingCaller.compare_detrending(self, methods: 'Sequence[str | Mapping[str, Any]]', *, settings: 'Mapping[str, Any] | None' = None) -&gt; 'Result'</code><a class="headerlink" href="#recordingcallercompare_detrendingself-methods-sequencestr-mappingstr-any-settings-mappingstr-any-none-none-result" title="Permanent link">&para;</a></h2>
+<p>Remove the drift by several methods from the same samples; plot() shows each baseline side by side.</p>
+<p>Registered action: <a href="../action-reference/#compare_detrending"><code>compare_detrending</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th style="text-align: center;">Required</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>methods</code></td>
+<td style="text-align: center;">yes</td>
+<td>—</td>
+<td>Drift removal methods to compare, in the order shown. Each is a detrend_method name, or an object with name, options (that method's own detrend options, such as window_hours or asls_smoothness) and an optional label. An option left out follows the config's period_detrend_* setting. Units: -.</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td style="text-align: center;">no</td>
+<td><code>null</code></td>
+<td>Partial scientific settings. Omitted or None values use the shared installed defaults; invalid fresh values are rejected. Run describe_config for names, meanings, units, bounds and choices. Explicitly load old saved mappings with load_saved_settings to report compatibility conversions. Units: -.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="recordingcallercompare_periodsself-methods-sequencestr-none-none-preset-str-none-none-settings-mappingstr-any-none-none-result"><code>RecordingCaller.compare_periods(self, methods: 'Sequence[str] | None' = None, *, preset: 'str | None' = None, settings: 'Mapping[str, Any] | None' = None) -&gt; 'Result'</code><a class="headerlink" href="#recordingcallercompare_periodsself-methods-sequencestr-none-none-preset-str-none-none-settings-mappingstr-any-none-none-result" title="Permanent link">&para;</a></h2>
 <p>Compare estimators, optionally applying one named preset to every method.</p>
 <p>Registered action: <a href="../action-reference/#compare_periods"><code>compare_periods</code></a>.</p>
